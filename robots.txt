@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://orbitteam.io/sitemap.xml

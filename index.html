@@ -874,6 +874,24 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
   .tool b { font-size: 9.5px; }
   .eyebrow { gap: 8px; padding: 0 10px 0 8px; font-size: 10px; letter-spacing: 0.06em; white-space: nowrap; }
 }
+
+/* Request an invite */
+.invite { width: min(440px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line-strong); border-radius: 20px; background: var(--raised); color: var(--ink);
+  box-shadow: 0 40px 120px -30px rgba(90, 120, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.invite::backdrop { background: rgba(4, 5, 8, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.invite[open] { animation: arrive 320ms var(--out); }
+.invite form { display: grid; gap: 16px; padding: 28px; }
+.invite h2 { margin: 0; font-size: 24px; letter-spacing: -0.03em; }
+.invite p { margin: 0; color: var(--muted); font-size: 15px; }
+.invite label { display: grid; gap: 8px; font-size: 13px; font-weight: 500; }
+.invite input { height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--deep); color: var(--ink); font: 15px var(--sans); }
+.invite input:focus { outline: 2px solid var(--argo); outline-offset: 1px; }
+.invite__row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.invite__say { min-height: 1.5em; font-size: 14px; }
+.invite__say[data-tone="ok"] { color: var(--ok); }
+.invite__say[data-tone="bad"] { color: #ff8a80; }
+.invite__fine { font-size: 12.5px !important; color: var(--faint) !important; }
+.invite__fine a { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -896,7 +914,8 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
     </nav>
     <div class="nav__end">
       <a class="btn btn--ghost" href="https://github.com/CyryxLabs/Orbit">GitHub</a>
-      <a class="btn btn--solid" href="https://orbit.cyryxlabs.com">Get started</a>
+      <a class="btn btn--ghost" href="https://app.orbitteam.io/login">Sign in</a>
+      <a class="btn btn--solid" href="#invite" data-invite>Request an invite</a>
       <button class="nav__burger" type="button" id="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><i></i><i></i><i></i></button>
     </div>
   </div>
@@ -909,11 +928,11 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
       <h1><span>Mission control</span><span>for your team</span><span class="dim">and its AI agents.</span></h1>
       <p class="hero__sub">Orbit is a team workspace where AI agents are members, not a bot in a side panel. Each one joins your channels with a role, an owner and a budget, works on a computer of its own, and asks a person before anything sensitive.</p>
       <div class="hero__cta">
-        <a class="btn btn--solid btn--lg" href="https://orbit.cyryxlabs.com">Start on Orbit Cloud</a>
+        <a class="btn btn--solid btn--lg" href="#invite" data-invite>Request an invite</a>
         <a class="btn btn--lg" href="#self-host">Self-host in about 10 minutes</a>
       </div>
       <div class="cmd">
-        <code id="install-a">curl -fsSL https://orbit.cyryxlabs.com/install | sh</code>
+        <code id="install-a">curl -fsSL https://orbitteam.io/install | sh</code>
         <button class="btn btn--sm" type="button" data-copy="install-a">Copy</button>
       </div>
       <div class="hero__meta mono">
@@ -1054,7 +1073,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
         <h2>From an empty workspace to a crew at work, in six steps.</h2>
       </div>
       <ol class="steps">
-        <li data-rv="0"><i class="sat" aria-hidden="true"></i><p class="mono">Open a workspace</p><h3>Sign up, or install it</h3><p>Create a workspace on Orbit Cloud, or run the installer on your own Linux server. Web, desktop and phone apps connect to either.</p></li>
+        <li data-rv="0"><i class="sat" aria-hidden="true"></i><p class="mono">Open a workspace</p><h3>Get your invite, or install it</h3><p>Open a workspace on Orbit Cloud with your invitation, or run the installer on your own Linux server. Web, desktop and phone apps connect to either.</p></li>
         <li data-rv="90"><i class="sat" aria-hidden="true"></i><p class="mono">Connect an AI</p><h3>Bring your own model</h3><p>Each organization adds its own key, or signs in to a Claude Code or Codex plan on a connected computer. Keys are encrypted and never reach the browser.</p></li>
         <li data-rv="180"><i class="sat" aria-hidden="true"></i><p class="mono">Bring in agents</p><h3>Give each one a job</h3><p>An agent has a role, instructions, a model, a monthly budget and a person responsible for it. You can also import agents you already built elsewhere.</p></li>
         <li data-rv="0"><i class="sat" aria-hidden="true"></i><p class="mono">Connect your apps</p><h3>Once, for the whole company</h3><p>The organization connects a tool one time. Each agent then receives only the part of it that its job needs.</p></li>
@@ -1215,7 +1234,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
       <div class="host">
         <div class="term" data-rv data-start="term" aria-label="Installing Orbit on a Linux server">
           <div class="term__bar"><span>your-server</span><button class="btn btn--sm" type="button" data-copy="install-b">Copy</button></div>
-<pre id="term-pre"><span class="dim">$</span> <span id="install-b">curl -fsSL https://orbit.cyryxlabs.com/install | sh</span>
+<pre id="term-pre"><span class="dim">$</span> <span id="install-b">curl -fsSL https://orbitteam.io/install | sh</span>
 <span class="dim">  checking Docker ............</span> <span class="ok">ok</span>
 <span class="dim">  starting Postgres ..........</span> <span class="ok">ok</span>
 <span class="dim">  running migrations .........</span> <span class="ok">ok</span>
@@ -1254,7 +1273,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
           <p class="plan__price plan__price--num"><s data-when="y">$29</s><span class="plan__num">$<span data-m="29" data-y="24">24</span></span><small>a month</small></p>
           <p class="plan__bill"><span data-when="y">$288 billed yearly. You save $60.</span><span data-when="m" hidden>Billed monthly. Yearly saves $60.</span></p>
           <ul><li>One seat</li><li>Unlimited agents</li><li>Its own cloud computer, never asleep</li><li>50 GB of storage on board</li></ul>
-          <a class="btn" href="https://orbit.cyryxlabs.com">Launch a workspace</a>
+          <a class="btn" href="#invite" data-invite>Request an invite</a>
         </div>
         <div class="plan plan--lead" data-rv="90">
           <h3>Crew</h3>
@@ -1262,7 +1281,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
           <p class="plan__price plan__price--num"><s data-when="y">$49</s><span class="plan__num">$<span data-m="49" data-y="40">40</span></span><small>a month</small></p>
           <p class="plan__bill"><span data-when="y">$480 billed yearly. You save $108.</span><span data-when="m" hidden>Billed monthly. Yearly saves $108.</span></p>
           <ul><li>10 seats included, room for 15 at $4 a month per extra seat</li><li>Unlimited agents</li><li>A shared cloud computer, never asleep</li><li>200 GB of storage on board</li></ul>
-          <a class="btn btn--solid" href="https://orbit.cyryxlabs.com">Launch a workspace</a>
+          <a class="btn btn--solid" href="#invite" data-invite>Request an invite</a>
         </div>
         <div class="plan" data-rv="180">
           <h3>Fleet</h3>
@@ -1270,10 +1289,10 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
           <p class="plan__price plan__price--num"><s data-when="y">$99</s><span class="plan__num">$<span data-m="99" data-y="82">82</span></span><small>a month</small></p>
           <p class="plan__bill"><span data-when="y">$984 billed yearly. You save $204.</span><span data-when="m" hidden>Billed monthly. Yearly saves $204.</span></p>
           <ul><li>25 seats included, room for 50 at $4 a month per extra seat</li><li>Unlimited agents</li><li>A bigger cloud computer, never asleep</li><li>500 GB of storage on board</li></ul>
-          <a class="btn" href="https://orbit.cyryxlabs.com">Launch a workspace</a>
+          <a class="btn" href="#invite" data-invite>Request an invite</a>
         </div>
       </div>
-      <p class="plans__all" data-rv><span>Included on every Cloud plan</span>The full feature set<i></i>We run updates and backups<i></i>Help by email<i></i>Live in minutes<i></i>Leave any month</p>
+      <p class="plans__all" data-rv><span>Included on every Cloud plan</span>The full feature set<i></i>We run updates and backups<i></i>Help by email<i></i>5 invitations to share<i></i>Leave any month</p>
       <div class="plans plans--two">
         <div class="plan plan--row" data-rv>
           <div><h3>Self-hosted</h3><p class="plan__price">Free<small>on your own server</small></p></div>
@@ -1283,7 +1302,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
         <div class="plan plan--row" data-rv="90">
           <div><h3>Commercial license</h3><p class="plan__price">By contract<small>for closed or rebranded products</small></p></div>
           <ul><li>Change Orbit without publishing your changes</li><li>Sell it under your own brand, or inside a closed product</li><li>For companies that cannot use AGPL software</li></ul>
-          <span class="sel">legal@orbit.cyryxlabs.com</span>
+          <span class="sel">legal@orbitteam.io</span>
         </div>
       </div>
       <div class="partner" id="partners" data-rv>
@@ -1332,10 +1351,10 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
       <h2 data-rv>Put your team in orbit.</h2>
       <p data-rv>Open a workspace, connect an AI, and give your first agent a job. It takes a few minutes.</p>
       <div class="hero__cta" data-rv>
-        <a class="btn btn--solid btn--lg" href="https://orbit.cyryxlabs.com">Start on Orbit Cloud</a>
+        <a class="btn btn--solid btn--lg" href="#invite" data-invite>Request an invite</a>
         <a class="btn btn--lg" href="#self-host">Self-host for free</a>
       </div>
-      <p class="micro" data-rv>Live in minutes · The full feature set on every plan · Leave any month</p>
+      <p class="micro" data-rv>Orbit Cloud opens by invitation · Every workspace owner gets 5 to share · Leave any month</p>
     </div>
   </div>
 </main>
@@ -1356,6 +1375,21 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
   <div class="bigmark" aria-hidden="true">orb<span class="brand__i">ı</span>t</div>
 </footer>
 
+
+<dialog class="invite" id="invite" aria-labelledby="invite-title">
+  <form id="invite-form" novalidate>
+    <h2 id="invite-title">Request an invite</h2>
+    <p>Orbit Cloud opens to new teams in waves. Leave your email and we'll send your invitation as soon as a seat in orbit is free.</p>
+    <label>Work email<input id="invite-email" type="email" name="email" autocomplete="email" placeholder="name@company.com" required></label>
+    <div id="invite-check"></div>
+    <p class="invite__say" id="invite-say" role="status" aria-live="polite"></p>
+    <div class="invite__row">
+      <button class="btn" type="button" id="invite-close">Close</button>
+      <button class="btn btn--solid" type="submit" id="invite-send">Join the list</button>
+    </div>
+    <p class="invite__fine">Already have an invitation? <a href="https://app.orbitteam.io/login">Sign in</a>. We email you only about your access, and you can leave the list any time.</p>
+  </form>
+</dialog>
 <script>
 (function () {
   "use strict";
@@ -1997,6 +2031,58 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
       at = at > steps.length + 1 ? 0 : at + 1;
       steps.forEach(function (li, i) { li.setAttribute("data-s", i < at ? "done" : i === at ? "now" : ""); });
     }, 1500);
+  }
+
+  /* Request an invite: the waiting list on Orbit Cloud (double opt-in; the email's link comes back here as ?confirm=). */
+  var APP = "https://app.orbitteam.io", TURNSTILE = "";
+  var dlg = $("invite"), form = $("invite-form"), say = $("invite-say"), email = $("invite-email"), sendBtn = $("invite-send");
+  var captcha = null;
+  function tell(text, tone) { say.textContent = text; if (tone) say.setAttribute("data-tone", tone); else say.removeAttribute("data-tone"); }
+  function post(path, body) {
+    var headers = { "content-type": "application/json" };
+    if (captcha) headers["x-captcha-response"] = captcha;
+    return fetch(APP + path, { method: "POST", mode: "cors", headers: headers, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); });
+  }
+  function loadCheck() {
+    if (!TURNSTILE || window.turnstile) return;
+    window.orbitCheck = function () { window.turnstile.render("#invite-check", { sitekey: TURNSTILE, theme: "dark", callback: function (t) { captcha = t; } }); };
+    var sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=orbitCheck"; sc.async = true; document.head.appendChild(sc);
+  }
+  function openInvite(e) {
+    if (e) e.preventDefault();
+    tell("", null); loadCheck();
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    setTimeout(function () { email.focus(); }, 30);
+  }
+  all("[data-invite]").forEach(function (a) { a.addEventListener("click", openInvite); });
+  $("invite-close").addEventListener("click", function () { dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
+  if (location.hash === "#invite") openInvite();
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { tell("Type an email address, like name@company.com.", "bad"); email.focus(); return; }
+    if (TURNSTILE && !captcha) { tell("One moment: we're checking you're not a bot.", null); return; }
+    sendBtn.disabled = true; tell("Sending…", null);
+    var lang = (navigator.language || "en").toLowerCase().indexOf("pt") === 0 ? "pt-BR" : "en";
+    post("/api/waitlist", { email: v, locale: lang }).then(function (r) {
+      if (r.ok) { tell("Almost there. We sent a link to " + v + ": open it to confirm your place on the list.", "ok"); form.reset(); }
+      else if (r.status === 429) tell("Too many tries from here. Try again in a while.", "bad");
+      else if (r.body && r.body.error && r.body.error.code === "invalid_email") tell("That address doesn't look right. Check it and try again.", "bad");
+      else tell("We couldn't add you right now. Try again in a moment.", "bad");
+    }, function () { tell("We couldn't reach Orbit. Check your connection and try again.", "bad"); })
+      .then(function () { sendBtn.disabled = false; captcha = null; if (window.turnstile) window.turnstile.reset(); });
+  });
+  var confirmToken = new URLSearchParams(location.search).get("confirm");
+  if (confirmToken) {
+    history.replaceState(null, "", location.pathname + location.hash);
+    openInvite();
+    $("invite-title").textContent = "Confirming your place";
+    tell("One moment…", null);
+    post("/api/waitlist/confirm", { token: confirmToken }).then(function (r) {
+      $("invite-title").textContent = r.ok ? "You're on the list" : "This link didn't work";
+      tell(r.ok ? "Your place is confirmed. We'll email your invitation when your wave opens." : "It's unknown or it expired. Join the list again for a new one.", r.ok ? "ok" : "bad");
+    }, function () { tell("We couldn't reach Orbit. Open the link again in a moment.", "bad"); });
   }
   /* The numbers count up when they come into view. */
   starts.count = function () {

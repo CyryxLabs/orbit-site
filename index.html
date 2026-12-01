@@ -49,7 +49,6 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
-main { overflow-x: clip; }
 body {
   margin: 0;
   background: var(--space);
@@ -748,6 +747,133 @@ footer { border-top: 0; padding-bottom: 0; background: linear-gradient(180deg, r
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.6 10.4l2.9 2.9 5.9-6.4' fill='none' stroke='%23042a25' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat, linear-gradient(160deg, #b9fff3, #17b9a6); }
 .trail li[data-s="now"] { color: var(--ink); }
 .trail li[data-s="now"]::before { box-shadow: inset 0 0 0 1.5px var(--lyra), 0 0 12px var(--lyra); animation: live 1.2s ease-in-out infinite; }
+
+/* ---------- Every browser: what an engine lacks falls back to something plain, and nothing costly runs where it cannot be afforded. ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+/* Nothing on the page is wider than the window, so no box clips its sides: a tall box that clips (overflow: clip)
+   is left unpainted by Safari's engine after a jump down the page. */
+/* The sky keeps the tallest window a phone has, so no strip opens under it while the browser's bars hide. */
+.nebula, #sky, .grain { height: 100vh; height: 100lvh; bottom: auto; }
+/* A ring's light turns by a registered angle; without that, the ring still shows, at rest. */
+.mc::before, .plan--lead::before, .vgrid::after { --a: 0deg; }
+/* What waits to appear moves and fades, with no blur: a filter on every block is slow outside Chromium. */
+.rv-wait, .versus.rv-wait .vrow { filter: none; }
+.vrow__a > span { filter: none; transition: opacity 450ms var(--out), transform 450ms var(--out); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+/* Colors mixed in the browser, as plain ones for an engine that cannot mix. */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  header.nav { background: rgba(7, 8, 11, 0.7); }
+  .mc { background: rgba(8, 9, 12, 0.92); }
+  .appr[data-state="waiting"] { border-color: rgba(229, 50, 45, 0.5); }
+  .panel { background: rgba(16, 17, 22, 0.88); }
+  .tag--ask { border-color: rgba(229, 50, 45, 0.6); }
+  .tablewrap { background: rgba(16, 17, 22, 0.7); }
+  .plan { background: rgba(16, 17, 22, 0.85); }
+  .tool:hover i, .tool.on i { background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 30px -6px var(--c), 0 14px 26px -16px #000; }
+}
+/* The glass of the bar, as a solid pane where a browser cannot blur what is behind it. */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  header.nav .nav__in { background: linear-gradient(180deg, rgba(24, 26, 34, 0.96), rgba(10, 11, 15, 0.96)); }
+}
+/* A device the script found slow, and every touch screen: no grain blended over the page, no blurred clouds. */
+html[data-lite] .grain, html[data-lite] .glow { display: none; }
+html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
+@media (hover: none), (max-width: 980px) {
+  .grain { display: none; }
+  .nebula i { filter: none; opacity: 0.34; will-change: auto; }
+}
+/* A pressed button's shine stays where there is no pointer to leave it. */
+@media (hover: none) {
+  .btn--solid:hover::after { transform: translateX(-120%); transition: none; }
+  .btn:hover { background: rgba(255, 255, 255, 0.02); border-color: var(--line-strong); }
+  .btn--solid:hover { background: linear-gradient(180deg, #ffffff, #dedbd3); border-color: transparent; }
+  .foot a { padding: 9px 0; }
+}
+
+/* ---------- The bar on a phone: the sections behind one button, as a sheet under the bar. ---------- */
+.nav__burger { display: none; }
+.nav__links .nav__gh { display: none; }
+@media (max-width: 860px) {
+  header.nav .nav__in { gap: 10px; padding-right: 8px; }
+  .nav__end { gap: 8px; }
+  .nav__burger { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 11px; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); color: var(--ink); cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .nav__burger i { position: absolute; left: 12px; right: 12px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform 320ms var(--out), opacity 200ms; }
+  .nav__burger i:nth-child(1) { transform: translateY(-5px); }
+  .nav__burger i:nth-child(3) { transform: translateY(5px); }
+  header.nav[data-open] .nav__burger i:nth-child(1) { transform: rotate(45deg); }
+  header.nav[data-open] .nav__burger i:nth-child(2) { opacity: 0; }
+  header.nav[data-open] .nav__burger i:nth-child(3) { transform: rotate(-45deg); }
+  .nav__links { display: flex; position: absolute; left: 0; right: 0; top: calc(100% + 8px); margin: 0; flex-direction: column; gap: 2px; padding: 8px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(22, 24, 32, 0.99), rgba(10, 11, 15, 0.99));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 30px 70px -20px rgba(0, 0, 0, 0.95), 0 0 80px -40px rgba(90, 120, 255, 0.6);
+    opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.98); transform-origin: 50% 0; pointer-events: none;
+    transition: opacity 220ms var(--out), transform 320ms var(--out), visibility 0s linear 320ms; }
+  header.nav[data-open] .nav__links { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity 220ms var(--out), transform 320ms var(--out), visibility 0s; }
+  .nav__links a, .nav__links .nav__gh { display: flex; align-items: center; height: 48px; padding: 0 14px; border-radius: 12px; font-size: 16px; color: var(--ink); }
+  .nav__links a::after { display: none; }
+  .nav__links a:active { background: rgba(255, 255, 255, 0.07); }
+  .nav__links .nav__gh { margin-top: 6px; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; color: var(--muted); }
+}
+
+/* ---------- The hero on a phone and a tablet: the system first, as on a desktop it is the first thing seen. ---------- */
+@media (max-width: 980px) {
+  .hero { padding-block: 0 4px; }
+  .hero__scene { order: -1; height: clamp(250px, 70vw, 380px); margin-bottom: -6px; }
+  .hero__scene canvas { top: -20px; height: calc(100% + 40px); }
+}
+@media (max-width: 540px) {
+  .hero h1 { margin-top: 18px; font-size: clamp(38px, 11.2vw, 46px); }
+  .hero__sub { margin-top: 18px; }
+  .hero__cta { margin-top: 24px; gap: 10px; }
+  .hero__cta .btn { flex: 1 1 100%; }
+  .cmd { display: flex; }
+  .cmd code { flex: 1; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); scrollbar-width: none; }
+  .cmd code::-webkit-scrollbar { display: none; }
+  .close .hero__cta .btn { flex: 0 1 auto; }
+}
+
+/* ---------- The miniature on a phone: the same three panes, stacked: the crew as a strip, the chat, what needs you. ---------- */
+@media (max-width: 900px) {
+  .mc__body { min-height: 0; }
+  .mc__side { display: flex; flex-direction: row; align-items: center; gap: 4px; padding: 8px 10px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
+  .mc__side::-webkit-scrollbar { display: none; }
+  .mc__side .mc__label { display: none; }
+  .mc__side .mc__row { flex: none; gap: 7px; padding: 5px 9px; }
+  .mc__side .mc__row small { margin-left: 0; }
+  .mc__side .mc__row:nth-child(3), .mc__side .mc__row:nth-child(4) { display: none; }
+  .mc__chat { min-height: 400px; }
+  .mc__needs { display: block; border-left: 0; border-top: 1px solid var(--line); }
+  .needs__item, .needs__calm { margin-top: 10px; }
+}
+
+/* ---------- Sections on a phone: nothing ragged, everything a thumb can press. ---------- */
+@media (max-width: 540px) {
+  .groups p { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 2px; }
+  .tool { width: auto; min-width: 0; }
+  .tool i { width: 42px; height: 42px; border-radius: 12px; }
+  .tool svg, .tool img { width: 21px; height: 21px; }
+  .tool b { font-size: 10px; overflow-wrap: anywhere; }
+  .close__crew { flex-wrap: nowrap; gap: clamp(8px, 3.6vw, 26px); }
+  .close__crew .pl { width: clamp(34px, 10.5vw, 42px); height: clamp(34px, 10.5vw, 42px); }
+  .foot a { padding: 9px 0; }
+  .foot h4 { margin-bottom: 4px; }
+  .faq summary { min-height: 56px; }
+  .versus__tabs { display: flex; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .versus__tabs::-webkit-scrollbar { display: none; }
+  .versus__tabs button { flex: none; height: 40px; }
+  .bill button { height: 44px; }
+}
+@media (max-width: 339px) {
+  .groups p { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 379px) {
+  .tool i { width: 38px; height: 38px; border-radius: 11px; }
+  .tool b { font-size: 9.5px; }
+  .eyebrow { gap: 8px; padding: 0 10px 0 8px; font-size: 10px; letter-spacing: 0.06em; white-space: nowrap; }
+}
 </style>
 </head>
 <body>
@@ -760,16 +886,18 @@ footer { border-top: 0; padding-bottom: 0; background: linear-gradient(180deg, r
 <header class="nav">
   <div class="wrap nav__in">
     <a class="brand" href="#top" aria-label="Orbit, to the top"><span class="logo" data-logo></span><span aria-hidden="true">orb<span class="brand__i">ı</span>t</span></a>
-    <nav class="nav__links" aria-label="Sections">
+    <nav class="nav__links" id="nav-links" aria-label="Sections">
       <a href="#product">Product</a>
       <a href="#how">How it works</a>
       <a href="#self-host">Self-host</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a class="nav__gh" href="https://github.com/CyryxLabs/Orbit">GitHub</a>
     </nav>
     <div class="nav__end">
       <a class="btn btn--ghost" href="https://github.com/CyryxLabs/Orbit">GitHub</a>
       <a class="btn btn--solid" href="https://orbit.cyryxlabs.com">Get started</a>
+      <button class="nav__burger" type="button" id="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><i></i><i></i><i></i></button>
     </div>
   </div>
 </header>
@@ -1662,17 +1790,38 @@ footer { border-top: 0; padding-bottom: 0; background: linear-gradient(180deg, r
   }
 
   /* ---------- one clock for everything that is drawn ---------- */
-  var frame = 0;
+  var frame = 0, lastMs = 0, slow = 0, judged = 0, lite = 0;
+  /* A device that cannot keep up draws less: first at one pixel per point, then the sky and the scene at half the
+     rate, with no grain or blurred clouds over the page (html[data-lite]). Judged twice, a second apart, after the
+     page has settled; a hidden tab's long pause is not a slow frame. */
+  function judge(ms) {
+    var dt = ms - lastMs; lastMs = ms;
+    if (frame < 40 || dt > 400 || lite > 1) return;
+    judged++; if (dt > 34) slow++;
+    if (judged < 70) return;
+    if (slow > judged * 0.45) { lite++; if (lite === 1) { CAP = 1; resize(true); } else document.documentElement.setAttribute("data-lite", ""); }
+    else if (lite === 0 && slow < judged * 0.1) lite = 3;
+    judged = 0; slow = 0;
+  }
   function loop(ms) {
-    var t = ms / 1000; frame++;
-    if (frame % 2) drawSky(t); else drawActors(t);
-    if (sysVis) drawScene(t);
+    var t = ms / 1000; frame++; judge(ms);
+    var half = lite > 1 && lite < 3;
+    if (frame % 2) { if (!half || frame % 4 === 1) drawSky(t); } else drawActors(t);
+    if (sysVis && (!half || frame % 2)) drawScene(t);
     finish();
     if (frame % 24 === 0) rects();
     requestAnimationFrame(loop);
   }
   function still() { drawSky(2); drawActors(2); drawScene(2); }
-  function resize() { DPR = Math.min(window.devicePixelRatio || 1, 2); sizeSky(); sizeScene(); actors.forEach(sizeActor); rects(); if (reduced) still(); }
+  var CAP = 2, lastW = innerWidth, lastH = innerHeight;
+  /* A phone's bars hide and show as the page scrolls, and each time the window says it changed size: only a new
+     width, or a height that is really another one, lays the sky out again. */
+  function resize(force) {
+    var w = innerWidth, h = innerHeight, same = w === lastW && Math.abs(h - lastH) < 160;
+    if (same && force !== true) { sizeScene(); rects(); return; }
+    lastW = w; lastH = h;
+    DPR = Math.min(window.devicePixelRatio || 1, CAP); sizeSky(); sizeScene(); actors.forEach(sizeActor); rects(); if (reduced) still();
+  }
   mount(document); sizeSky(); sizeScene(); rects();
   if (window.ResizeObserver && sys) new ResizeObserver(function () { sizeScene(); if (reduced) still(); }).observe(sys);
   addEventListener("resize", resize); addEventListener("scroll", function () { if (reduced) { drawSky(2); finish(); } }, { passive: true });
@@ -1737,8 +1886,30 @@ footer { border-top: 0; padding-bottom: 0; background: linear-gradient(180deg, r
         el.style.transitionDelay = (el.getAttribute("data-rv") || 0) + "ms"; el.classList.remove("rv-wait");
         var s = el.getAttribute("data-start"); if (s && starts[s]) starts[s]();
       });
-    }, { threshold: 0.18 });
+    }, { threshold: 0.01, rootMargin: "0px 0px 12% 0px" });
     all("[data-rv]").forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top > innerHeight * 0.92) el.classList.add("rv-wait"); seen.observe(el); });
+    /* A jump down the page (a link, a dragged scroll bar, a browser slow to report) must never leave a blank screen:
+       whatever still waits and is on the screen, or above it, shows at once. */
+    var sweepAt = 0;
+    var sweep = function () {
+      sweepAt = 0;
+      all(".rv-wait").forEach(function (el) {
+        if (el.getBoundingClientRect().top > innerHeight) return;
+        seen.unobserve(el); el.style.transitionDelay = "0ms"; el.classList.remove("rv-wait");
+        var s = el.getAttribute("data-start"); if (s && starts[s]) starts[s]();
+      });
+    };
+    addEventListener("scroll", function () { if (!sweepAt) sweepAt = setTimeout(sweep, 260); }, { passive: true });
+  }
+
+  /* ---------- the bar's menu on a phone ---------- */
+  var navBar = document.querySelector("header.nav"), burger = $("nav-burger");
+  if (navBar && burger) {
+    var menu = function (open) { if (open) navBar.setAttribute("data-open", ""); else navBar.removeAttribute("data-open"); burger.setAttribute("aria-expanded", open ? "true" : "false"); };
+    burger.addEventListener("click", function (e) { e.stopPropagation(); menu(!navBar.hasAttribute("data-open")); });
+    document.addEventListener("click", function (e) { if (navBar.hasAttribute("data-open") && (!navBar.contains(e.target) || (e.target.closest && e.target.closest("a")))) menu(false); });
+    document.addEventListener("keydown", function (e) { if ((e.key === "Escape" || e.keyCode === 27) && navBar.hasAttribute("data-open")) { menu(false); burger.focus(); } });
+    addEventListener("resize", function () { if (innerWidth > 860) menu(false); });
   }
 
   /* The terminal types its lines when it comes into view. */

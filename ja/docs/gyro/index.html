@@ -56,7 +56,7 @@ pre code { padding: 0; background: none; overflow-wrap: normal; }
 <h2 id="setup"><a href="#setup">設定する</a></h2>
 <ul><li><a href="https://console.typesafe.ai" rel="noopener">https://console.typesafe.ai</a> を開き、Google かメールアドレスでログインします。新しいアカウントも同じ方法で作れます。</li><li>コンソールでクレジットを追加します。Gyro は前払い制です。</li><li><a href="https://console.typesafe.ai/keys" rel="noopener">https://console.typesafe.ai/keys</a> を開いてキーを作成し、すぐにコピーします。</li><li>Orbit で <b>設定 › AIと使用量</b> を開き、<b>Gyro</b> の欄に貼り付けます。キーを見られるのは、このサーバーを設定した人だけです。</li></ul>
 <p>すでに OpenRouter を使っているなら、<b>Gyro</b> で <b>OpenRouter</b> を選んで <a href="https://openrouter.ai/keys" rel="noopener">https://openrouter.ai/keys</a> のキーを貼り付けるか、ワークスペースの OpenRouter キーでワンクリックで Gyro をオンにできます。同じ Gyro が、同じ料金で OpenRouter 経由で請求されます。</p>
-<p>Docker で運用しているサーバーでは、代わりに <code>.env</code> の <code>TYPESAFE_API_KEY</code> にキーを入れることもできます。その場合は設定画面のキーより優先されます。</p>
+<p>Docker で運用しているサーバーでは、代わりに <code>.env</code> の <code>GYRO_API_KEY</code> にキーを入れることもできます。その場合は設定画面のキーより優先されます。</p>
 <h2 id="cost"><a href="#cost">料金</a></h2>
 <ul><li>Gyro が読むトークン100万あたり US$ 0.042 です。Gyro の回答は無料です。答える人を選ぶのに約2,500トークンを読むので、約 US$ 0.0001 です。スクリーンショットは約3,900トークンです。</li><li>購入したクレジットは12か月有効です。Gyro のクレジットが切れないよう、コンソールで自動チャージをオンにしてください。</li><li><b>設定 › AIと使用量</b> で、今月 Gyro が行った判断の数とそのコストを確認できます。</li></ul>
 <h2 id="data"><a href="#data">あなたのデータ</a></h2>

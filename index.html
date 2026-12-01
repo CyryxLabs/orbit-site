@@ -37,7 +37,7 @@
   --faint: #6f6d67;
   --signal: #e5322d;
   --ok: #46c58b;
-  --atlas: #2f6bff;
+  --argo: #2f6bff;
   --vega: #8b6cff;
   --lyra: #17b9a6;
   --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -942,7 +942,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
           <span class="mc__row">Tasks</span>
           <span class="mc__row">Drive</span>
           <span class="mc__label">Crew</span>
-          <span class="mc__row"><span class="pl" data-agent="atlas" data-busy></span>Atlas <small id="mc-atlas">working</small></span>
+          <span class="mc__row"><span class="pl" data-agent="argo" data-busy></span>Argo <small id="mc-argo">working</small></span>
           <span class="mc__row"><span class="pl" data-agent="vega"></span>Vega</span>
           <span class="mc__row"><span class="pl" data-agent="lyra"></span>Lyra</span>
           <span class="mc__row"><span class="pl" data-agent="orion"></span>Orion</span>
@@ -956,20 +956,20 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
             <div class="msg" id="mc-m1">
               <span class="face">MR</span>
               <div><b>Maya</b><time>10:42</time>
-                <p><span class="at">@Atlas</span> checkout errors jumped after the last deploy. Was it ours?</p></div>
+                <p><span class="at">@Argo</span> checkout errors jumped after the last deploy. Was it ours?</p></div>
             </div>
             <div class="msg" id="mc-typing" hidden>
-              <span class="pl" data-agent="atlas" data-busy></span>
-              <div><b>Atlas</b><div class="typing" aria-label="Atlas is writing"><i></i><i></i><i></i></div></div>
+              <span class="pl" data-agent="argo" data-busy></span>
+              <div><b>Argo</b><div class="typing" aria-label="Argo is writing"><i></i><i></i><i></i></div></div>
             </div>
             <div class="msg" id="mc-m2">
-              <span class="pl" data-agent="atlas"></span>
-              <div><b>Atlas</b><time>10:43</time>
+              <span class="pl" data-agent="argo"></span>
+              <div><b>Argo</b><time>10:43</time>
                 <p>Yes. The errors start two minutes after pull request #482 went out, in the payment retry path. Rolling back restores the previous build while we fix it. That touches production, so I need a yes from you.</p>
                 <p class="work" id="mc-work">read 3 error reports · compared 2 deploys · 41 s</p>
                 <div class="appr" id="appr" data-state="waiting">
                   <div class="appr__head"><i></i><span id="appr-title">Roll back production to build 2291</span></div>
-                  <p class="appr__sub" id="appr-sub">Asked by Atlas. It runs once, exactly as approved.</p>
+                  <p class="appr__sub" id="appr-sub">Asked by Argo. It runs once, exactly as approved.</p>
                   <div class="appr__act" id="appr-act">
                     <button class="btn btn--solid btn--sm" type="button" id="approve">Approve</button>
                     <button class="btn btn--sm" type="button" id="refuse">Refuse</button>
@@ -983,7 +983,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
         <div class="mc__needs">
           <div class="needs__head"><span class="needs__dot" id="needs-dot" data-on></span>Needs you<span class="needs__count" id="needs-count">1</span></div>
           <div id="needs-body">
-            <div class="needs__item"><b>Roll back production</b><span>Atlas is waiting in #engineering</span></div>
+            <div class="needs__item"><b>Roll back production</b><span>Argo is waiting in #engineering</span></div>
           </div>
         </div>
       </div>
@@ -1040,7 +1040,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
         </div>
         <div class="panel duo__hub" data-rv="120" aria-label="People and agents around one shared memory">
           <h3>A crew that learns together</h3>
-          <div class="hub" aria-hidden="true"><span class="hub__core"><span class="logo" data-logo></span></span><i style="--t:-90deg;--d:0ms"></i><b style="--t:-90deg"><span class="face">MR</span></b><i style="--t:-30deg;--d:430ms"></i><b style="--t:-30deg"><span class="pl" data-agent="atlas"></span></b><i style="--t:30deg;--d:860ms"></i><b style="--t:30deg"><span class="face">DK</span></b><i style="--t:90deg;--d:1290ms"></i><b style="--t:90deg"><span class="pl" data-agent="vega"></span></b><i style="--t:150deg;--d:1720ms"></i><b style="--t:150deg"><span class="face">PS</span></b><i style="--t:210deg;--d:2150ms"></i><b style="--t:210deg"><span class="pl" data-agent="lyra"></span></b></div>
+          <div class="hub" aria-hidden="true"><span class="hub__core"><span class="logo" data-logo></span></span><i style="--t:-90deg;--d:0ms"></i><b style="--t:-90deg"><span class="face">MR</span></b><i style="--t:-30deg;--d:430ms"></i><b style="--t:-30deg"><span class="pl" data-agent="argo"></span></b><i style="--t:30deg;--d:860ms"></i><b style="--t:30deg"><span class="face">DK</span></b><i style="--t:90deg;--d:1290ms"></i><b style="--t:90deg"><span class="pl" data-agent="vega"></span></b><i style="--t:150deg;--d:1720ms"></i><b style="--t:150deg"><span class="face">PS</span></b><i style="--t:210deg;--d:2150ms"></i><b style="--t:210deg"><span class="pl" data-agent="lyra"></span></b></div>
           <p>One memory for people and agents: the channels, the wiki, the tasks and the files. It grows with every conversation.</p>
         </div>
       </div>
@@ -1088,7 +1088,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
             <div class="card"><b>Update onboarding guide</b><div><span class="pl" data-agent="lyra"></span>Lyra · writing</div></div>
           </div>
           <div id="col-review"><h4>In review</h4>
-            <div class="card"><b>Rate limit on export API</b><div><span class="pl" data-agent="atlas"></span>Atlas · pull request open</div></div>
+            <div class="card"><b>Rate limit on export API</b><div><span class="pl" data-agent="argo"></span>Argo · pull request open</div></div>
           </div>
         </div>
         <div class="docs">
@@ -1328,7 +1328,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
   <div class="close">
     <div class="close__rings" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
-      <div class="close__crew" aria-hidden="true" data-rv><span class="pl" data-agent="atlas"></span><span class="pl" data-agent="vega"></span><span class="pl" data-agent="lyra"></span><span class="pl" data-agent="orion"></span><span class="pl" data-agent="cosmo"></span><span class="pl" data-agent="nova"></span></div>
+      <div class="close__crew" aria-hidden="true" data-rv><span class="pl" data-agent="argo"></span><span class="pl" data-agent="vega"></span><span class="pl" data-agent="lyra"></span><span class="pl" data-agent="orion"></span><span class="pl" data-agent="cosmo"></span><span class="pl" data-agent="nova"></span></div>
       <h2 data-rv>Put your team in orbit.</h2>
       <p data-rv>Open a workspace, connect an AI, and give your first agent a job. It takes a few minutes.</p>
       <div class="hero__cta" data-rv>
@@ -1386,8 +1386,8 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
 
   /* ---------- the six agents: each its own world ---------- */
   var AG = {
-    /* Atlas: an ocean world with continents and clouds, a double ring and a moon that rides it. */
-    atlas: { c: "#2f6bff", seed: 1, eyes: "pill",
+    /* Argo: an ocean world with continents and clouds, a double ring and a moon that rides it. */
+    argo: { c: "#2f6bff", seed: 1, eyes: "pill",
       surface: function (c, r, t) {
         var L = [[0, -0.25, 0.34, 0.22], [0.7, 0.18, 0.2, 0.3], [2.1, 0.32, 0.4, 0.2], [3.4, -0.42, 0.3, 0.18], [4.4, 0.12, 0.26, 0.28], [5.3, -0.12, 0.18, 0.14]], i;
         for (i = 0; i < L.length; i++) feat(c, r, t * 0.25, L[i][0], L[i][1], L[i][2], L[i][3], "rgba(98,230,168,.62)");
@@ -1667,7 +1667,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
   /* ---------- the hero: an orbital system, the workspace at its centre and the crew around it ---------- */
   var sys = $("system"), sx = sys && sys.getContext && sys.getContext("2d"), SW = 0, SH = 0, sysRect = null, sysVis = true, sceneT0 = -1, sceneIn = false, DUST = [], placed = [];
   var CREW = [
-    { n: "atlas", o: 0, a: 1.2, label: "Atlas", doing: "needs your approval", ping: true },
+    { n: "argo", o: 0, a: 1.2, label: "Argo", doing: "needs your approval", ping: true },
     { n: "nova", o: 0, a: 4.4, label: "Nova", doing: "answering support" },
     { n: "vega", o: 1, a: 0.3, label: "Vega", doing: "closing the month", busy: true },
     { n: "cosmo", o: 1, a: 3.35, label: "Cosmo", doing: "filing documents" },
@@ -1848,16 +1848,16 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
   }
   function waiting() {
     var after = $("mc-after"); if (after) after.remove();
-    $("appr").setAttribute("data-state", "waiting"); $("appr-sub").textContent = first.sub; $("appr-act").innerHTML = first.act; $("mc-atlas").textContent = "working";
+    $("appr").setAttribute("data-state", "waiting"); $("appr-sub").textContent = first.sub; $("appr-act").innerHTML = first.act; $("mc-argo").textContent = "working";
   }
   function settle(approved) {
     clearTimers(); $("mc-typing").hidden = true; $("mc-m2").hidden = false; $("mc-work").hidden = false; $("appr").hidden = false;
     $("appr").setAttribute("data-state", approved ? "approved" : "refused");
     $("appr-sub").textContent = approved ? "Approved by you at 10:44. It ran once." : "Refused by you at 10:44. Nothing ran.";
     $("appr-act").innerHTML = '<button class="btn btn--sm" type="button" id="replay">Replay</button>';
-    needs(false); $("mc-atlas").textContent = approved ? "done" : "";
+    needs(false); $("mc-argo").textContent = approved ? "done" : "";
     var m = document.createElement("div"); m.className = "msg arrive"; m.id = "mc-after";
-    m.innerHTML = '<span class="pl" data-agent="atlas"></span><div><b>Atlas</b><time>10:45</time><p>' +
+    m.innerHTML = '<span class="pl" data-agent="argo"></span><div><b>Argo</b><time>10:45</time><p>' +
       (approved ? "Done. Production is back on build 2291 and the error rate is at its usual level. I opened a task for the fix on #482 and gave it to Maya."
                 : "Understood, production stays as it is. I opened a task for the fix on #482 and will keep watching the error rate.") + "</p></div>";
     $("mc-msgs").appendChild(m); mount(m);

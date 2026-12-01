@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De computer van de werkruimte · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/nl/docs/workspace-computer"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/workspace-computer"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/workspace-computer"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/workspace-computer"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/workspace-computer"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/workspace-computer"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/workspace-computer"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/workspace-computer"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/workspace-computer"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/workspace-computer"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/workspace-computer"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/workspace-computer"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/workspace-computer"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/workspace-computer"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/workspace-computer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/nl/docs">Documentatie</a>
+  <a class="cta" href="/#invite">Uitnodiging aanvragen</a>
+</div></header>
+<main>
+<h1>De computer van de werkruimte</h1>
+<p class="summary">Elke werkruimte krijgt een eigen computer die altijd aanstaat, waar de agents werken.</p>
+<h2 id="what"><a href="#what">Wat het is</a></h2>
+<p>Een computer alleen voor deze werkruimte, die altijd aanstaat. Elke agent heeft er een eigen gebruiker, met een eigen map, scherm, browser en bestanden. Op de pagina van een agent kun je meekijken terwijl hij werkt, en de controle overnemen als dat nodig is.</p>
+<h2 id="own"><a href="#own">Je eigen computers en telefoons</a></h2>
+<p>Agents kunnen ook werken op computers en telefoons die je zelf meebrengt: een Mac of een pc met de Orbit-app, een server, een Android-telefoon of een iPhone. Zie <a href="/nl/docs/computers">Je computers en telefoons</a>.</p>
+<h2 id="plans"><a href="#plans">Je AI-abonnementen</a></h2>
+<p>Je agents kunnen denken met je eigen AI-abonnement, zoals Claude, ChatGPT, GLM of Kimi, ingelogd op deze computer: geen API-sleutel nodig. Het account blijft op deze computer, en Orbit ziet nooit het wachtwoord of de toegang.</p>
+<p>De abonnementen AI Pro en Ultra van Google werken hier niet: de voorwaarden van Google staan ze niet toe in andere producten. Een Gemini-API-sleutel wel.</p>
+<h2 id="size"><a href="#size">Hoe groot hij is</a></h2>
+<p>De CPU's, het geheugen en de schijf staan in <b>Instellingen › Apparaten</b>.</p>
+<h2 id="trouble"><a href="#trouble">Als hij niet meer reageert</a></h2>
+<p>Meestal is hij binnen een paar minuten terug, en we zijn ermee bezig: je hoeft zelf niets te doen.</p>
+<nav class="langs" aria-label="Andere talen"><a href="/docs/workspace-computer" hreflang="en" lang="en">English</a><a href="/pt/docs/workspace-computer" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/workspace-computer" hreflang="es" lang="es">Español</a><a href="/fr/docs/workspace-computer" hreflang="fr" lang="fr">Français</a><a href="/de/docs/workspace-computer" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/workspace-computer" hreflang="it" lang="it">Italiano</a><a href="/ja/docs/workspace-computer" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/workspace-computer" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/workspace-computer" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/workspace-computer" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/workspace-computer" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/workspace-computer" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/workspace-computer" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

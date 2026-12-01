@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的电脑和手机 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/zh/docs/computers"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/computers"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/computers"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/computers"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/computers"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/computers"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/computers"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/computers"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/computers"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/computers"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/computers"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/computers"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/computers"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/computers"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/computers">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/zh/docs">文档</a>
+  <a class="cta" href="/#invite">申请邀请</a>
+</div></header>
+<main>
+<h1>你的电脑和手机</h1>
+<p class="summary">带上 Mac、PC、Linux 电脑、服务器或手机，你的智能体就能在上面工作。在 Orbit Cloud 和你自己的服务器上都一样。</p>
+<h2 id="app"><a href="#app">通过 Orbit 应用</a></h2>
+<p>在那台电脑上安装并打开应用，登录你的工作区。它会问 <b>允许 &lt;workspace&gt; 的智能体使用这台 Mac？</b>（Windows 上是这台 PC，Linux 上是这台电脑）。选择谁可以使用，然后点 <b>允许</b>。就这么简单。</p>
+<p>已经登录了？打开 <b>设置 › 这台 电脑 › 概览</b>，在 <b>谁在使用这台电脑</b> 中这个工作区的那一行点 <b>允许</b>。没有看到？点那个列表底部的 <b>添加工作区…</b> 并登录。</p>
+<h2 id="web"><a href="#web">通过网站</a></h2>
+<p>在 <b>设置 › 设备</b> 中，点 <b>连接设备</b>：</p>
+<ul><li><b>这台 Mac</b> 或 <b>这台 PC</b>：打开应用，应用会先问你。</li><li><b>另一台电脑</b>：在那台电脑上安装应用，用你自己的账号登录，然后点 <b>允许</b>。它会自动出现在这里。</li><li><b>服务器或 VPS</b>：在它的终端里运行一行命令，然后允许它加入。这行命令只能用一次，10 分钟内有效。</li></ul>
+<p>应用只能一键连接 https 地址，比如以 <code>.ts.net</code> 结尾的 Tailscale 地址。如果是普通的 http 地址，请使用终端命令。</p>
+<h2 id="phones"><a href="#phones">手机</a></h2>
+<p>Android 手机通过任意一台已连接的电脑接入：用数据线，或在装有 2026 年 5 月安全更新的 Android 14 及以上版本通过 Wi-Fi。iPhone 通过装有应用和 Xcode 的 Mac 接入，其余由应用准备。两者都从 <b>连接设备</b> 开始。</p>
+<h2 id="who"><a href="#who">谁可以使用</a></h2>
+<p>新设备只供你使用：<b>仅我</b> 指你本人和为你工作的智能体。你可以在允许时，或之后在 <b>设置 › 设备</b> 中它的页面上，把它开放给工作区所有人，或部分人员和角色。</p>
+<h2 id="open"><a href="#open">应用打开期间</a></h2>
+<p>只有当应用在那台电脑上运行、电脑处于唤醒状态时，智能体才能在上面工作。应用询问时，请保持勾选 <b>保持就绪：登录时打开 Orbit</b>。关机或睡眠的电脑会显示 <b>离线</b>，智能体会等它回来。</p>
+<h2 id="pausing"><a href="#pausing">暂停和断开</a></h2>
+<p>在电脑上，时钟旁的 Orbit 图标可以暂停所有工作区的智能体，也可以只暂停其中一个。在 <b>设置 › 这台 电脑 › 概览</b> 中，每个工作区的开关只暂停那一个，它 <b>⋯</b> 菜单中的 <b>离开</b> 则断开它。暂停期间不会开始新工作，正在运行的会照常完成。断开后，智能体的文件夹仍保留在磁盘上。</p>
+<p>在网站上，设备页面上的 <b>移除</b> 会断开它。</p>
+<h2 id="organizations"><a href="#organizations">一台电脑，多个工作区</a></h2>
+<p>在同一个应用中分别登录每个工作区，并为每个工作区点 <b>允许</b>。Orbit Cloud 上的工作区和你自己服务器上的工作区可以共用一台电脑（应用 0.6.1 及以上版本）。每个工作区在上面都有自己的智能体和文件夹，断开其中一个不会影响其他工作区。</p>
+<p>应用在这台电脑上运行的服务器已经连接好，无需任何操作。如果还想把这台电脑借给别处的工作区，请看 <a href="/zh/docs/run-on-your-computer#another-workspace">也借给其他工作区</a>。</p>
+<p>只把笔记本电脑上的应用当作打开工作区的窗口？当它询问是否让智能体使用这台笔记本电脑时，点 <b>以后再说</b>，它就仍然只是一个窗口。</p>
+<p>用终端命令行连接的服务器只为一个工作区工作。从另一个工作区连接它，服务器就会转到那个工作区，原来的工作区将无法再使用它。要在一台电脑上使用多个工作区，请使用应用。</p>
+<h2 id="line"><a href="#line">智能体排队等待时</a></h2>
+<p>智能体的每项工作都会占用电脑的内存。可用内存不足时，下一项工作会排队等待，直到另一项结束。人优先。CPU 的数量不影响这一点。</p>
+<p>4 GB 内存的电脑可同时运行两到三项工作，8 GB 约九项。Mac 或 PC 最多八项。智能体保持打开的浏览器和桌面也会占用内存。想缩短排队，请使用内存更大的电脑，或再连接一台并把智能体分配到两台电脑上。共用一台电脑的工作区也共用它的内存。</p>
+<h2 id="folders"><a href="#folders">文件夹</a></h2>
+<p>每个智能体始终有自己的文件夹，位于 <code>~/orbit/&lt;workspace&gt;</code>。更多文件夹只能在电脑本机上授权，网页上不行：在应用的 <b>设置 › 这台 电脑 › 文件夹和工具</b> 中，或在服务器上用 <code>orbit-runner folders allow</code>。每个工作区单独授权自己的文件夹：你为一个工作区授权的文件夹，只对它的智能体有效。移除文件夹不会删除任何内容，只是收回访问权限。</p>
+<h2 id="reach"><a href="#reach">智能体能访问什么</a></h2>
+<p>智能体以你的身份运行，也就是这台电脑的用户。它们的文件工具只在自己的文件夹里使用，但命令可以读取你能读取的任何内容：</p>
+<ul><li>你的文件和登录信息</li><li>其他智能体的文件夹，包括其他工作区的，以及它们浏览器中保存的登录</li><li>连接这台电脑的令牌</li><li>如果这台电脑也运行 Orbit，还有 <code>.orbit</code> 中它的数据库和密钥</li></ul>
+<p>Orbit 会拒绝提到密钥、令牌和登录信息的命令，但这只是一条规则，不是一堵墙。<b>命令</b> 默认开启。你可以在应用询问时、按 <b>允许</b> 之前关闭，或之后在 <b>设置 › 这台 电脑 › 文件夹和工具</b> 中关闭，那里每个工作区都有自己的开关（应用 0.8.1 及以上版本），重新开启前应用会先询问你。即使命令关闭，Claude Code 和 Codex 也会在智能体的文件夹中按自己的规则运行自己的命令。</p>
+<p>如果需要一堵真正的墙，请使用 Linux 服务器。在 Debian 13 上用 <code>--system</code> 安装时，每个智能体都是一个独立的用户。在 Ubuntu 上，智能体共用一个用户 <code>orbit</code>：它们能看到彼此的文件夹，但看不到你的或服务器的。或者给智能体一台专用电脑。</p>
+<nav class="langs" aria-label="其他语言"><a href="/docs/computers" hreflang="en" lang="en">English</a><a href="/pt/docs/computers" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/computers" hreflang="es" lang="es">Español</a><a href="/fr/docs/computers" hreflang="fr" lang="fr">Français</a><a href="/de/docs/computers" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/computers" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/computers" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/computers" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/computers" hreflang="ko" lang="ko">한국어</a><a href="/id/docs/computers" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/computers" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/computers" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/computers" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

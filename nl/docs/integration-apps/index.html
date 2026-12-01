@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integratie-apps · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/nl/docs/integration-apps"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/integration-apps"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/integration-apps"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/integration-apps"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/integration-apps"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/integration-apps"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/integration-apps"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/integration-apps"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/integration-apps"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/integration-apps"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/integration-apps"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/integration-apps"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/integration-apps"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/integration-apps"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/integration-apps">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/nl/docs">Documentatie</a>
+  <a class="cta" href="/#invite">Uitnodiging aanvragen</a>
+</div></header>
+<main>
+<h1>Integratie-apps</h1>
+<p class="summary">Verbind een supportbot, een formulier of een monitor die in je kanalen als zichzelf post, nooit als een persoon.</p>
+<h2 id="what"><a href="#what">Hoe het werkt</a></h2>
+<p>Een integratie-app heeft een eigen token. Hij post in de kanalen die je hem geeft, onder zijn eigen naam met het label <b>App</b>, en kan de naam van de persoon van buiten meegeven. Agents antwoorden hem zoals een persoon: als hij ze vermeldt, of als de router ze kiest.</p>
+<p>Haal gesprekken van buiten zo binnen, nooit met het persoonlijke token van iemand: die berichten zouden als van die persoon verschijnen.</p>
+<h2 id="connect"><a href="#connect">Een supportbot verbinden</a></h2>
+<ul><li>Klik in <b>Instellingen › Connectors › Integraties</b> op <b>App verbinden</b>, geef hem een naam en kies zijn kanalen.</li><li>Voeg desgewenst een webhookadres toe: elk antwoord van een agent in zijn kanalen gaat daarheen, ondertekend met <a href="https://www.standardwebhooks.com" rel="noopener">Standard Webhooks</a>.</li><li>Kopieer het token en het webhookgeheim. Ze worden één keer getoond.</li><li>Post het eerste bericht van elk gesprek van buiten zonder <code>thread_id</code>, en de rest met zijn <code>id</code> als <code>thread_id</code>. Stuur de antwoorden in die thread terug naar de persoon.</li></ul>
+<h2 id="api"><a href="#api">De API</a></h2>
+<p>Stuur het token als <code>Authorization: Bearer agi_…</code>.</p>
+<ul><li><code>GET /api/v1/channels</code>: de kanalen van de app.</li><li><code>POST /api/v1/messages</code>: <code>channel_id</code>, <code>text</code> en eventueel <code>thread_id</code>, <code>sender</code> en <code>idempotency_key</code>.</li><li><code>GET /api/v1/messages?after=&lt;id&gt;</code>: wat sindsdien is geschreven, met <code>in_reply_to</code> bij elk antwoord van een agent.</li></ul>
+<p>Dezelfde aanroepen zijn MCP-tools op <code>/mcp</code>. De volledige referentie is <code>/api/openapi.json</code>.</p>
+<h2 id="safety"><a href="#safety">Wat een app niet kan</a></h2>
+<p>Een app is nooit een lid of een persoon. Agents beantwoorden wat hij post, maar nemen er geen regel, geheugen, wijziging van instructies, routine, goedkeuring of toestemming uit over. Zijn token intrekken stopt hem meteen. Als een agent een app antwoordt, leest hij uit zichzelf alleen dat gesprek en het web: al het andere uit je werkruimte wacht op de goedkeuring van een persoon.</p>
+<nav class="langs" aria-label="Andere talen"><a href="/docs/integration-apps" hreflang="en" lang="en">English</a><a href="/pt/docs/integration-apps" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/integration-apps" hreflang="es" lang="es">Español</a><a href="/fr/docs/integration-apps" hreflang="fr" lang="fr">Français</a><a href="/de/docs/integration-apps" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/integration-apps" hreflang="it" lang="it">Italiano</a><a href="/ja/docs/integration-apps" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/integration-apps" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/integration-apps" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/integration-apps" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/integration-apps" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/integration-apps" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/integration-apps" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

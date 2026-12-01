@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I tuoi computer e telefoni · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/it/docs/computers"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/computers"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/computers"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/computers"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/computers"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/computers"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/computers"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/computers"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/computers"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/computers"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/computers"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/computers"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/computers"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/computers"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/computers">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/it/docs">Documentazione</a>
+  <a class="cta" href="/#invite">Chiedi un invito</a>
+</div></header>
+<main>
+<h1>I tuoi computer e telefoni</h1>
+<p class="summary">Porta un Mac, un PC, un computer Linux, un server o un telefono, e i tuoi agenti ci lavorano. Su Orbit Cloud come su un server tutto tuo.</p>
+<h2 id="app"><a href="#app">Dall’app Orbit</a></h2>
+<p>Installa l’app sul computer, aprila e accedi al tuo spazio di lavoro. Ti chiede <b>Lasciare che gli agenti di &lt;workspace&gt; usino questo Mac?</b> (questo PC su Windows, questo computer su Linux). Scegli chi può usarlo e premi <b>Consenti</b>. Tutto qui.</p>
+<p>Hai già fatto l’accesso? Apri <b>Impostazioni › Questo computer › Panoramica</b> e premi <b>Consenti</b> nella riga dello spazio di lavoro, sotto <b>Chi usa questo computer</b>. Non c’è? Premi <b>Aggiungi uno spazio di lavoro…</b> in fondo a quell’elenco e accedi.</p>
+<h2 id="web"><a href="#web">Dal sito</a></h2>
+<p>In <b>Impostazioni › Dispositivi</b>, premi <b>Collega un dispositivo</b>:</p>
+<ul><li><b>Questo Mac</b> o <b>Questo PC</b>: apre l’app, che prima ti chiede conferma.</li><li><b>Un altro computer</b>: installa l’app lì, accedi con il tuo account e premi <b>Consenti</b>. Compare qui da solo.</li><li><b>Un server o VPS</b>: esegui una riga nel suo terminale, poi fallo entrare. La riga funziona una volta, per 10 minuti.</li></ul>
+<p>L’app si collega con un clic solo a un indirizzo con https, come uno di Tailscale che finisce con <code>.ts.net</code>. Con un semplice indirizzo http, usa la riga per il terminale.</p>
+<h2 id="phones"><a href="#phones">Telefoni</a></h2>
+<p>Un telefono Android si collega tramite qualsiasi computer già collegato: con il cavo, o via Wi-Fi da Android 14 in poi con l’aggiornamento di sicurezza di maggio 2026. Un iPhone si collega tramite un Mac con l’app e Xcode, e al resto pensa l’app. Entrambi partono da <b>Collega un dispositivo</b>.</p>
+<h2 id="who"><a href="#who">Chi può usarlo</a></h2>
+<p>Un nuovo dispositivo è solo per te: <b>Solo io</b> vuol dire tu e gli agenti che lavorano per te. Aprilo a tutti nello spazio di lavoro, o ad alcune persone e ruoli, quando lo consenti o più tardi nella sua pagina in <b>Impostazioni › Dispositivi</b>.</p>
+<h2 id="open"><a href="#open">Mentre l’app è aperta</a></h2>
+<p>Gli agenti lavorano su un computer solo mentre l’app gira lì e il computer è sveglio. Quando l’app lo chiede, lascia spuntato <b>Tienilo pronto: apri Orbit all'accesso</b>. Un computer spento o in stop mostra <b>Offline</b>, e gli agenti aspettano che torni.</p>
+<h2 id="pausing"><a href="#pausing">Mettere in pausa e scollegare</a></h2>
+<p>Sul computer, l’icona di Orbit vicino all’orologio mette in pausa gli agenti di tutti gli spazi di lavoro, o di uno solo. In <b>Impostazioni › Questo computer › Panoramica</b>, l’interruttore di ogni spazio di lavoro mette in pausa solo quello, e <b>Esci</b>, nel suo menu <b>⋯</b>, lo scollega. In pausa non parte niente di nuovo, e quello che era in corso finisce. Scollegando, le cartelle degli agenti restano sul disco.</p>
+<p>Dal sito, <b>Rimuovi</b> nella pagina del dispositivo lo scollega.</p>
+<h2 id="organizations"><a href="#organizations">Più spazi di lavoro, un solo computer</a></h2>
+<p>Accedi a ogni spazio di lavoro nella stessa app e premi <b>Consenti</b> per ognuno. Spazi di lavoro su Orbit Cloud e sui tuoi server possono condividere un computer (app 0.6.1 e successive). Ognuno ha lì i suoi agenti e le sue cartelle, e scollegarne uno non tocca gli altri.</p>
+<p>Un server che l’app fa girare su questo computer è già collegato e non serve altro. Per prestare quel computer anche a uno spazio di lavoro altrove, vedi <a href="/it/docs/run-on-your-computer#another-workspace">Prestalo anche a un altro spazio di lavoro</a>.</p>
+<p>Usi l’app su un portatile solo come finestra sul tuo spazio di lavoro? Quando chiede di lasciare che gli agenti usino il portatile, <b>Non ora</b> la lascia una semplice finestra.</p>
+<p>Un server connesso con la riga del terminale lavora per un solo workspace. Connetterlo da un altro workspace passa il server a quello, e il primo non lo raggiunge più. Per più workspace su un computer, usa l'app.</p>
+<h2 id="line"><a href="#line">Quando gli agenti aspettano in coda</a></h2>
+<p>Ogni lavoro di un agente usa la memoria del computer. Quando la memoria libera scarseggia, il successivo aspetta in coda finché un altro non finisce. Le persone passano per prime. Il numero di CPU non cambia nulla.</p>
+<p>Un computer con 4 GB di memoria esegue due o tre lavori alla volta, uno con 8 GB circa nove. Un Mac o un PC ne esegue fino a otto. Anche i browser e i desktop che gli agenti lasciano aperti usano memoria. Per una coda più corta, usa un computer con più memoria, oppure connettine un altro e dividi gli agenti tra i due. I workspace che condividono un computer ne condividono la memoria.</p>
+<h2 id="folders"><a href="#folders">Cartelle</a></h2>
+<p>Ogni agente ha sempre una cartella sua, in <code>~/orbit/&lt;workspace&gt;</code>. Altre cartelle si autorizzano sul computer stesso, mai dal sito: nell’app, in <b>Impostazioni › Questo computer › Cartelle e strumenti</b>, oppure con <code>orbit-runner folders allow</code> su un server. Ogni spazio di lavoro autorizza le sue cartelle: quello che autorizzi per uno vale solo per i suoi agenti. Rimuovere una cartella non elimina nulla. Toglie solo l’accesso.</p>
+<h2 id="reach"><a href="#reach">Cosa possono raggiungere gli agenti</a></h2>
+<p>Gli agenti girano come te, l’utente del computer. I loro strumenti per i file restano nelle loro cartelle, ma un comando può leggere tutto quello che puoi leggere tu:</p>
+<ul><li>i tuoi file e i tuoi accessi</li><li>le cartelle degli altri agenti, anche di altri spazi di lavoro, e gli accessi salvati nei loro browser</li><li>il token che collega questo computer</li><li>su un computer che fa girare anche Orbit, il suo database e le sue chiavi in <code>.orbit</code></li></ul>
+<p>Orbit rifiuta i comandi che nominano le sue chiavi, i token e gli accessi salvati, ma è una regola, non un muro. I <b>Comandi</b> sono attivi fin dall’inizio. Disattivali nella domanda dell’app prima di premere <b>Consenti</b>, o più tardi in <b>Impostazioni › Questo computer › Cartelle e strumenti</b>, dove ogni spazio di lavoro ha il suo interruttore (app 0.8.1 e successive) e l’app chiede conferma prima di riattivarne uno. Claude Code e Codex eseguono i propri comandi nella cartella dell’agente, con le proprie regole, anche con i comandi disattivati.</p>
+<p>Per un vero muro, usa un server Linux. Su Debian 13, installato con <code>--system</code>, ogni agente è un utente a sé. Su Ubuntu, gli agenti condividono un solo utente, <code>orbit</code>: vedono le cartelle degli altri, non le tue né quelle del server. Oppure dai agli agenti un computer tutto loro.</p>
+<nav class="langs" aria-label="Altre lingue"><a href="/docs/computers" hreflang="en" lang="en">English</a><a href="/pt/docs/computers" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/computers" hreflang="es" lang="es">Español</a><a href="/fr/docs/computers" hreflang="fr" lang="fr">Français</a><a href="/de/docs/computers" hreflang="de" lang="de">Deutsch</a><a href="/nl/docs/computers" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/computers" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/computers" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/computers" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/computers" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/computers" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/computers" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/computers" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

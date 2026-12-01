@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persetujuan · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/id/docs/approvals"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/approvals"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/approvals"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/approvals"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/approvals"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/approvals"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/approvals"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/approvals"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/approvals"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/approvals"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/approvals"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/approvals"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/approvals"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/approvals"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/approvals">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/id/docs">Dokumentasi</a>
+  <a class="cta" href="/#invite">Minta undangan</a>
+</div></header>
+<main>
+<h1>Persetujuan</h1>
+<p class="summary">Tindakan sensitif menunggu seseorang, sekali atau untuk seterusnya.</p>
+<h2 id="what"><a href="#what">Apa yang meminta izin dulu</a></h2>
+<p>Saat agen ingin melakukan merge, deploy, rollback, mengirim sesuatu ke luar, atau menghapus data, agen meminta izin dulu. Itulah tingkat <b>Hanya yang berisiko</b>, tingkat awal setiap agen. Di halaman agen, pada <b>Persetujuan</b>, <b>Selalu tanya</b> membuat agen bertanya sebelum mengubah apa pun, dan <b>Jangan pernah tanya</b> membuatnya tidak bertanya sama sekali, termasuk untuk merge, deploy, pembayaran, dan rutinitas. Permintaannya muncul di <b>Persetujuan</b> dan di percakapan, dengan tindakan persisnya dan alasannya.</p>
+<h2 id="always"><a href="#always">Sekali, atau selalu</a></h2>
+<p>Menyetujui berlaku untuk satu tindakan persis, dengan nilai-nilainya. Kalau agen mengubah apa pun, agen meminta lagi.</p>
+<p><b>Selalu setujui</b> membuat agen boleh melakukan jenis tindakan itu mulai sekarang, dengan nilai apa pun, tanpa meminta. Pada permintaan rutinitas, <b>Selalu di rutinitas ini</b> melakukan hal yang sama hanya untuk rutinitas itu. <b>Selalu setujui</b> ditawarkan untuk jenis tindakan apa pun, termasuk merge dan deploy, selama agen berada di tingkat <b>Hanya yang berisiko</b>. <b>Selalu di rutinitas ini</b> tidak ditawarkan untuk merge, deploy, rollback, dan sejenisnya. Untuk membatalkannya, buka <b>Alat dan akses</b> di halaman agen, atau pengaturan rutinitas.</p>
+<h2 id="tool-levels"><a href="#tool-levels">Setiap alat dari aplikasi yang terhubung</a></h2>
+<p>Setiap alat dari aplikasi yang terhubung lewat alamatnya punya level sendiri, yang dipilih di <b>Pengaturan › Konektor</b>, pada alat koneksi itu. Di halaman agen, <b>Alat dan akses</b> menunjukkan aplikasi dan alat mana yang boleh dipakainya.</p>
+<ul><li><b>Hanya melihat</b>: membaca dan tidak mengubah apa pun. Tidak pernah bertanya.</li><li><b>Mengubah sesuatu</b>: membuat dan mengubah tanpa bertanya. Agen di <b>Selalu tanya</b> tetap bertanya.</li><li><b>Minta persetujuanmu</b>: bertanya di percakapan sebelum setiap pemakaian.</li><li><b>Mati</b>: agen tidak mendapatkannya.</li></ul>
+<p><b>Jangan pernah tanya</b> di halaman agen berlaku di atas semua ini: agen di level itu tidak meminta apa pun, termasuk untuk alat di <b>Minta persetujuanmu</b>. Jika level berubah saat ada permintaan yang menunggu, permintaan yang tidak akan bertanya lagi dibatalkan, dan agen mengerjakannya lagi tanpa kartu.</p>
+<h2 id="sensitive"><a href="#sensitive">Alat sensitif</a></h2>
+<p>Alat yang ditandai server aplikasinya sebagai alat untuk menghapus, mengirim, atau membayar hanya bisa di <b>Minta persetujuanmu</b> atau <b>Mati</b>.</p>
+<h2 id="order"><a href="#order">Urutan tindakan yang disetujui berjalan</a></h2>
+<p>Dalam satu giliran, agen menjalankan tindakannya sesuai urutan ia memintanya, apa pun urutan kamu menyetujuinya. Pesan yang dikirim saat agen menunggu memulai giliran baru, dan tindakannya berjalan setelah permintaan yang agen tahu sudah menunggu. Permintaan dari percakapan yang berbeda tidak pernah saling menunggu.</p>
+<p>Permintaan yang sudah menunggu seseorang lebih dari 30 menit tidak menahan apa pun. Tindakan yang disetujui dan masih menunggu menyebutkan apa yang ditunggunya, dengan <b>Setujui</b> dan <b>Tolak</b> untuk permintaan itu serta <b>Jalankan ini sekarang</b> untuk lanjut tanpanya.</p>
+<h2 id="many"><a href="#many">Beberapa sekaligus</a></h2>
+<p>Di tempat permintaan menunggumu, di web dan di ponsel, <b>Setujui semua</b> dan <b>Tolak semua</b> memutuskan semua permintaan satu agen sekaligus.</p>
+<h2 id="who"><a href="#who">Siapa yang menyetujui</a></h2>
+<ul><li>Pemilik agen, untuk permintaannya.</li><li>Siapa pun yang perannya punya <b>Setujui tindakan agen</b>, untuk semua agen.</li><li>Orang yang disebut agen saat meminta, menggantikan pemiliknya.</li><li>Orang yang menggantikan seseorang di <b>Siapa yang menyetujui untukku</b>, untuk apa yang diminta dari orang itu. Merge, deploy, dan tindakan berisiko lainnya hanya kalau itu dinyalakan.</li></ul>
+<p>Tindakan di kotak surat milik seseorang hanya menunggu orang itu. Akses baru untuk agen menunggu orang yang mengelola agen.</p>
+<p>Kepler, tangan kananmu, juga bisa menyetujui untukmu agen baru yang diusulkan agen lain dan perubahan model, anggaran, serta kanal sebuah agen, hanya kalau kamu yang memintanya. Siapa yang menggantikanmu dan apa yang disetujui Kepler dipilih di <b>Pengaturan › Kamu › Persetujuan</b>.</p>
+<h2 id="refusing"><a href="#refusing">Menolak</a></h2>
+<p>Sebutkan alasannya kalau kamu mau: agen membacanya, menyesuaikan rencananya, dan menyimpannya sebagai pelajaran.</p>
+<h2 id="meetings"><a href="#meetings">Rapat</a></h2>
+<p>Agen hanya menyarankan waktu. Undangan ke orang selalu dikirim lewat orang yang meminta.</p>
+<nav class="langs" aria-label="Bahasa lain"><a href="/docs/approvals" hreflang="en" lang="en">English</a><a href="/pt/docs/approvals" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/approvals" hreflang="es" lang="es">Español</a><a href="/fr/docs/approvals" hreflang="fr" lang="fr">Français</a><a href="/de/docs/approvals" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/approvals" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/approvals" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/approvals" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/approvals" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/approvals" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/tr/docs/approvals" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/approvals" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/approvals" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

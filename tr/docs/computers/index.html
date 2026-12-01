@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilgisayarlarınız ve telefonlarınız · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/tr/docs/computers"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/computers"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/computers"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/computers"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/computers"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/computers"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/computers"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/computers"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/computers"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/computers"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/computers"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/computers"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/computers"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/computers"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/computers">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/tr/docs">Belgeler</a>
+  <a class="cta" href="/#invite">Davet iste</a>
+</div></header>
+<main>
+<h1>Bilgisayarlarınız ve telefonlarınız</h1>
+<p class="summary">Bir Mac, PC, Linux bilgisayar, sunucu ya da telefon getirin, ajanlarınız onun üzerinde çalışsın. Hem Orbit Cloud'da hem kendi sunucunuzda.</p>
+<h2 id="app"><a href="#app">Orbit uygulamasından</a></h2>
+<p>Uygulamayı bilgisayara kurun, açın ve çalışma alanınızda oturum açın. Uygulama <b>&lt;workspace&gt; ajanları bu Mac cihazını kullanabilsin mi?</b> diye sorar (Windows'ta bu PC, Linux'ta bu bilgisayar). Kimlerin kullanabileceğini seçin ve <b>İzin ver</b> düğmesine basın. Hepsi bu.</p>
+<p>Zaten oturum açtınız mı? <b>Ayarlar › Bu bilgisayar › Genel bakış</b> bölümünü açın ve <b>Bu bilgisayarı kimler kullanıyor</b> altındaki çalışma alanı satırında <b>İzin ver</b> düğmesine basın. Orada yok mu? O listenin en altındaki <b>Çalışma alanı ekle…</b> düğmesine basın ve oturum açın.</p>
+<h2 id="web"><a href="#web">Web sitesinden</a></h2>
+<p><b>Ayarlar › Cihazlar</b> bölümünde <b>Cihaz bağla</b> düğmesine basın:</p>
+<ul><li><b>Bu Mac</b> ya da <b>Bu PC</b>: uygulamayı açar, uygulama önce size sorar.</li><li><b>Başka bir bilgisayar</b>: uygulamayı oraya kurun, kendi hesabınızla oturum açın ve <b>İzin ver</b> düğmesine basın. Bilgisayar burada kendiliğinden görünür.</li><li><b>Bir sunucu ya da VPS</b>: terminalinde tek bir satır çalıştırın, sonra katılmasına izin verin. Satır yalnızca bir kez ve 10 dakika boyunca çalışır.</li></ul>
+<p>Uygulama tek tıkla yalnızca https kullanan bir adrese bağlanır, örneğin <code>.ts.net</code> ile biten bir Tailscale adresine. Düz bir http adresinde terminal satırını kullanın.</p>
+<h2 id="phones"><a href="#phones">Telefonlar</a></h2>
+<p>Bir Android telefon, zaten bağlı herhangi bir bilgisayar üzerinden bağlanır: kabloyla ya da Mayıs 2026 güvenlik güncellemesi yüklü Android 14 ve sonrasında Wi-Fi ile. Bir iPhone, uygulama ve Xcode kurulu bir Mac üzerinden bağlanır, gerisini uygulama hazırlar. İkisi de <b>Cihaz bağla</b> ile başlar.</p>
+<h2 id="who"><a href="#who">Kimler kullanabilir</a></h2>
+<p>Yeni bir cihaz yalnızca sizindir: <b>Yalnızca ben</b>, siz ve sizin için çalışan ajanlar demektir. İzin verirken ya da daha sonra <b>Ayarlar › Cihazlar</b> içindeki sayfasından onu çalışma alanındaki herkese ya da bazı kişilere ve rollere açın.</p>
+<h2 id="open"><a href="#open">Uygulama açıkken</a></h2>
+<p>Ajanlar bir bilgisayarda yalnızca uygulama orada çalışırken ve bilgisayar uyanıkken çalışır. Uygulama sorduğunda <b>Hazır tut: oturum açılınca Orbit'i başlat</b> işaretli kalsın. Kapalı ya da uykudaki bir bilgisayar <b>Çevrimdışı</b> görünür ve ajanlar onun geri gelmesini bekler.</p>
+<h2 id="pausing"><a href="#pausing">Duraklatma ve bağlantıyı kesme</a></h2>
+<p>Bilgisayarda, saatin yanındaki Orbit simgesi tüm çalışma alanlarının ya da yalnızca birinin ajanlarını duraklatır. <b>Ayarlar › Bu bilgisayar › Genel bakış</b> içinde her çalışma alanının anahtarı yalnızca onu duraklatır, <b>⋯</b> menüsündeki <b>Ayrıl</b> ise bağlantısını keser. Duraklatılmışken yeni hiçbir şey başlamaz ve çalışmakta olanlar tamamlanır. Bağlantıyı kesmek ajanların klasörlerini diskte bırakır.</p>
+<p>Web sitesinden, cihazın sayfasındaki <b>Kaldır</b> onun bağlantısını keser.</p>
+<h2 id="organizations"><a href="#organizations">Birden çok çalışma alanı, tek bilgisayar</a></h2>
+<p>Aynı uygulamada her çalışma alanında oturum açın ve her biri için <b>İzin ver</b> düğmesine basın. Orbit Cloud'daki ve kendi sunucularınızdaki çalışma alanları aynı bilgisayarı paylaşabilir (uygulama 0.6.1 ve sonrası). Her birinin orada kendi ajanları ve klasörleri olur ve birinin bağlantısını kesmek diğerlerini etkilemez.</p>
+<p>Uygulamanın bu bilgisayarda çalıştırdığı bir sunucu zaten bağlıdır ve hiçbir şey gerektirmez. Bu bilgisayarı başka bir yerdeki bir çalışma alanına da açmak için <a href="/tr/docs/run-on-your-computer#another-workspace">Başka bir çalışma alanına da açın</a> bölümüne bakın.</p>
+<p>Uygulamayı bir dizüstünde yalnızca çalışma alanınıza açılan bir pencere olarak mı kullanıyorsunuz? Ajanların dizüstünü kullanması için izin istediğinde <b>Şimdi değil</b> derseniz uygulama sade bir pencere olarak kalır.</p>
+<p>Terminal satırıyla bağlanan bir sunucu tek bir çalışma alanı için çalışır. Onu başka bir çalışma alanından bağlamak sunucuyu o alana taşır ve ilki artık ona ulaşamaz. Bir bilgisayarda birden çok çalışma alanı için uygulamayı kullanın.</p>
+<h2 id="line"><a href="#line">Ajanlar sırada beklediğinde</a></h2>
+<p>Bir ajanın her işi bilgisayarın belleğini kullanır. Boş bellek azaldığında sıradaki iş, bir başkası bitene kadar sırada bekler. Önce insanlar gelir. CPU sayısı bunu değiştirmez.</p>
+<p>4 GB belleği olan bir bilgisayar aynı anda iki ya da üç iş çalıştırır, 8 GB olan yaklaşık dokuz. Bir Mac ya da PC en fazla sekiz iş çalıştırır. Ajanların açık bıraktığı tarayıcılar ve masaüstleri de bellek kullanır. Daha kısa bir sıra için daha fazla belleği olan bir bilgisayar kullanın ya da bir tane daha bağlayıp ajanları aralarında paylaştırın. Bir bilgisayarı paylaşan çalışma alanları belleğini de paylaşır.</p>
+<h2 id="folders"><a href="#folders">Klasörler</a></h2>
+<p>Her ajanın <code>~/orbit/&lt;workspace&gt;</code> içinde her zaman kendi klasörü vardır. Başka klasörlere izin bilgisayarın kendisinden verilir, asla web sitesinden verilmez: uygulamada <b>Ayarlar › Bu bilgisayar › Klasörler ve araçlar</b> bölümünden, bir sunucudaysa <code>orbit-runner folders allow</code> ile. Her çalışma alanı kendi klasörlerine izin verir: birine verdiğiniz izin yalnızca onun ajanları için geçerlidir. Bir klasörü kaldırmak hiçbir şeyi silmez. Yalnızca erişimi kaldırır.</p>
+<h2 id="reach"><a href="#reach">Ajanlar nelere ulaşabilir</a></h2>
+<p>Ajanlar sizin adınıza, bilgisayarın kullanıcısı olarak çalışır. Dosya araçları kendi klasörlerinde kalır, ama bir komut sizin okuyabildiğiniz her şeyi okuyabilir:</p>
+<ul><li>dosyalarınız ve oturumlarınız</li><li>diğer ajanların klasörleri, başka çalışma alanlarınınkiler dahil, ve tarayıcılarının sakladığı oturumlar</li><li>bu bilgisayarı bağlayan jeton</li><li>Orbit'i de çalıştıran bir bilgisayarda, onun <code>.orbit</code> içindeki veritabanı ve anahtarları</li></ul>
+<p>Orbit anahtarların, token'ların ve oturum bilgilerinin adını geçiren komutları reddeder, ama bu bir kuraldır, duvar değil. <b>Komutlar</b> varsayılan olarak açıktır. Onları uygulamanın sorusunda <b>İzin ver</b>'e basmadan önce ya da daha sonra <b>Ayarlar › Bu bilgisayar › Klasörler ve araçlar</b> içinde kapatın. Orada her çalışma alanının kendi anahtarı vardır (uygulama 0.8.1 ve sonrası) ve uygulama birini yeniden açmadan önce sorar. Claude Code ve Codex, Komutlar kapalıyken bile kendi komutlarını ajanın klasöründe, kendi kurallarıyla çalıştırır.</p>
+<p>Gerçek bir duvar için bir Linux sunucu kullanın. Debian 13'te <code>--system</code> ile kurulduğunda her ajan ayrı bir kullanıcıdır. Ubuntu'da ajanlar tek bir kullanıcıyı, <code>orbit</code> kullanıcısını paylaşır: birbirlerinin klasörlerini görürler, sizinkileri ya da sunucununkileri görmezler. Ya da ajanlara kendilerine ait bir bilgisayar verin.</p>
+<nav class="langs" aria-label="Diğer diller"><a href="/docs/computers" hreflang="en" lang="en">English</a><a href="/pt/docs/computers" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/computers" hreflang="es" lang="es">Español</a><a href="/fr/docs/computers" hreflang="fr" lang="fr">Français</a><a href="/de/docs/computers" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/computers" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/computers" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/computers" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/computers" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/computers" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/computers" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/pl/docs/computers" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/computers" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

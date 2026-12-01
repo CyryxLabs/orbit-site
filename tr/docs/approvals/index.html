@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onaylar · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/tr/docs/approvals"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/approvals"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/approvals"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/approvals"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/approvals"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/approvals"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/approvals"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/approvals"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/approvals"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/approvals"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/approvals"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/approvals"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/approvals"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/approvals"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/approvals">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/tr/docs">Belgeler</a>
+  <a class="cta" href="/#invite">Davet iste</a>
+</div></header>
+<main>
+<h1>Onaylar</h1>
+<p class="summary">Hassas işlemler bir kişiyi bekler, bir kez ya da kalıcı olarak.</p>
+<h2 id="what"><a href="#what">Neler önce sorar</a></h2>
+<p>Bir ajan merge, deploy ya da geri alma yapmak, dışarıya bir şey göndermek veya veri silmek istediğinde, önce sorar. Bu, her ajanın başladığı <b>Yalnızca riskli olanlar</b> düzeyidir. Ajanın sayfasındaki <b>Onaylar</b> bölümünde <b>Her zaman sor</b> bir şeyi değiştirmeden önce sormasını sağlar, <b>Hiç sorma</b> ise merge, deploy, ödemeler ve rutinler dahil hiçbir şey sormamasını sağlar. İstek, tam işlem ve nedeniyle birlikte <b>Onaylar</b> bölümünde ve konuşmada görünür.</p>
+<h2 id="always"><a href="#always">Bir kez ya da her zaman</a></h2>
+<p>Onaylamak, değerleriyle birlikte tek bir işlemi kapsar. Ajan herhangi bir şeyi değiştirirse yeniden sorar.</p>
+<p><b>Her zaman onayla</b>, ajanın bu tür bir işlemi bundan sonra her değerle, sormadan yapmasına izin verir. Bir rutinin isteğinde <b>Bu rutinde her zaman</b> aynısını yalnızca o rutin için yapar. <b>Her zaman onayla</b>, ajan <b>Yalnızca riskli olanlar</b> düzeyindeyken merge ve deploy dahil her tür işlem için sunulur. <b>Bu rutinde her zaman</b> merge, deploy, geri alma ve benzerleri için sunulmaz. Geri almak için ajanın sayfasındaki <b>Araçlar ve erişim</b> bölümüne ya da rutinin ayarlarına gidin.</p>
+<h2 id="tool-levels"><a href="#tool-levels">Bağlı bir uygulamanın her aracı</a></h2>
+<p>Adresiyle bağlanan bir uygulamanın her aracının kendi seviyesi vardır. Bunu <b>Ayarlar › Bağlayıcılar</b> içinde, o bağlantının araçlarında seçersiniz. Ajanın sayfasında <b>Araçlar ve erişim</b>, hangi uygulamaları ve araçları kullanabileceğini gösterir.</p>
+<ul><li><b>Yalnızca bakar</b>: okur ve hiçbir şeyi değiştirmez. Hiç sormaz.</li><li><b>Bir şeyleri değiştirir</b>: sormadan oluşturur ve düzenler. <b>Her zaman sor</b> seviyesindeki bir ajan yine de sorar.</li><li><b>Onayınızı ister</b>: her kullanımdan önce konuşmada sorar.</li><li><b>Kapalı</b>: ajanlar onu almaz.</li></ul>
+<p>Ajanın sayfasındaki <b>Hiç sorma</b> bunların hepsinden önce gelir: bu seviyedeki bir ajan, <b>Onayınızı ister</b> seviyesindeki bir araçta bile hiçbir şey sormaz. İstekler beklerken bir seviye değişirse, artık sormayacak olanlar iptal edilir ve ajan bunları kart olmadan yeniden yapar.</p>
+<h2 id="sensitive"><a href="#sensitive">Hassas araçlar</a></h2>
+<p>Uygulamanın sunucusunun silen, gönderen ya da ödeme yapan olarak işaretlediği bir araç yalnızca <b>Onayınızı ister</b> ya da <b>Kapalı</b> olabilir.</p>
+<h2 id="order"><a href="#order">Onaylanan eylemler hangi sırayla çalışır</a></h2>
+<p>Bir ajan, tek bir turda eylemlerini, onları hangi sırayla onaylarsanız onaylayın, istediği sırayla yapar. Ajan beklerken gönderilen bir mesaj yeni bir tur başlatır ve o turun eylemleri, ajanın zaten beklediğini bildiği isteklerden sonra çalışır. Farklı konuşmalardaki istekler birbirini hiç beklemez.</p>
+<p>Bir kişiyi 30 dakikadan uzun süredir bekleyen bir istek hiçbir şeyi durdurmaz. Bekleyen onaylı bir eylem neyi beklediğini söyler, o istek için <b>Onayla</b> ve <b>Reddet</b> ile onsuz devam etmek için <b>Bunu şimdi çalıştır</b> düğmeleriyle.</p>
+<h2 id="many"><a href="#many">Birkaçı birden</a></h2>
+<p>İsteklerin sizi beklediği yerde, web'de ve telefonda, <b>Tümünü onayla</b> ve <b>Tümünü reddet</b> bir ajanın tüm isteklerine tek seferde karar verir.</p>
+<h2 id="who"><a href="#who">Kim onaylar</a></h2>
+<ul><li>Ajanın sahibi, ajanın istekleri için.</li><li>Rolünde <b>Ajanların eylemlerini onaylama</b> olan herkes, tüm ajanlar için.</li><li>Ajanın isterken adını verdiği kişiler, sahibinin yerine.</li><li><b>Benim yerime kim onaylar</b> bölümünde birinin yerine bakan kişi, o kişiden istenenler için. Merge, deploy ve diğer riskli işlemler yalnızca bu açıksa.</li></ul>
+<p>Birinin kendi posta kutusundaki bir işlem yalnızca o kişiyi bekler. Bir ajan için yeni erişim, ajanları yönetenleri bekler.</p>
+<p>Sağ kolunuz Kepler de diğer ajanların önerdiği yeni ajanları ve bir ajanın modeli, bütçesi ve kanallarındaki değişiklikleri, yalnızca siz istediyseniz, sizin yerinize onaylayabilir. Kimin sizin yerinize baktığını ve Kepler’in neyi onaylayacağını <b>Ayarlar › Siz › Onaylar</b> bölümünden seçersiniz.</p>
+<h2 id="refusing"><a href="#refusing">Reddetmek</a></h2>
+<p>İsterseniz nedenini söyleyin: ajan bunu okur, planını ayarlar ve ders olarak saklar.</p>
+<h2 id="meetings"><a href="#meetings">Toplantılar</a></h2>
+<p>Ajanlar yalnızca saat önerir. Kişilere davetler her zaman isteyen kişi üzerinden gider.</p>
+<nav class="langs" aria-label="Diğer diller"><a href="/docs/approvals" hreflang="en" lang="en">English</a><a href="/pt/docs/approvals" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/approvals" hreflang="es" lang="es">Español</a><a href="/fr/docs/approvals" hreflang="fr" lang="fr">Français</a><a href="/de/docs/approvals" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/approvals" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/approvals" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/approvals" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/approvals" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/approvals" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/approvals" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/pl/docs/approvals" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/approvals" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

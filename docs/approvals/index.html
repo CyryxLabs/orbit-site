@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvals · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/docs/approvals"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/approvals"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/approvals"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/approvals"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/approvals"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/approvals"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/approvals"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/approvals"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/approvals"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/approvals"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/approvals"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/approvals"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/approvals"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/approvals"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/approvals">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/docs">Docs</a>
+  <a class="cta" href="/#invite">Request an invite</a>
+</div></header>
+<main>
+<h1>Approvals</h1>
+<p class="summary">Sensitive actions wait for a person, once or for good.</p>
+<h2 id="what"><a href="#what">What asks first</a></h2>
+<p>When an agent wants to merge, deploy, roll back, send something outside or delete data, it asks first. That is <b>Only what is risky</b>, the level every agent starts at. On the agent's page, under <b>Approvals</b>, <b>Always ask</b> makes it ask before changing anything, and <b>Never ask</b> makes it ask for nothing, merge, deploy, payments and routines included. The request shows up in <b>Approvals</b> and in the conversation, with the exact action and why.</p>
+<h2 id="always"><a href="#always">Once, or always</a></h2>
+<p>Approving covers one exact action, with its values. If the agent changes anything, it asks again.</p>
+<p><b>Always approve</b> lets the agent do that kind of action from now on, with any values, without asking. On a routine's request, <b>Always in this routine</b> does the same for that routine only. <b>Always approve</b> is there for any kind of action, merge and deploy too, while the agent is at <b>Only what is risky</b>. <b>Always in this routine</b> is not offered for merge, deploy, roll back and the like. To undo it, go to <b>Tools and access</b> on the agent's page, or to the routine's settings.</p>
+<h2 id="tool-levels"><a href="#tool-levels">Each tool of a connected app</a></h2>
+<p>Each tool of an app connected by its address has its own level, chosen in <b>Settings › Connectors</b>, on that connection's tools. On the agent's page, <b>Tools and access</b> shows which apps and tools it may use.</p>
+<ul><li><b>Only looks</b>: reads and changes nothing. It never asks.</li><li><b>Changes things</b>: creates and edits without asking. An agent at <b>Always ask</b> still asks.</li><li><b>Asks your approval</b>: asks in the conversation before every call.</li><li><b>Off</b>: agents don't get it.</li></ul>
+<p><b>Never ask</b> on the agent's page comes before all of these: an agent at that level asks for nothing, a tool at <b>Asks your approval</b> included. When a level changes while requests wait, the ones that would no longer ask are canceled, and the agent does them again without a card.</p>
+<h2 id="sensitive"><a href="#sensitive">Sensitive tools</a></h2>
+<p>A tool its app's server marks as one that deletes, sends or pays can only be at <b>Asks your approval</b> or <b>Off</b>.</p>
+<h2 id="order"><a href="#order">In what order approved actions run</a></h2>
+<p>In one turn, an agent does its actions in the order it asked for them, whatever order you approve them in. A message sent while the agent waits starts a new turn, and its actions run after the requests the agent was told were already waiting. Requests from different conversations never wait for each other.</p>
+<p>A request waiting for a person for more than 30 minutes holds nothing back. An approved action that waits says what for, with <b>Approve</b> and <b>Refuse</b> for that request and <b>Run this now</b> to go ahead without it.</p>
+<h2 id="many"><a href="#many">Many at once</a></h2>
+<p>Where requests wait for you, on the web and on the phone, <b>Approve all</b> and <b>Refuse all</b> decide every request of one agent at once.</p>
+<h2 id="who"><a href="#who">Who approves</a></h2>
+<ul><li>The agent's owner, for its requests.</li><li>Anyone whose role has <b>Approve agents' actions</b>, for every agent.</li><li>The people an agent names when it asks, in place of its owner.</li><li>Whoever covers someone in <b>Who approves for me</b>, for what is asked of that person. Merge, deploy and other risky actions only when that's turned on.</li></ul>
+<p>An action in someone's own mailbox waits for that person alone. New access for an agent waits for those who manage agents.</p>
+<p>Kepler, your right hand, can also approve for you the new agents other agents propose and changes to an agent's model, budget and channels, only when you asked for them. Who covers you and what Kepler approves are chosen in <b>Settings › You › Approvals</b>.</p>
+<h2 id="refusing"><a href="#refusing">Refusing</a></h2>
+<p>Say why, if you want: the agent reads it, adjusts its plan and keeps it as a lesson.</p>
+<h2 id="meetings"><a href="#meetings">Meetings</a></h2>
+<p>Agents only suggest times. Invitations to people always go through whoever asked.</p>
+<nav class="langs" aria-label="Other languages"><a href="/pt/docs/approvals" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/approvals" hreflang="es" lang="es">Español</a><a href="/fr/docs/approvals" hreflang="fr" lang="fr">Français</a><a href="/de/docs/approvals" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/approvals" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/approvals" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/approvals" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/approvals" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/approvals" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/approvals" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/approvals" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/approvals" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/approvals" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

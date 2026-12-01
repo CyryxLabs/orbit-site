@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer Orbit sur un serveur · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/fr/docs/install-on-a-server"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/install-on-a-server"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/install-on-a-server"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/install-on-a-server"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/install-on-a-server"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/install-on-a-server"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/install-on-a-server"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/install-on-a-server"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/install-on-a-server"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/install-on-a-server"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/install-on-a-server"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/install-on-a-server"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/install-on-a-server"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/install-on-a-server"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/install-on-a-server">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/fr/docs">Documentation</a>
+  <a class="cta" href="/#invite">Demander une invitation</a>
+</div></header>
+<main>
+<h1>Installer Orbit sur un serveur</h1>
+<p class="summary">Faites tourner Orbit sur votre propre serveur, gratuitement, pour toute votre équipe. Une commande suffit.</p>
+<h2 id="choose"><a href="#choose">Quelle installation choisir</a></h2>
+<ul><li><b>Orbit Cloud</b> : pour toute équipe, accessible de partout. Nous le faisons tourner, le mettons à jour et le sauvegardons. Chaque espace de travail a son propre ordinateur, où chaque agent est un utilisateur à part.</li><li><b>Votre ordinateur, avec l’app</b> : pour vous ou une petite équipe, accessible tant que cet ordinateur est allumé. Un Mac mini qui reste allumé fait très bien l’affaire. Vous le mettez à jour en un clic et le sauvegardez à la main. Les agents tournent sous votre compte sur cet ordinateur.</li><li><b>Un serveur</b> : pour une équipe plus grande, en ligne en permanence. Vous le mettez à jour en trois commandes, et il peut se sauvegarder tout seul chaque jour. Sous Debian 13, chaque agent est un utilisateur à part.</li></ul>
+<p>De votre ordinateur vers un serveur : <a href="/fr/docs/run-on-your-computer#moving">Passer sur un serveur</a>. Chacune peut récupérer les agents d’une autre avec <a href="/fr/docs/import">Importer vos agents</a>.</p>
+<h2 id="need"><a href="#need">Ce qu'il vous faut</a></h2>
+<ul><li>Un serveur ou un VPS sous Linux 64 bits, en x64 ou arm64. Pour une petite équipe, 2 CPU, 4 Go de mémoire et 20 Go de disque sont un bon début. Sur un Mac ou un PC, <a href="/fr/docs/run-on-your-computer">l’app fait tourner Orbit</a> sans Docker.</li><li>Docker avec Compose. Sous Linux, l'installateur les ajoute s'ils manquent, après vous avoir demandé.</li><li>Un moyen d'y accéder : un compte Tailscale gratuit (le choix par défaut, privé, sans domaine ni port ouvert), ou un domaine qui pointe vers le serveur, avec les ports 80 et 443 ouverts.</li></ul>
+<h2 id="install"><a href="#install">L'installer</a></h2>
+<p>Sur le serveur, lancez :</p>
+<pre><code>curl -fsSL https://orbitteam.io/install | sh</code></pre>
+<p>Il installe ce qui manque, puis pose quelques questions : comment on y accède, l'e-mail, si ce serveur est aussi l'ordinateur de vos agents, et s'il envoie des statistiques d'utilisation anonymes. Entrée prend la réponse proposée. Il s'installe dans <code>/opt/orbit</code> (<code>~/orbit</code> pour un utilisateur qui peut déjà utiliser Docker), et la première fois il télécharge environ 2 Go.</p>
+<p>À la fin, il affiche l'adresse de votre serveur et un QR code pour votre téléphone. Le relancer ne casse rien : il garde vos réglages et ne complète que ce qui manque.</p>
+<p>Avec Node.js 18 ou plus récent, <code>npx @cyryx-orbit/setup</code> dans un dossier vide fait la même configuration. Sans Node, elle tourne depuis l'image de l'app, dans le dossier courant, et se termine par les commandes qui démarrent le reste :</p>
+<pre><code>docker run --rm -it --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD&quot;:/work -w /work ghcr.io/cyryxlabs/orbit:latest setup</code></pre>
+<h2 id="reach"><a href="#reach">Comment on y accède</a></h2>
+<ul><li><b>Tailscale</b>, le choix par défaut : du HTTPS privé à <code>https://orbit.&lt;votre-tailnet&gt;.ts.net</code>, seulement pour les appareils de votre réseau Tailscale. Avant d'installer, activez MagicDNS et HTTPS sur <a href="https://console.tailscale.com/admin/dns" rel="noopener">https://console.tailscale.com/admin/dns</a> et créez une clé d'accès (auth key) sur <a href="https://console.tailscale.com/admin/settings/keys" rel="noopener">https://console.tailscale.com/admin/settings/keys</a> pour que la configuration vous la demande.</li><li><b>Un domaine public</b> : tout le monde sur internet peut l'ouvrir, à <code>https://chat.example.com</code> par exemple. Faites pointer le domaine vers le serveur et ouvrez les ports 80 et 443. La configuration obtient le certificat et le renouvelle, et vous fait créer votre compte avant que le domaine soit en ligne.</li><li><b>Cette machine seulement</b> : <code>http://localhost:3000</code>, pour l'essayer sur votre propre ordinateur.</li></ul>
+<p>Sur Tailscale, le serveur quitte votre réseau quand sa clé expire, au bout de 180 jours. Pour le garder, ouvrez le menu <b>⋯</b> du serveur sur <a href="https://console.tailscale.com/admin/machines" rel="noopener">https://console.tailscale.com/admin/machines</a> et choisissez <b>Disable Key Expiry</b>.</p>
+<p>Les webhooks qui lancent des routines et les apps d'IA qui appellent depuis leurs propres serveurs ont besoin d'une adresse publique. Sur Tailscale, Funnel ouvre la même adresse à internet : ajoutez Funnel à la politique de votre tailnet sur <a href="https://console.tailscale.com/admin/acls" rel="noopener">https://console.tailscale.com/admin/acls</a> et mettez <code>TAILSCALE_FUNNEL=true</code> dans <code>.env</code>, puis lancez <code>docker compose up -d</code>.</p>
+<h2 id="owner"><a href="#owner">Votre compte</a></h2>
+<p>Ouvrez l'adresse de votre serveur et inscrivez-vous : le premier compte devient le propriétaire. Les inscriptions se ferment ensuite, et les gens entrent sur invitation, depuis <b>Paramètres › Membres et invitations</b>.</p>
+<p>Sur Tailscale, les personnes que vous invitez doivent aussi être dans votre tailnet. Invitez-les d'abord sur <a href="https://console.tailscale.com/admin/users" rel="noopener">https://console.tailscale.com/admin/users</a> puis dans Orbit.</p>
+<h2 id="email"><a href="#email">E-mail</a></h2>
+<p>Sans e-mail, Orbit écrit chaque e-mail dans son journal au lieu de l'envoyer, vous pouvez donc y copier un lien d'invitation. La réinitialisation du mot de passe reste désactivée, et un nouvel e-mail pour un compte change aussitôt, sans code ni lien.</p>
+<pre><code>docker compose logs orbit | grep 'email (not sent'</code></pre>
+<p>La configuration accepte votre propre serveur de messagerie (SMTP) ou la clé d'une API compatible avec Resend, comme MillionSend ou Resend. Les e-mails partent de <code>ping@&lt;domaine de votre serveur&gt;</code>, sauf si vous choisissez un autre expéditeur, et ce domaine doit être vérifié chez votre fournisseur d'e-mail. Pour le configurer plus tard, relancez l'installation.</p>
+<h2 id="phone"><a href="#phone">Votre téléphone</a></h2>
+<ul><li>Sur Tailscale, installez l'app Tailscale sur votre téléphone et connectez-vous à la même tailnet.</li><li>Installez l'app Orbit.</li><li>Scannez le QR code affiché par la configuration, ou celui de <b>Paramètres › Votre compte › Ouvrir sur votre téléphone</b>, qui vous connecte aussi.</li></ul>
+<h2 id="computers"><a href="#computers">Les ordinateurs de vos agents</a></h2>
+<p>La configuration peut faire de ce serveur l'ordinateur de vos agents, où ils lancent des commandes, utilisent un navigateur et gardent leurs fichiers. Elle vous demande, et propose oui là où le serveur s'y prête bien. Sous Debian 13, chaque agent a son propre utilisateur, avec un écran. Sous Ubuntu, les agents partagent un utilisateur, <code>orbit</code>. Si vous avez dit non, relancez l'installation avec <code>--computer yes</code> :</p>
+<pre><code>curl -fsSL https://orbitteam.io/install | sh -s -- --computer yes</code></pre>
+<p>D'autres ordinateurs, comme un Mac avec l'app Orbit ou un autre serveur, se connectent depuis <b>Paramètres › Appareils</b>, comme dans <a href="/fr/docs/computers">Vos ordinateurs et téléphones</a>. Sur Tailscale, ils rejoignent d'abord votre tailnet.</p>
+<h2 id="backups"><a href="#backups">Sauvegardes et restauration</a></h2>
+<p>Votre serveur, c'est trois choses : la base de données, les fichiers envoyés et <code>ORBIT_SECRET</code> dans <code>.env</code>. Gardez une copie de <code>.env</code> en lieu sûr, à part des sauvegardes : sans le secret, les clés stockées dans une base restaurée sont illisibles.</p>
+<p>Pour une sauvegarde chaque jour, créez un bucket privé sur Cloudflare R2 ou un autre service compatible S3, et une clé qui peut y lire, écrire et supprimer. Ajoutez-les à <code>.env</code>, avec <code>backup</code> dans <code>COMPOSE_PROFILES</code> (<code>https,backup</code> avec un domaine public) :</p>
+<pre><code>S3_ENDPOINT=https://&lt;account-id&gt;.r2.cloudflarestorage.com
+S3_ACCESS_KEY_ID=…
+S3_SECRET_ACCESS_KEY=…
+S3_BACKUP_BUCKET=orbit-backups
+COMPOSE_PROFILES=tailscale,backup</code></pre>
+<p>Puis lancez <code>docker compose up -d</code> dans le dossier d'installation. La base est sauvegardée à 03:00 UTC et chaque sauvegarde est gardée 14 jours. <code>docker compose run --rm backup now</code> en fait une tout de suite, et <code>docker compose run --rm backup list</code> les liste. Les sauvegardes ne contiennent que la base : les fichiers envoyés, dans le volume <code>files</code>, ont besoin de leur propre copie, et le guide complet, plus bas, donne les commandes.</p>
+<p>Pour restaurer, récupérez une sauvegarde avec <code>docker compose run --rm -T backup fetch &lt;nom&gt; &gt; orbit.dump</code>, puis chargez-la dans une base vide, l'app arrêtée :</p>
+<pre><code>docker compose stop orbit
+docker compose exec -T postgres dropdb -U orbit --force orbit
+docker compose exec -T postgres createdb -U orbit orbit
+docker compose exec -T postgres pg_restore -U orbit -d orbit --exit-on-error &lt; orbit.dump
+docker compose start orbit</code></pre>
+<p>Restaurez dans la version qui a fait la sauvegarde, ou une plus récente.</p>
+<h2 id="upgrades"><a href="#upgrades">Mises à jour</a></h2>
+<p>Dans le dossier d'installation, lancez :</p>
+<pre><code>curl -fsSLO https://orbitteam.io/install/docker-compose.yml
+docker compose pull
+docker compose up -d</code></pre>
+<p>La base se met à jour toute seule au démarrage de la nouvelle version. Gardez vos réglages dans <code>.env</code> et ne modifiez jamais <code>docker-compose.yml</code>, que chaque mise à jour remplace. Sauvegardez avant un grand saut : une base mise à jour par une version plus récente ne s'ouvre pas dans une plus ancienne.</p>
+<h2 id="data"><a href="#data">Ce qu'il envoie</a></h2>
+<p>Une fois par jour, le serveur envoie à Orbit des statistiques d'utilisation anonymes : des comptes comme les personnes, les agents, la taille des machines, les tokens d'IA utilisés, la quantité de données que les navigateurs des agents envoient et reçoivent, et la vitesse à laquelle les apps s'ouvrent et répondent. Jamais de messages, de fichiers, de noms ni de sites. <code>docker compose run --rm orbit telemetry</code> affiche exactement ce qui serait envoyé. Le propriétaire le désactive dans <b>Paramètres › Général</b>, ou avec <code>TELEMETRY=off</code> dans <code>.env</code>.</p>
+<p>Les rapports d'erreur ne partent nulle part, sauf si vous mettez dans <code>SENTRY_DSN</code> un serveur compatible Sentry de votre choix. Un rapport contient l'erreur et l'endroit où elle s'est produite, jamais de messages, d'e-mails, d'adresses IP, de cookies ni de tokens.</p>
+<h2 id="reference"><a href="#reference">Le guide complet</a></h2>
+<p>Tous les réglages, votre propre proxy comme nginx, l'usage sans Docker, un guide pour les agents d'IA qui l'installent seuls et que faire quand quelque chose échoue se trouvent dans <code>SELF_HOSTING.md</code>, dans le dépôt Orbit.</p>
+<nav class="langs" aria-label="Autres langues"><a href="/docs/install-on-a-server" hreflang="en" lang="en">English</a><a href="/pt/docs/install-on-a-server" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/install-on-a-server" hreflang="es" lang="es">Español</a><a href="/de/docs/install-on-a-server" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/install-on-a-server" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/install-on-a-server" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/install-on-a-server" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/install-on-a-server" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/install-on-a-server" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/install-on-a-server" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/install-on-a-server" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/install-on-a-server" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/install-on-a-server" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

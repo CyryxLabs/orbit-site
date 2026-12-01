@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 컴퓨터에서 Orbit 실행하기 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/ko/docs/run-on-your-computer"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/run-on-your-computer"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/run-on-your-computer"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/run-on-your-computer"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/run-on-your-computer"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/run-on-your-computer"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/run-on-your-computer"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/run-on-your-computer"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/run-on-your-computer"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/run-on-your-computer"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/run-on-your-computer"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/run-on-your-computer"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/run-on-your-computer"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/run-on-your-computer"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/run-on-your-computer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/ko/docs">문서</a>
+  <a class="cta" href="/#invite">초대 요청</a>
+</div></header>
+<main>
+<h1>내 컴퓨터에서 Orbit 실행하기</h1>
+<p class="summary">Orbit 앱은 Mac, PC, Linux 컴퓨터에서 Orbit 자체를 실행할 수도 있어요. 혼자 쓰거나 작은 팀에 알맞아요.</p>
+<h2 id="download"><a href="#download">앱 다운로드</a></h2>
+<p>Mac, PC 또는 Linux 컴퓨터용 <a href="/download">Orbit 앱을 다운로드</a>하고 여세요. <b>내 서버에서</b>를 고르고 <b>내 서버로 계속</b>을 누른 다음 <b>이 컴퓨터에서 Orbit 실행</b>을 누르세요.</p>
+<h2 id="how"><a href="#how">실행 방식</a></h2>
+<p>앱 안에서 실행되고 데이터베이스도 내장되어 있어요. 모든 데이터는 이 컴퓨터의 홈 폴더에 있는 <code>.orbit</code> 폴더 하나에 저장돼요. 따로 설치할 건 없어요. Docker도, 데이터베이스 설정도 필요 없어요.</p>
+<p>앱을 열면 시작되고 종료하면 멈춰요. 앱을 다시 열 때까지 아무도 Orbit을 쓸 수 없어서, 종료하기 전에 먼저 물어봐요. 앱을 종료하지 않고 잠시 멈추려면 시계 옆의 Orbit 아이콘을 클릭하고 그 카드의 <b>⋯</b> 메뉴에서 <b>중지</b>를 고르세요.</p>
+<h2 id="who"><a href="#who">누구에게 맞나요</a></h2>
+<p>혼자 또는 작은 팀이 쓰기 좋아요. 계속 켜 두는 Mac mini, 남는 PC, 노트북이 잘 맞아요. <a href="#keep-on">계속 켜 두기</a>처럼 설정하세요. Mac이나 PC에서는 이 앱으로 Docker 없이 Orbit을 실행할 수 있어요.</p>
+<p>더 큰 팀이라면 <a href="/ko/docs/install-on-a-server#choose">어떤 방식을 고를까요</a>를 보세요. 데이터는 나중에 서버로 옮길 수 있어요.</p>
+<h2 id="keep-on"><a href="#keep-on">계속 켜 두기</a></h2>
+<p>다른 사람도 쓰는 컴퓨터라면 한 번만 이렇게 설정하세요. <b>설정 › 이 컴퓨터 › 개요</b>의 <b>언제나 준비 완료</b>에서 아직 남은 것을 보여 주고, 하나마다 그걸 해결하는 버튼이 있어요.</p>
+<ul><li><b>로그인할 때 열기</b>는 설정이 끝나면 저절로 켜져요.</li><li>Mac에서는 <b>시스템 설정 › 사용자 및 그룹</b>에서 <b>자동 로그인</b>을 켜세요. 그래야 재시동한 뒤 앱이 열려요. FileVault를 쓰면 자동 로그인이 꺼져요.</li><li>Mac에서는 <b>시스템 설정 › 에너지</b>에서 <b>정전 후 자동으로 시동</b>을 켜세요.</li><li>서버가 실행 중이고 <b>휴대폰과 팀원이 접속할 수 있게 하기</b>가 켜져 있으면 Mac은 잠자기 상태가 되지 않아요. Windows와 Linux에서는 시스템 전원 설정에서 잠자기를 끄세요.</li></ul>
+<h2 id="agents"><a href="#agents">에이전트도 여기서 일해요</a></h2>
+<p>에이전트도 이 컴퓨터에서 각자의 폴더와 브라우저를 쓰며 일하고, Claude Code나 Codex가 설치되어 있으면 그것도 써요.</p>
+<p>여기서 에이전트는 내 권한으로 실행돼요. <b>명령</b>은 처음부터 켜져 있고, 켜져 있으면 이 컴퓨터를 쓰는 모든 워크스페이스의 에이전트가 서버 데이터를 포함해 이 컴퓨터의 모든 것에 접근할 수 있어요. <b>설정 › 이 컴퓨터 › 폴더와 도구</b>에서 끌 수 있어요. <a href="/ko/docs/computers#reach">에이전트가 접근할 수 있는 것</a>을 보세요.</p>
+<h2 id="another-workspace"><a href="#another-workspace">다른 워크스페이스에도 빌려주기</a></h2>
+<p>여기서 실행하는 서버의 워크스페이스는 따로 할 일 없이 이 컴퓨터를 써요. Orbit Cloud 워크스페이스처럼 다른 곳에 있는 워크스페이스도 쓰게 하려면 <b>설정 › 이 컴퓨터 › 개요</b>의 <b>이 컴퓨터를 쓰는 사람</b> 맨 아래에 있는 <b>워크스페이스 추가…</b>나 <b>설정 › 이 컴퓨터 › 앱 설정</b>의 <b>서버 추가…</b>를 누르세요. 그 워크스페이스에 로그인하고 앱이 물어보면 <b>허용</b>을 누르세요.</p>
+<p>워크스페이스마다 여기에 자기 에이전트와 폴더가 생겨요. <b>명령</b>은 그 워크스페이스에서도 처음부터 켜져 있어요. 앱이 물어볼 때 <b>허용</b>을 누르기 전에, 또는 나중에 <b>설정 › 이 컴퓨터 › 폴더와 도구</b>에서 끌 수 있어요. 거기에는 워크스페이스마다 스위치가 있고, 다시 켜기 전에 앱이 먼저 물어봐요.</p>
+<h2 id="reach"><a href="#reach">휴대폰과 팀원에게서 접속</a></h2>
+<p><b>휴대폰과 팀원이 접속할 수 있게 하기</b>를 켜면 Orbit이 내 기기 전용 사설 네트워크인 Tailscale에 연결돼요. 내 휴대폰과 초대한 사람만 참여할 수 있고, 다른 사람은 Orbit에 접속할 수 없어요. Tailscale은 무료예요: <a href="https://tailscale.com/download" rel="noopener">https://tailscale.com/download</a>. 끄면 Orbit은 이 컴퓨터에서만 작동해요.</p>
+<p>이 컴퓨터가 이미 Tailscale의 443 포트로 다른 것을 공유하고 있으면 Orbit은 8443을 쓰고, 주소가 <code>:8443</code>으로 끝나요.</p>
+<h2 id="password"><a href="#password">다른 기기에서 로그인하기</a></h2>
+<p>소유자는 처음에 비밀번호가 없어요. 이 컴퓨터에서는 앱이 로그인해 줘요. 다른 컴퓨터의 브라우저에서 로그인하려면 <b>설정 › 내 계정</b>에서 비밀번호를 추가하세요. 추가하기 전까지 <b>설정 › 이 컴퓨터 › 이 컴퓨터의 서버</b>에 알림이 보이고, <b>비밀번호 추가</b>를 누르면 그 페이지가 열려요. 휴대폰 앱은 <b>설정 › 이 컴퓨터 › 이 컴퓨터의 서버</b>의 <b>내 휴대폰에서</b> 아래에 있는 QR 코드를 스캔해서 연결해요. 이때 <b>휴대폰과 팀원이 접속할 수 있게 하기</b>가 켜져 있어야 해요.</p>
+<p>소유자가 <b>설정 › 내 계정</b>에서 계정을 삭제하면 7일 뒤에 완전히 사라지고, 소유자 혼자 있던 워크스페이스도 함께 사라져요. 그때까지는 로그인한 뒤 <b>계정 복원</b>을 누르면 되돌릴 수 있어요. 계정이 사라진 뒤 남은 계정이 하나도 없으면, 앱이 환영 창을 열어 새 소유자를 만들어요. 다른 사람의 계정이 남아 있으면 각자 자기 이메일로 로그인해요.</p>
+<h2 id="updates"><a href="#updates">업데이트</a></h2>
+<p>앱은 업데이트를 스스로 확인해요. <b>설정 › 이 컴퓨터 › 앱 설정</b>에서 <b>밤에 업데이트를 알아서 설치</b>가 켜져 있으면 앱이 열려 있는 동안 3:00에서 5:00 사이에 설치해요. 서버가 여기서 실행 중이면 처음부터 켜져 있어요. 꺼져 있으면 <b>업데이트하고 다시 열기</b>를 누르세요. 서버와 모든 에이전트도 함께 다시 시작돼요. 먼저 데이터베이스를 복사해 두고, 새 버전이 3분 안에 응답하지 않으면 앱이 스스로 이전 버전과 그 데이터로 되돌아가요.</p>
+<h2 id="backups"><a href="#backups">백업</a></h2>
+<p><b>설정 › 이 컴퓨터 › 이 컴퓨터의 서버</b>의 <b>백업</b>에서 <b>매일 밤 백업</b>이 켜져 있으면(앱 0.8.1 이상) 앱이 매일 밤 3:00에 데이터베이스, 파일, <code>.env</code>를 홈 폴더의 <code>.orbit/backups</code>에 저장해요. 그 시간에 잠자기 상태였던 컴퓨터는 깨어나면 백업해요. <b>지금 백업</b>은 같은 일을 바로 해요. 백업할 때마다 서버가 잠깐 멈추고, 가장 최근 것 2개를 남겨요.</p>
+<p><b>복사할 위치</b>를 고르면 새 백업을 USB 드라이브나 iCloud Drive 같은 폴더에도 복사하고, 거기에도 가장 최근 것 2개를 남겨요. 키가 들어 있으니 다른 사람에게 보여 주지 마세요. <b>복원…</b>은 Orbit을 백업 시점으로 되돌려요. 메시지, 파일, 설정까지요. 1분 정도 멈추고, 그 전의 내용은 백업 폴더에 남아요.</p>
+<h2 id="uninstall"><a href="#uninstall">처음부터 다시 시작하거나 제거하기</a></h2>
+<p>Orbit이 이 컴퓨터에 저장하는 모든 것은 앱 안이 아니라 홈 폴더의 폴더들에 있어요. 그래서 앱을 휴지통으로 옮겨도 아무것도 지워지지 않고, 실행 중인 Orbit도 멈추지 않아요.</p>
+<p>처음부터 다시 시작하려면 <b>설정 › 이 컴퓨터 › 이 컴퓨터의 서버</b>에서 <b>지우고 처음부터 시작…</b>을 누르세요. 이 컴퓨터의 Orbit이 멈추고, 담긴 모든 것은 홈 폴더의 새 폴더(이름은 <code>Orbit erased</code>와 그날 날짜)로 옮겨져 직접 지울 때까지 남아요. 에이전트가 이 컴퓨터에 저장해 둔 것(예: 브라우저와 로그인 정보)은 <code>.orbit-runner</code>에서 삭제돼요. 그 워크스페이스는 쓰던 모든 사람이 쓸 수 없게 돼요. 그다음 앱의 설정 과정이 열리고, 새 소유자 계정으로 다시 설정해요. 홈 폴더의 <code>orbit</code>에 있는 에이전트 파일은 그 자리에 그대로 남아요.</p>
+<p>나중에 되돌리려면 앱을 종료하고, 더 새로운 <code>.orbit</code> 폴더가 있으면 다른 곳으로 옮긴 다음, <code>Orbit erased</code> 폴더의 이름을 <code>.orbit</code>로 바꾸고, 앱을 열어 이 컴퓨터에서 다시 설정하세요. 워크스페이스와 소유자가 그대로인 채로 시작돼요. 에이전트가 이 컴퓨터에 저장해 둔 것은 돌아오지 않으니, 에이전트는 다시 로그인해야 해요.</p>
+<p>이 컴퓨터에서 Orbit을 완전히 제거하려면:</p>
+<ul><li><b>설정 › 이 컴퓨터 › 앱 설정</b>에서 <b>로그인할 때 열기</b>를 끄세요.</li><li>앱을 종료하세요. 창을 닫는 것만으로는 종료되지 않아요. Mac에서는 Dock의 아이콘을 클릭한 다음 화면 위쪽의 Orbit 메뉴에서 <b>Orbit 종료</b>를 고르거나 ⌘Q를 누르세요. Windows와 Linux에서는 시계 옆의 Orbit 아이콘을 클릭하고 <b>Orbit 종료</b>를 고르세요. <b>Orbit을 종료할까요?</b>라고 물으면 <b>종료</b>를 누르세요.</li><li>앱을 삭제하세요. Mac에서는 휴지통으로 옮기세요. Windows와 Linux에서는 다른 앱처럼 제거하세요.</li><li>홈 폴더에서 다음 폴더를 삭제하세요. 내 데이터가 들어 있고 삭제하면 되돌릴 수 없으니, 나중에 필요할 수 있다면 먼저 다른 곳에 백업해 두세요. <code>.orbit</code>(메시지, 파일, 계정, 설정, 백업), 모든 <code>Orbit erased</code> 폴더, <code>.orbit-runner</code>(에이전트가 이 컴퓨터에 저장한 것, 예를 들어 브라우저와 로그인 정보), <code>orbit</code>(에이전트 파일). 이름이 점으로 시작하는 폴더는 숨겨져 있어요. Mac에서는 Finder에서 홈 폴더를 열고 ⇧⌘.(Shift, Command, 마침표 키)를 누르면 보여요.</li><li>앱 자체의 폴더를 삭제하세요. 앱 설정, 창의 로그인 정보, 로그만 들어 있어요. Mac: <code>~/Library</code>의 Application Support, Caches, HTTPStorages, Logs, Preferences, WebKit 폴더에서 이름이 <code>com.cyryxlabs.orbit.desktop</code>으로 시작하는 모든 것과 <code>~/Library/LaunchAgents</code>의 <code>Orbit.plist</code>. Windows: <code>%APPDATA%\com.cyryxlabs.orbit.desktop</code>과 <code>%LOCALAPPDATA%\com.cyryxlabs.orbit.desktop</code>. Linux: <code>~/.config/com.cyryxlabs.orbit.desktop</code>과 <code>~/.local/share/com.cyryxlabs.orbit.desktop</code>. Mac에서 이 폴더들을 열려면 Finder에서 ⇧⌘G를 누르고 경로(예: <code>~/Library/Caches</code>)를 입력하세요.</li></ul>
+<h2 id="ai-programs"><a href="#ai-programs">Claude Code와 Codex</a></h2>
+<p>앱은 로그인 셸의 <code>PATH</code>와 <code>~/.local/bin</code>, <code>/opt/homebrew/bin</code>, <code>/usr/local/bin</code> 같은 일반적인 폴더에서 Claude Code와 Codex를 찾아요. <b>설정 › 이 컴퓨터 › 폴더와 도구</b>에 <b>찾지 못함</b>이 보이면 설치하는 명령이 함께 나와요. 그 명령을 터미널에서 실행한 다음 <b>다시 확인</b>을 누르세요.</p>
+<h2 id="moving"><a href="#moving">서버로 옮기기</a></h2>
+<ul><li>앱을 종료한 다음, 앱에 들어 있는 서버로 데이터베이스를 덤프하세요. Mac에서는:</li></ul>
+<pre><code>BUN_BE_BUN=1 /Applications/Orbit.app/Contents/MacOS/orbit-runner \
+  ~/.orbit/app/current/server/native.js db dump --data ~/.orbit --out orbit.sql</code></pre>
+<ul><li><a href="/ko/docs/install-on-a-server">서버에 Orbit을 설치</a>하되 아직 시작하지 마세요. 그 서버의 <code>.env</code>에 <code>~/.orbit/.env</code>의 <code>ORBIT_SECRET</code>을 넣고, 데이터베이스만 시작하세요: <code>docker compose up -d postgres</code>.</li><li>덤프를 불러오세요: <code>docker compose exec -T postgres psql -U orbit -d orbit -v ON_ERROR_STOP=1 &lt; orbit.sql</code>.</li><li><code>docker compose up -d</code>로 시작하고, 전체 가이드에 나온 대로 <code>~/.orbit/files</code>를 복사한 다음, 전처럼 로그인하세요.</li></ul>
+<nav class="langs" aria-label="다른 언어"><a href="/docs/run-on-your-computer" hreflang="en" lang="en">English</a><a href="/pt/docs/run-on-your-computer" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/run-on-your-computer" hreflang="es" lang="es">Español</a><a href="/fr/docs/run-on-your-computer" hreflang="fr" lang="fr">Français</a><a href="/de/docs/run-on-your-computer" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/run-on-your-computer" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/run-on-your-computer" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/run-on-your-computer" hreflang="ja" lang="ja">日本語</a><a href="/zh/docs/run-on-your-computer" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/run-on-your-computer" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/run-on-your-computer" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/run-on-your-computer" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/run-on-your-computer" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

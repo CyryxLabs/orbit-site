@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>승인 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/ko/docs/approvals"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/approvals"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/approvals"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/approvals"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/approvals"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/approvals"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/approvals"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/approvals"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/approvals"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/approvals"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/approvals"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/approvals"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/approvals"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/approvals"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/approvals">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/ko/docs">문서</a>
+  <a class="cta" href="/#invite">초대 요청</a>
+</div></header>
+<main>
+<h1>승인</h1>
+<p class="summary">민감한 작업은 사람을 기다려요. 한 번만, 또는 계속.</p>
+<h2 id="what"><a href="#what">먼저 물어보는 일</a></h2>
+<p>에이전트가 병합, 배포, 롤백, 외부로 무언가 보내기, 데이터 삭제를 하려고 하면 먼저 물어봐요. 이것이 모든 에이전트가 처음에 갖는 수준인 <b>위험한 것만</b>이에요. 에이전트 페이지의 <b>승인</b>에서 <b>항상 묻기</b>를 고르면 무언가를 바꾸기 전에 항상 묻고, <b>묻지 않기</b>를 고르면 병합, 배포, 결제, 루틴을 포함해 아무것도 묻지 않아요. 요청은 <b>승인</b>과 대화에 정확한 작업 내용과 이유와 함께 표시돼요.</p>
+<h2 id="always"><a href="#always">한 번, 또는 항상</a></h2>
+<p>승인은 값까지 정해진 정확한 작업 하나에만 적용돼요. 에이전트가 무엇이든 바꾸면 다시 물어봐요.</p>
+<p><b>항상 승인</b>을 누르면 에이전트가 이제부터 그런 종류의 작업을 어떤 값으로든 묻지 않고 해요. 루틴의 요청에서는 <b>이 루틴에서 항상 승인</b>이 그 루틴에서만 같은 일을 해요. <b>항상 승인</b>은 에이전트가 <b>위험한 것만</b> 수준일 때 병합과 배포를 포함한 모든 종류의 작업에 나와요. <b>이 루틴에서 항상 승인</b>은 병합, 배포, 롤백 같은 작업에는 나오지 않아요. 되돌리려면 에이전트 페이지의 <b>도구 및 접근 권한</b>이나 루틴 설정으로 가세요.</p>
+<h2 id="tool-levels"><a href="#tool-levels">연결된 앱의 도구별 수준</a></h2>
+<p>주소로 연결한 앱의 도구마다 고유한 수준이 있습니다. <b>설정 › 커넥터</b>에서 그 연결의 도구에서 고릅니다. 에이전트 페이지의 <b>도구 및 접근 권한</b>에서 어떤 앱과 도구를 쓸 수 있는지 볼 수 있습니다.</p>
+<ul><li><b>조회만</b>: 읽기만 하고 아무것도 바꾸지 않습니다. 묻지 않습니다.</li><li><b>변경 가능</b>: 묻지 않고 만들고 수정합니다. <b>항상 묻기</b>인 에이전트는 그래도 묻습니다.</li><li><b>내 승인 요청</b>: 쓸 때마다 대화에서 먼저 묻습니다.</li><li><b>꺼짐</b>: 에이전트가 받지 않습니다.</li></ul>
+<p>에이전트 페이지의 <b>묻지 않기</b>가 이 모든 것보다 먼저입니다. 이 수준의 에이전트는 <b>내 승인 요청</b>인 도구에서도 아무것도 묻지 않습니다. 요청이 기다리는 동안 수준이 바뀌면, 더는 묻지 않을 요청은 취소되고 에이전트가 카드 없이 다시 합니다.</p>
+<h2 id="sensitive"><a href="#sensitive">민감한 도구</a></h2>
+<p>앱의 서버가 삭제, 전송, 결제를 하는 도구로 표시한 도구는 <b>내 승인 요청</b> 또는 <b>꺼짐</b>만 될 수 있습니다.</p>
+<h2 id="order"><a href="#order">승인된 작업이 실행되는 순서</a></h2>
+<p>한 번의 차례 안에서 에이전트는 승인한 순서와 관계없이 요청한 순서대로 작업합니다. 에이전트가 기다리는 동안 보낸 메시지는 새 차례를 시작하고, 그 작업은 에이전트가 이미 기다리고 있다고 알았던 요청 다음에 실행됩니다. 서로 다른 대화의 요청은 서로를 기다리지 않습니다.</p>
+<p>사람을 30분 넘게 기다린 요청은 아무것도 막지 않습니다. 기다리는 승인된 작업은 무엇을 기다리는지 보여 주고, 그 요청의 <b>승인</b>과 <b>거절</b>, 기다리지 않고 진행하는 <b>지금 실행</b>이 있습니다.</p>
+<h2 id="many"><a href="#many">한 번에 여러 개</a></h2>
+<p>요청이 나를 기다리는 곳에서, 웹과 휴대폰 모두 <b>모두 승인</b>과 <b>모두 거절</b>로 한 에이전트의 요청을 한 번에 결정합니다.</p>
+<h2 id="who"><a href="#who">누가 승인하나요</a></h2>
+<ul><li>에이전트의 소유자가 그 에이전트의 요청을 승인해요.</li><li>역할에 <b>에이전트 작업 승인</b>이 있는 사람은 모든 에이전트의 요청을 승인해요.</li><li>에이전트가 요청할 때 지목한 사람은 소유자 대신 승인해요.</li><li><b>나 대신 승인할 사람</b>에서 누군가를 대신하는 사람은 그 사람에게 온 요청을 승인해요. 병합, 배포 같은 위험한 작업은 그 설정이 켜져 있을 때만요.</li></ul>
+<p>누군가의 메일함에서 하는 작업은 그 사람만 기다려요. 에이전트의 새 접근 권한은 에이전트를 관리하는 사람을 기다려요.</p>
+<p>당신의 오른팔 Kepler도 다른 에이전트가 제안한 새 에이전트와 에이전트의 모델, 예산, 채널 변경을 당신이 요청했을 때만 대신 승인할 수 있어요. 누가 당신을 대신할지, Kepler가 무엇을 승인할지는 <b>설정 › 나 › 승인</b>에서 골라요.</p>
+<h2 id="refusing"><a href="#refusing">거절하기</a></h2>
+<p>원하면 이유를 적어 주세요. 에이전트가 읽고 계획을 고친 뒤 교훈으로 기억해요.</p>
+<h2 id="meetings"><a href="#meetings">회의</a></h2>
+<p>에이전트는 시간을 제안만 해요. 사람에게 보내는 초대는 항상 요청한 사람을 거쳐요.</p>
+<nav class="langs" aria-label="다른 언어"><a href="/docs/approvals" hreflang="en" lang="en">English</a><a href="/pt/docs/approvals" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/approvals" hreflang="es" lang="es">Español</a><a href="/fr/docs/approvals" hreflang="fr" lang="fr">Français</a><a href="/de/docs/approvals" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/approvals" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/approvals" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/approvals" hreflang="ja" lang="ja">日本語</a><a href="/zh/docs/approvals" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/approvals" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/approvals" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/approvals" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/approvals" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

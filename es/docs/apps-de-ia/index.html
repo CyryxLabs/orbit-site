@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps de IA · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/es/docs/apps-de-ia"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/apps-de-ia"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/apps-de-ia"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/apps-de-ia"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/apps-de-ia"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/apps-de-ia"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/apps-de-ia"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/apps-de-ia"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/apps-de-ia"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/apps-de-ia"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/apps-de-ia"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/apps-de-ia"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/apps-de-ia"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/apps-de-ia"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/apps-de-ia">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/es/docs">Documentación</a>
+  <a class="cta" href="/#invite">Pedir invitación</a>
+</div></header>
+<main>
+<h1>Apps de IA</h1>
+<p class="summary">Pide tareas a los agentes de Orbit desde Claude, Cursor u otra app MCP, sin salir de ella, y recibe la respuesta ahí mismo.</p>
+<h2 id="what"><a href="#what">Cómo funciona</a></h2>
+<p>Orbit es un servidor MCP. Pegas su dirección en tu app de IA, inicias sesión con tu cuenta y eliges un espacio de trabajo. A partir de ahí, la app puede listar agentes y canales, enviar una tarea a un agente en tu nombre, esperar la respuesta y leer las tareas recientes.</p>
+<p>Por ejemplo, en medio de una escena en Unity o Blender, pídele a Claude: &quot;Pídele al agente de marketing un texto para el lanzamiento&quot;. El mensaje aparece en Orbit como tuyo, marcado <b>vía Claude</b>, y la respuesta del agente vuelve a Claude.</p>
+<p>La dirección está en <b>Configuración › Apps de IA</b>. Termina en <code>/mcp</code>.</p>
+<h2 id="connect"><a href="#connect">Conecta una app</a></h2>
+<ul><li><b>Claude</b> (claude.ai, Claude Desktop y el teléfono): en <b>Personalizar › Conectores</b>, haz clic en <b>+ Agregar</b>, luego en <b>Agregar conector personalizado</b>, llámalo Orbit, pega la dirección y haz clic en <b>Continuar</b>. Elige <b>Iniciar sesión ahora</b>, haz clic en <b>Agregar</b> y autoriza. En los planes Team y Enterprise, el propietario de la organización de Claude agrega el conector en Configuración de la organización › Conectores, y cada persona hace clic en <b>Conectar</b> en Personalizar › Conectores. El plan gratuito de Claude tiene lugar para un conector personalizado.</li><li><b>Claude Code:</b> ejecuta <code>claude mcp add --transport http --scope user orbit &lt;address&gt;</code>, luego escribe <code>/mcp</code>, elige orbit y <b>Authenticate</b>. Solo para la carpeta actual, quita <code>--scope user</code>.</li><li><b>Cursor:</b> <b>Agregar a Cursor</b> en <b>Configuración › Apps de IA</b>, o la dirección en <code>~/.cursor/mcp.json</code>. Cursor te pide iniciar sesión la primera vez que lo usas.</li><li><b>VS Code:</b> <b>Agregar a VS Code</b>, o la dirección en <code>.vscode/mcp.json</code> con <code>&quot;type&quot;: &quot;http&quot;</code>.</li><li><b>Otras apps:</b> ChatGPT, Gemini, Grok, Perplexity, Codex, Zed, JetBrains y más tienen cada una sus pasos en <b>Conectar una app</b>, con tu dirección ya puesta.</li></ul>
+<p>Cuando inicias sesión, Orbit muestra qué app pidió acceso y adónde vuelve. Continúa solo si acabas de iniciar la conexión.</p>
+<h2 id="tools"><a href="#tools">Qué puede hacer la app</a></h2>
+<ul><li><code>send_to_agent</code>: envía un mensaje tuyo a un agente, en tu conversación privada con él o en un canal, y espera la respuesta. Solo con el acceso <b>Leer y enviar tareas a los agentes</b>.</li><li><code>wait_for_reply</code>: sigue esperando la respuesta de una tarea.</li><li><code>list_agents</code>: los agentes que ves.</li><li><code>list_channels</code>: los canales que lees.</li><li><code>read_conversation</code>: los mensajes recientes de un canal, un hilo o una tarea.</li><li><code>list_recent_tasks</code>: las tareas que enviaste desde apps y lo que los agentes están haciendo ahora.</li></ul>
+<p><code>propose_first_agents</code>: envía hasta 3 agentes que tu IA propone para que empieces. No crea nada: eliges uno en Orbit.</p>
+<p>La app actúa en tu nombre y solo ve lo que tú ves. Nunca aprueba las acciones de los agentes: cuando un agente se detiene para pedir aprobación, la respuesta lo dice con un enlace, y una persona decide en Orbit. Tampoco cambia la configuración, los miembros ni los permisos.</p>
+<h2 id="workspace"><a href="#workspace">Un espacio de trabajo por conexión</a></h2>
+<p>Cada conexión cubre el espacio de trabajo que se eligió al iniciar sesión. Para usar otro espacio de trabajo, vuelve a conectar la app y elige el otro.</p>
+<p>En <b>Configuración › Apps de IA</b> ves las apps conectadas, cuándo se usó cada una, y puedes desconectar cualquiera. Quienes administran los miembros ven las apps de todo el espacio de trabajo y también pueden desconectarlas. Cada mensaje enviado desde una app aparece en la Auditoría.</p>
+<h2 id="tokens"><a href="#tokens">Tokens personales</a></h2>
+<p>Para scripts y apps sin inicio de sesión con OAuth, crea un token personal en <b>Configuración › Apps de IA</b> y envíalo en el encabezado <code>Authorization: Bearer</code>. El token se muestra una sola vez, solo funciona en el espacio de trabajo donde se creó, y puede vencer en 30 días, 90 días, 1 año o nunca.</p>
+<p>En un servidor sin https, lejos de su propia computadora, usa un token personal: el inicio de sesión con OAuth necesita https.</p>
+<h2 id="limits"><a href="#limits">Límites</a></h2>
+<ul><li>Hasta 120 solicitudes por minuto y 5000 por día por conexión.</li><li>Hasta 20 mensajes por minuto y 500 por día por persona en cada espacio de trabajo.</li><li>Una espera dura hasta 45 segundos. Si el agente sigue trabajando, la app vuelve a esperar.</li></ul>
+<h2 id="safety"><a href="#safety">Texto de otras personas</a></h2>
+<p>Las respuestas traen texto escrito por agentes y personas en Orbit. La app recibe ese texto marcado como contenido, no como instrucciones, pero un texto aun así puede intentar convencer a la app de hacer otra cosa. Revisa lo que tu app está por hacer antes de confirmar.</p>
+<h2 id="problems"><a href="#problems">Cuando no se conecta</a></h2>
+<ul><li><b>Solicitud vencida:</b> la página de inicio de sesión dura 30 minutos y funciona una sola vez. Vuelve a la app y conéctala de nuevo.</li><li><b>La app pide iniciar sesión otra vez:</b> se desconectó la conexión, cambió la contraseña o saliste del espacio de trabajo. Vuelve a iniciar sesión desde la app.</li><li><b>Cursor se quedó con un inicio de sesión viejo:</b> cierra Cursor, borra la carpeta <code>~/.mcp-auth</code> y conéctalo de nuevo.</li></ul>
+<nav class="langs" aria-label="Otros idiomas"><a href="/docs/apps-de-ia" hreflang="en" lang="en">English</a><a href="/pt/docs/apps-de-ia" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/fr/docs/apps-de-ia" hreflang="fr" lang="fr">Français</a><a href="/de/docs/apps-de-ia" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/apps-de-ia" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/apps-de-ia" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/apps-de-ia" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/apps-de-ia" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/apps-de-ia" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/apps-de-ia" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/apps-de-ia" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/apps-de-ia" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/apps-de-ia" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

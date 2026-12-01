@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Одобрения · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/ru/docs/approvals"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/approvals"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/approvals"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/approvals"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/approvals"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/approvals"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/approvals"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/approvals"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/approvals"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/approvals"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/approvals"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/approvals"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/approvals"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/approvals"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/approvals">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/ru/docs">Документация</a>
+  <a class="cta" href="/#invite">Запросить приглашение</a>
+</div></header>
+<main>
+<h1>Одобрения</h1>
+<p class="summary">Чувствительные действия ждут человека, один раз или навсегда.</p>
+<h2 id="what"><a href="#what">Что требует одобрения</a></h2>
+<p>Когда агент хочет выполнить слияние, деплой, откат, отправить что-то наружу или удалить данные, он сначала спрашивает. Это уровень <b>Только рискованное</b>, с которого начинает каждый агент. На странице агента, в разделе <b>Одобрения</b>, <b>Всегда спрашивать</b> заставляет его спрашивать перед любым изменением, а с <b>Никогда не спрашивать</b> он не спрашивает ни о чём, в том числе о слиянии, деплое, платежах и рутинах. Запрос появляется в разделе <b>Одобрения</b> и в разговоре, с точным действием и причиной.</p>
+<h2 id="always"><a href="#always">Один раз или всегда</a></h2>
+<p>Одобрение касается одного точного действия с его значениями. Если агент что-то меняет, он спрашивает снова.</p>
+<p><b>Одобрять всегда</b> позволяет агенту с этого момента выполнять такие действия с любыми значениями, не спрашивая. В запросе задачи по расписанию <b>Всегда в этой задаче</b> делает то же самое только для неё. <b>Одобрять всегда</b> предлагается для любого действия, включая слияние и деплой, пока агент на уровне <b>Только рискованное</b>. <b>Всегда в этой задаче</b> не предлагается для слияния, деплоя, отката и подобного. Чтобы отменить, откройте <b>Инструменты и доступ</b> на странице агента или настройки задачи.</p>
+<h2 id="tool-levels"><a href="#tool-levels">Каждый инструмент подключённого приложения</a></h2>
+<p>У каждого инструмента приложения, подключённого по адресу, свой уровень. Его выбирают в <b>Настройки › Коннекторы</b>, в инструментах этого подключения. На странице агента раздел <b>Инструменты и доступ</b> показывает, какими приложениями и инструментами он может пользоваться.</p>
+<ul><li><b>Только смотрит</b>: читает и ничего не меняет. Никогда не спрашивает.</li><li><b>Меняет данные</b>: создаёт и меняет без вопросов. Агент с уровнем <b>Всегда спрашивать</b> всё равно спрашивает.</li><li><b>Просит вашего одобрения</b>: спрашивает в разговоре перед каждым вызовом.</li><li><b>Выключен</b>: агенты его не получают.</li></ul>
+<p><b>Никогда не спрашивать</b> на странице агента важнее всего этого: агент с таким уровнем ни о чём не просит, даже для инструмента с уровнем <b>Просит вашего одобрения</b>. Если уровень меняется, пока запросы ждут, те, что больше не спрашивали бы, отменяются, и агент выполняет их заново, уже без карточки.</p>
+<h2 id="sensitive"><a href="#sensitive">Опасные инструменты</a></h2>
+<p>Инструмент, который сервер приложения помечает как удаляющий, отправляющий или платящий, может быть только на уровне <b>Просит вашего одобрения</b> или <b>Выключен</b>.</p>
+<h2 id="order"><a href="#order">В каком порядке выполняются одобренные действия</a></h2>
+<p>За один ход агент выполняет действия в том порядке, в каком о них просил, в каком бы порядке вы их ни одобряли. Сообщение, отправленное, пока агент ждёт, начинает новый ход, и его действия выполняются после запросов, о которых агент знал, что они уже ждут. Запросы из разных разговоров никогда не ждут друг друга.</p>
+<p>Запрос, который ждёт человека больше 30 минут, ничего не задерживает. Одобренное действие, которое ждёт, говорит, чего именно, с кнопками <b>Одобрить</b> и <b>Отклонить</b> для того запроса и <b>Запустить сейчас</b>, чтобы идти дальше без него.</p>
+<h2 id="many"><a href="#many">Несколько сразу</a></h2>
+<p>Там, где запросы ждут вас, в браузере и на телефоне, <b>Одобрить все</b> и <b>Отклонить все</b> решают сразу все запросы одного агента.</p>
+<h2 id="who"><a href="#who">Кто одобряет</a></h2>
+<ul><li>Владелец агента, для его запросов.</li><li>Все, у чьей роли есть <b>Одобрять действия агентов</b>, для любого агента.</li><li>Люди, которых агент называет в запросе, вместо владельца.</li><li>Тот, кто замещает кого-то в разделе <b>Кто одобряет за меня</b>, для того, что просят у этого человека. Слияние, деплой и другие рискованные действия только если это включено.</li></ul>
+<p>Действие в собственном почтовом ящике человека ждёт только его. Новый доступ для агента ждёт тех, кто управляет агентами.</p>
+<p>Kepler, ваша правая рука, тоже может одобрять за вас новых агентов, которых предлагают другие агенты, и изменения модели, бюджета и каналов агента, только если об этом попросили вы. Кто вас замещает и что одобряет Kepler, выбирается в <b>Настройки › Вы › Одобрения</b>.</p>
+<h2 id="refusing"><a href="#refusing">Отказ</a></h2>
+<p>Если хотите, объясните причину: агент прочитает её, поправит план и запомнит как урок.</p>
+<h2 id="meetings"><a href="#meetings">Встречи</a></h2>
+<p>Агенты только предлагают время. Приглашения людям всегда отправляет тот, кто попросил.</p>
+<nav class="langs" aria-label="Другие языки"><a href="/docs/approvals" hreflang="en" lang="en">English</a><a href="/pt/docs/approvals" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/approvals" hreflang="es" lang="es">Español</a><a href="/fr/docs/approvals" hreflang="fr" lang="fr">Français</a><a href="/de/docs/approvals" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/approvals" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/approvals" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/approvals" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/approvals" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/approvals" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/approvals" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/approvals" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/approvals" hreflang="pl" lang="pl">Polski</a></nav>
+</main>
+</body>
+</html>

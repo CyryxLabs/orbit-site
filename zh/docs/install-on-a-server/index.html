@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在服务器上安装 Orbit · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/zh/docs/install-on-a-server"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/install-on-a-server"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/install-on-a-server"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/install-on-a-server"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/install-on-a-server"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/install-on-a-server"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/install-on-a-server"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/install-on-a-server"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/install-on-a-server"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/install-on-a-server"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/install-on-a-server"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/install-on-a-server"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/install-on-a-server"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/install-on-a-server"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/install-on-a-server">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/zh/docs">文档</a>
+  <a class="cta" href="/#invite">申请邀请</a>
+</div></header>
+<main>
+<h1>在服务器上安装 Orbit</h1>
+<p class="summary">在你自己的服务器上免费运行 Orbit，供整个团队使用。一条命令就能装好。</p>
+<h2 id="choose"><a href="#choose">选哪种方式</a></h2>
+<ul><li><b>Orbit Cloud</b>：适合任何团队，在哪里都能访问。由我们运行、更新和备份。每个工作区都有自己的电脑，每个智能体在上面都是独立的用户。</li><li><b>你的电脑，配合应用</b>：适合你自己或小团队，在那台电脑开机时可以访问。一台一直开着的 Mac mini 就很合适。一键更新，手动备份。智能体在那台电脑上以你的身份运行。</li><li><b>服务器</b>：适合更大的团队，一直在线。用三条命令更新，还可以每天自动备份。在 Debian 13 上，每个智能体都是独立的用户。</li></ul>
+<p>从你的电脑迁移到服务器：<a href="/zh/docs/run-on-your-computer#moving">迁移到服务器</a>。任何一种方式都可以通过 <a href="/zh/docs/import">带上你的智能体</a> 从另一种方式带来智能体。</p>
+<h2 id="need"><a href="#need">你需要什么</a></h2>
+<ul><li>一台 64 位 Linux（x64 或 arm64）服务器或 VPS。小团队可以从 2 个 CPU、4 GB 内存和 20 GB 磁盘起步。在 Mac 或 PC 上，<a href="/zh/docs/run-on-your-computer">应用就能运行 Orbit</a>，不需要 Docker。</li><li>带 Compose 的 Docker。在 Linux 上，缺少时安装程序会先问你，再帮你装上。</li><li>一种访问方式：一个免费的 Tailscale 账号（默认方式，私有，不需要域名，也不用开放端口），或者一个指向服务器的域名，并开放 80 和 443 端口。</li></ul>
+<h2 id="install"><a href="#install">安装</a></h2>
+<p>在服务器上运行：</p>
+<pre><code>curl -fsSL https://orbitteam.io/install | sh</code></pre>
+<p>它会装好缺少的东西，然后问几个问题：大家怎么访问、邮件、这台服务器是否也当作智能体的电脑，以及是否发送匿名使用统计。按 Enter 采用建议的答案。它装在 <code>/opt/orbit</code>（已经能用 Docker 的用户装在 <code>~/orbit</code>），第一次会下载大约 2 GB。</p>
+<p>最后它会显示服务器的地址和一个给手机用的二维码。再运行一次也没关系：它会保留你的设置，只补上缺少的部分。</p>
+<p>有 Node.js 18 或更新版本时，在空文件夹里运行 <code>npx @cyryx-orbit/setup</code> 是同样的设置。没有 Node 的话，它可以从应用的镜像在当前文件夹里运行，最后会给出启动其余部分的命令：</p>
+<pre><code>docker run --rm -it --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD&quot;:/work -w /work ghcr.io/cyryxlabs/orbit:latest setup</code></pre>
+<h2 id="reach"><a href="#reach">大家怎么访问</a></h2>
+<ul><li><b>Tailscale</b>，默认方式：在 <code>https://orbit.&lt;你的tailnet&gt;.ts.net</code> 上的私有 HTTPS，只有你 Tailscale 网络里的设备能打开。安装前，先在 <a href="https://console.tailscale.com/admin/dns" rel="noopener">https://console.tailscale.com/admin/dns</a> 打开 MagicDNS 和 HTTPS，并在 <a href="https://console.tailscale.com/admin/settings/keys" rel="noopener">https://console.tailscale.com/admin/settings/keys</a> 创建一个认证密钥（auth key），设置时会要用。</li><li><b>公开域名</b>：互联网上任何人都能打开，比如 <code>https://chat.example.com</code>。把域名指向服务器，开放 80 和 443 端口。设置会申请并续期证书，并在域名上线前让你先创建账号。</li><li><b>只在这台机器</b>：<code>http://localhost:3000</code>，用来在你自己的电脑上试用。</li></ul>
+<p>在 Tailscale 上，服务器的密钥 180 天后过期，过期后服务器会离开你的网络。要让它一直在，打开 <a href="https://console.tailscale.com/admin/machines" rel="noopener">https://console.tailscale.com/admin/machines</a> ，在服务器的 <b>⋯</b> 菜单里选择 <b>Disable Key Expiry</b>。</p>
+<p>启动例行任务的 Webhook，以及从自己服务器发起调用的 AI 应用，需要一个公开地址。在 Tailscale 上，Funnel 可以把同一个地址开放到互联网：在 <a href="https://console.tailscale.com/admin/acls" rel="noopener">https://console.tailscale.com/admin/acls</a> 把 Funnel 加进你 tailnet 的策略，在 <code>.env</code> 里设置 <code>TAILSCALE_FUNNEL=true</code>，然后运行 <code>docker compose up -d</code>。</p>
+<h2 id="owner"><a href="#owner">你的账号</a></h2>
+<p>打开服务器的地址并注册：第一个账号就是所有者。之后注册会关闭，其他人通过邀请加入，邀请在 <b>设置 › 成员和邀请</b> 里发出。</p>
+<p>在 Tailscale 上，你邀请的人也需要加入你的 tailnet。先在 <a href="https://console.tailscale.com/admin/users" rel="noopener">https://console.tailscale.com/admin/users</a> 邀请他们，再在 Orbit 里邀请。</p>
+<h2 id="email"><a href="#email">邮件</a></h2>
+<p>没有配置邮件时，Orbit 会把每封邮件写进日志而不是发出去，所以邀请链接可以从日志里复制。重置密码不可用，账号换新邮箱会立即生效，无需验证码或链接。</p>
+<pre><code>docker compose logs orbit | grep 'email (not sent'</code></pre>
+<p>设置可以使用你自己的邮件服务器（SMTP），或者一个兼容 Resend 的 API 密钥，比如 MillionSend 或 Resend。除非你另选发件人，邮件会从服务器域名的 <code>ping@</code> 发出，这个域名需要在你的邮件服务商那里验证过。以后想配置，再运行一次安装就行。</p>
+<h2 id="phone"><a href="#phone">你的手机</a></h2>
+<ul><li>使用 Tailscale 时，在手机上安装 Tailscale 应用，并登录同一个 tailnet。</li><li>安装 Orbit 应用。</li><li>扫描设置显示的二维码，或者 <b>设置 › 你的账号 › 在手机上打开</b> 里的二维码，后者还会帮你登录。</li></ul>
+<h2 id="computers"><a href="#computers">智能体的电脑</a></h2>
+<p>设置可以把这台服务器也当作智能体的电脑，它们在上面运行命令、使用浏览器、存放文件。设置会先问你，在服务器能胜任时建议选是。在 Debian 13 上，每个智能体都有自己的用户和屏幕。在 Ubuntu 上，智能体共用一个用户 <code>orbit</code>。如果你选了否，加上 <code>--computer yes</code> 再运行一次安装：</p>
+<pre><code>curl -fsSL https://orbitteam.io/install | sh -s -- --computer yes</code></pre>
+<p>其他电脑，比如装了 Orbit 应用的 Mac 或另一台服务器，在 <b>设置 › 设备</b> 里连接，详见 <a href="/zh/docs/computers">你的电脑和手机</a>。使用 Tailscale 时，它们要先加入你的 tailnet。</p>
+<h2 id="backups"><a href="#backups">备份和恢复</a></h2>
+<p>你的服务器由三样东西组成：数据库、上传的文件，以及 <code>.env</code> 里的 <code>ORBIT_SECRET</code>。把 <code>.env</code> 的副本放在安全的地方，和备份分开：没有这个密钥，恢复后的数据库里存的密钥就读不出来。</p>
+<p>要每天备份，在 Cloudflare R2 或其他兼容 S3 的存储上建一个私有存储桶，再建一个能在里面读、写、删除的密钥。把它们加到 <code>.env</code>，并在 <code>COMPOSE_PROFILES</code> 里加上 <code>backup</code>（用公开域名时是 <code>https,backup</code>）：</p>
+<pre><code>S3_ENDPOINT=https://&lt;account-id&gt;.r2.cloudflarestorage.com
+S3_ACCESS_KEY_ID=…
+S3_SECRET_ACCESS_KEY=…
+S3_BACKUP_BUCKET=orbit-backups
+COMPOSE_PROFILES=tailscale,backup</code></pre>
+<p>然后在安装文件夹里运行 <code>docker compose up -d</code>。数据库会在 03:00 UTC 导出，每份导出保留 14 天。<code>docker compose run --rm backup now</code> 立即做一份，<code>docker compose run --rm backup list</code> 列出所有导出。导出只包含数据库：<code>files</code> 卷里上传的文件需要单独复制，命令在下面的完整指南里。</p>
+<p>要恢复，先用 <code>docker compose run --rm -T backup fetch &lt;名称&gt; &gt; orbit.dump</code> 取回一份导出，然后在应用停止时把它载入一个空数据库：</p>
+<pre><code>docker compose stop orbit
+docker compose exec -T postgres dropdb -U orbit --force orbit
+docker compose exec -T postgres createdb -U orbit orbit
+docker compose exec -T postgres pg_restore -U orbit -d orbit --exit-on-error &lt; orbit.dump
+docker compose start orbit</code></pre>
+<p>恢复到做这份导出的版本，或者更新的版本。</p>
+<h2 id="upgrades"><a href="#upgrades">升级</a></h2>
+<p>在安装文件夹里运行：</p>
+<pre><code>curl -fsSLO https://orbitteam.io/install/docker-compose.yml
+docker compose pull
+docker compose up -d</code></pre>
+<p>新版本启动时，数据库会自动更新。把设置放在 <code>.env</code> 里，不要修改 <code>docker-compose.yml</code>，每次升级都会替换它。大版本跨越前先备份：被新版本更新过的数据库，旧版本打不开。</p>
+<h2 id="data"><a href="#data">它会发送什么</a></h2>
+<p>服务器每天向 Orbit 发送一次匿名使用统计：人数、智能体数量、机器大小、用掉的 AI 令牌、智能体的浏览器收发了多少数据，以及应用打开和运行的速度等计数。从不发送消息、文件、名字或网站。<code>docker compose run --rm orbit telemetry</code> 会原样显示将要发送的内容。所有者可以在 <b>设置 › 常规</b> 里关闭，或者在 <code>.env</code> 里设置 <code>TELEMETRY=off</code>。</p>
+<p>除非你把 <code>SENTRY_DSN</code> 设为你自己选的兼容 Sentry 的服务器，否则错误报告不会发到任何地方。报告包含错误和发生的位置，从不包含消息、邮箱地址、IP 地址、Cookie 或令牌。</p>
+<h2 id="reference"><a href="#reference">完整指南</a></h2>
+<p>所有设置、自己的代理（比如 nginx）、不用 Docker 的运行方式、给自行安装的 AI 智能体的步骤，以及出问题时怎么办，都在 Orbit 仓库里的 <code>SELF_HOSTING.md</code> 中。</p>
+<nav class="langs" aria-label="其他语言"><a href="/docs/install-on-a-server" hreflang="en" lang="en">English</a><a href="/pt/docs/install-on-a-server" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/install-on-a-server" hreflang="es" lang="es">Español</a><a href="/fr/docs/install-on-a-server" hreflang="fr" lang="fr">Français</a><a href="/de/docs/install-on-a-server" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/install-on-a-server" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/install-on-a-server" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/install-on-a-server" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/install-on-a-server" hreflang="ko" lang="ko">한국어</a><a href="/id/docs/install-on-a-server" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/install-on-a-server" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/install-on-a-server" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/install-on-a-server" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

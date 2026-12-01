@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서버에 Orbit 설치하기 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/ko/docs/install-on-a-server"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/install-on-a-server"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/install-on-a-server"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/install-on-a-server"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/install-on-a-server"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/install-on-a-server"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/install-on-a-server"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/install-on-a-server"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/install-on-a-server"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/install-on-a-server"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/install-on-a-server"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/install-on-a-server"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/install-on-a-server"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/install-on-a-server"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/install-on-a-server">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/ko/docs">문서</a>
+  <a class="cta" href="/#invite">초대 요청</a>
+</div></header>
+<main>
+<h1>서버에 Orbit 설치하기</h1>
+<p class="summary">내 서버에서 Orbit을 무료로 실행하고 팀 전체가 함께 쓰세요. 명령 하나로 준비됩니다.</p>
+<h2 id="choose"><a href="#choose">어떤 방식을 고를까요</a></h2>
+<ul><li><b>Orbit Cloud</b>: 어떤 팀에도 맞고 어디서나 접속할 수 있습니다. 운영, 업데이트, 백업은 저희가 합니다. 워크스페이스마다 전용 컴퓨터가 있고, 거기서 에이전트마다 자기 사용자가 있습니다.</li><li><b>내 컴퓨터와 앱</b>: 혼자 또는 작은 팀에 맞고, 그 컴퓨터가 켜져 있는 동안 접속할 수 있습니다. 계속 켜 두는 Mac mini가 잘 맞습니다. 업데이트는 클릭 한 번으로 하고, 백업은 직접 합니다. 에이전트는 그 컴퓨터에서 내 권한으로 실행됩니다.</li><li><b>서버</b>: 더 큰 팀에 맞고, 항상 켜져 있습니다. 업데이트는 명령 3개로 하고, 매일 자동으로 백업할 수도 있습니다. Debian 13에서는 에이전트마다 자기 사용자가 있습니다.</li></ul>
+<p>내 컴퓨터에서 서버로: <a href="/ko/docs/run-on-your-computer#moving">서버로 옮기기</a>. 어느 방식이든 <a href="/ko/docs/import">에이전트 가져오기</a>로 다른 방식의 에이전트를 가져올 수 있습니다.</p>
+<h2 id="need"><a href="#need">필요한 것</a></h2>
+<ul><li>64비트 Linux(x64 또는 arm64) 서버나 VPS. 작은 팀이라면 CPU 2개, 메모리 4 GB, 디스크 20 GB로 시작하면 좋습니다. Mac이나 PC에서는 <a href="/ko/docs/run-on-your-computer">앱으로 Orbit을 실행</a>할 수 있고, Docker가 필요 없습니다.</li><li>Compose가 포함된 Docker. Linux에서는 없으면 설치 프로그램이 먼저 물어본 뒤 설치합니다.</li><li>접속 방법. 무료 Tailscale 계정(기본값, 비공개, 도메인과 열린 포트 불필요)이나, 서버를 가리키는 도메인과 열린 80, 443 포트 중 하나가 필요합니다.</li></ul>
+<h2 id="install"><a href="#install">설치하기</a></h2>
+<p>서버에서 다음을 실행하세요.</p>
+<pre><code>curl -fsSL https://orbitteam.io/install | sh</code></pre>
+<p>없는 것을 설치한 뒤 몇 가지를 묻습니다. 사람들이 접속하는 방법, 이메일, 이 서버를 에이전트의 컴퓨터로도 쓸지, 익명 사용 통계를 보낼지입니다. Enter를 누르면 제안된 답을 고릅니다. 설치 위치는 <code>/opt/orbit</code>(이미 Docker를 쓸 수 있는 사용자라면 <code>~/orbit</code>)이고, 처음에는 약 2 GB를 내려받습니다.</p>
+<p>마지막에 서버 주소와 휴대폰용 QR 코드를 보여 줍니다. 다시 실행해도 괜찮습니다. 설정은 그대로 두고 빠진 것만 채웁니다.</p>
+<p>Node.js 18 이상이 있다면 빈 폴더에서 <code>npx @cyryx-orbit/setup</code>을 실행해도 같은 설정입니다. Node가 없으면 앱 이미지에서 현재 폴더를 대상으로 실행할 수 있고, 마지막에 나머지를 시작하는 명령을 보여 줍니다.</p>
+<pre><code>docker run --rm -it --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD&quot;:/work -w /work ghcr.io/cyryxlabs/orbit:latest setup</code></pre>
+<h2 id="reach"><a href="#reach">접속 방법</a></h2>
+<ul><li><b>Tailscale</b>(기본값): <code>https://orbit.&lt;내-tailnet&gt;.ts.net</code>의 비공개 HTTPS로, Tailscale 네트워크에 있는 기기만 열 수 있습니다. 설치 전에 <a href="https://console.tailscale.com/admin/dns" rel="noopener">https://console.tailscale.com/admin/dns</a> 에서 MagicDNS와 HTTPS를 켜고, 설정에서 물어볼 인증 키(auth key)를 <a href="https://console.tailscale.com/admin/settings/keys" rel="noopener">https://console.tailscale.com/admin/settings/keys</a> 에서 만들어 두세요.</li><li><b>공개 도메인</b>: 인터넷의 누구나 열 수 있습니다(예: <code>https://chat.example.com</code>). 도메인이 서버를 가리키게 하고 80, 443 포트를 여세요. 설정이 인증서를 받고 갱신하며, 도메인을 공개하기 전에 계정을 만들도록 안내합니다.</li><li><b>이 기기만</b>: <code>http://localhost:3000</code>. 내 컴퓨터에서 시험해 보는 용도입니다.</li></ul>
+<p>Tailscale에서는 키가 만료되면(180일 후) 서버가 네트워크에서 빠집니다. 계속 두려면 <a href="https://console.tailscale.com/admin/machines" rel="noopener">https://console.tailscale.com/admin/machines</a> 에서 서버의 <b>⋯</b> 메뉴를 열고 <b>Disable Key Expiry</b>를 고르세요.</p>
+<p>루틴을 시작하는 웹훅과 자기 서버에서 호출하는 AI 앱에는 공개 주소가 필요합니다. Tailscale에서는 Funnel이 같은 주소를 인터넷에 엽니다. <a href="https://console.tailscale.com/admin/acls" rel="noopener">https://console.tailscale.com/admin/acls</a> 에서 tailnet 정책에 Funnel을 추가하고 <code>.env</code>에 <code>TAILSCALE_FUNNEL=true</code>를 넣은 뒤 <code>docker compose up -d</code>를 실행하세요.</p>
+<h2 id="owner"><a href="#owner">내 계정</a></h2>
+<p>서버 주소를 열고 가입하세요. 첫 계정이 소유자가 됩니다. 그 뒤로는 가입이 닫히고, 다른 사람은 <b>설정 › 멤버와 초대</b>에서 보낸 초대로 들어옵니다.</p>
+<p>Tailscale에서는 초대하는 사람도 내 tailnet에 있어야 합니다. 먼저 <a href="https://console.tailscale.com/admin/users" rel="noopener">https://console.tailscale.com/admin/users</a> 에서 초대한 다음 Orbit에서 초대하세요.</p>
+<h2 id="email"><a href="#email">이메일</a></h2>
+<p>이메일이 없으면 Orbit은 이메일을 보내는 대신 로그에 기록하므로, 초대 링크는 거기서 복사할 수 있습니다. 비밀번호 재설정은 꺼져 있고, 계정의 새 이메일은 코드나 링크 없이 바로 바뀝니다.</p>
+<pre><code>docker compose logs orbit | grep 'email (not sent'</code></pre>
+<p>설정에서는 내 메일 서버(SMTP)나 MillionSend, Resend 같은 Resend 호환 API의 키를 쓸 수 있습니다. 다른 보낸 사람을 고르지 않으면 이메일은 서버 도메인의 <code>ping@</code>에서 나가며, 그 도메인은 이메일 서비스에서 인증되어 있어야 합니다. 나중에 설정하려면 설치를 다시 실행하세요.</p>
+<h2 id="phone"><a href="#phone">휴대폰</a></h2>
+<ul><li>Tailscale을 쓴다면 휴대폰에 Tailscale 앱을 설치하고 같은 tailnet에 로그인하세요.</li><li>Orbit 앱을 설치하세요.</li><li>설정이 보여 준 QR 코드나 <b>설정 › 내 계정 › 휴대폰에서 열기</b>의 QR 코드를 스캔하세요. 뒤의 것은 로그인까지 해 줍니다.</li></ul>
+<h2 id="computers"><a href="#computers">에이전트의 컴퓨터</a></h2>
+<p>설정에서 이 서버를 에이전트의 컴퓨터로도 만들 수 있습니다. 에이전트는 거기서 명령을 실행하고 브라우저를 쓰고 파일을 둡니다. 설정이 물어보며, 서버가 잘 감당할 수 있을 때 예를 제안합니다. Debian 13에서는 에이전트마다 화면이 있는 자기 사용자가 생깁니다. Ubuntu에서는 에이전트가 <code>orbit</code>라는 사용자 하나를 함께 씁니다. 아니요라고 답했다면 <code>--computer yes</code>를 붙여 설치를 다시 실행하세요.</p>
+<pre><code>curl -fsSL https://orbitteam.io/install | sh -s -- --computer yes</code></pre>
+<p>Orbit 앱이 있는 Mac이나 다른 서버 같은 컴퓨터는 <b>설정 › 기기</b>에서 연결합니다(<a href="/ko/docs/computers">내 컴퓨터와 휴대폰</a> 참고). Tailscale을 쓴다면 먼저 내 tailnet에 들어가야 합니다.</p>
+<h2 id="backups"><a href="#backups">백업과 복원</a></h2>
+<p>서버는 세 가지로 이루어집니다. 데이터베이스, 올린 파일, 그리고 <code>.env</code>의 <code>ORBIT_SECRET</code>입니다. <code>.env</code>의 사본은 백업과 떨어진 안전한 곳에 두세요. 이 비밀이 없으면 복원한 데이터베이스에 저장된 키를 읽을 수 없습니다.</p>
+<p>매일 백업하려면 Cloudflare R2나 다른 S3 호환 저장소에 비공개 버킷을 만들고, 그 안에서 읽기, 쓰기, 삭제를 할 수 있는 키를 만드세요. 이를 <code>.env</code>에 넣고 <code>COMPOSE_PROFILES</code>에 <code>backup</code>을 더하세요(공개 도메인이라면 <code>https,backup</code>).</p>
+<pre><code>S3_ENDPOINT=https://&lt;account-id&gt;.r2.cloudflarestorage.com
+S3_ACCESS_KEY_ID=…
+S3_SECRET_ACCESS_KEY=…
+S3_BACKUP_BUCKET=orbit-backups
+COMPOSE_PROFILES=tailscale,backup</code></pre>
+<p>그런 다음 설치 폴더에서 <code>docker compose up -d</code>를 실행하세요. 데이터베이스는 03:00 UTC에 덤프되고 각 덤프는 14일 동안 보관됩니다. <code>docker compose run --rm backup now</code>는 바로 하나를 만들고, <code>docker compose run --rm backup list</code>는 목록을 보여 줍니다. 덤프에는 데이터베이스만 들어갑니다. <code>files</code> 볼륨에 있는 올린 파일은 따로 복사해야 하며, 그 명령은 아래의 전체 안내에 있습니다.</p>
+<p>복원하려면 <code>docker compose run --rm -T backup fetch &lt;이름&gt; &gt; orbit.dump</code>로 덤프를 받은 뒤, 앱을 멈춘 상태에서 빈 데이터베이스에 불러오세요.</p>
+<pre><code>docker compose stop orbit
+docker compose exec -T postgres dropdb -U orbit --force orbit
+docker compose exec -T postgres createdb -U orbit orbit
+docker compose exec -T postgres pg_restore -U orbit -d orbit --exit-on-error &lt; orbit.dump
+docker compose start orbit</code></pre>
+<p>덤프를 만든 버전이나 그보다 새 버전에 복원하세요.</p>
+<h2 id="upgrades"><a href="#upgrades">업데이트</a></h2>
+<p>설치 폴더에서 다음을 실행하세요.</p>
+<pre><code>curl -fsSLO https://orbitteam.io/install/docker-compose.yml
+docker compose pull
+docker compose up -d</code></pre>
+<p>새 버전이 시작되면 데이터베이스는 알아서 업데이트됩니다. 설정은 <code>.env</code>에 두고 <code>docker-compose.yml</code>은 고치지 마세요. 업데이트할 때마다 바뀝니다. 크게 올리기 전에는 백업하세요. 새 버전이 업데이트한 데이터베이스는 이전 버전에서 열리지 않습니다.</p>
+<h2 id="data"><a href="#data">보내는 정보</a></h2>
+<p>서버는 하루에 한 번 Orbit에 익명 사용 통계를 보냅니다. 사람 수, 에이전트 수, 기기 크기, 사용한 AI 토큰, 에이전트의 브라우저가 주고받은 데이터 양, 앱이 열리고 동작하는 속도 같은 숫자입니다. 메시지, 파일, 이름, 사이트는 보내지 않습니다. <code>docker compose run --rm orbit telemetry</code>는 보낼 내용을 그대로 보여 줍니다. 소유자는 <b>설정 › 일반</b>이나 <code>.env</code>의 <code>TELEMETRY=off</code>로 끌 수 있습니다.</p>
+<p>오류 보고는 직접 고른 Sentry 호환 서버를 <code>SENTRY_DSN</code>에 설정하지 않는 한 어디에도 가지 않습니다. 보고에는 오류와 발생 위치가 들어가며, 메시지, 이메일, IP 주소, 쿠키, 토큰은 들어가지 않습니다.</p>
+<h2 id="reference"><a href="#reference">전체 안내</a></h2>
+<p>모든 설정, nginx 같은 자체 프록시, Docker 없이 실행하기, 직접 설치하는 AI 에이전트를 위한 절차, 문제가 생겼을 때 할 일은 Orbit 저장소의 <code>SELF_HOSTING.md</code>에 있습니다.</p>
+<nav class="langs" aria-label="다른 언어"><a href="/docs/install-on-a-server" hreflang="en" lang="en">English</a><a href="/pt/docs/install-on-a-server" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/install-on-a-server" hreflang="es" lang="es">Español</a><a href="/fr/docs/install-on-a-server" hreflang="fr" lang="fr">Français</a><a href="/de/docs/install-on-a-server" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/install-on-a-server" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/install-on-a-server" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/install-on-a-server" hreflang="ja" lang="ja">日本語</a><a href="/zh/docs/install-on-a-server" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/install-on-a-server" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/install-on-a-server" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/install-on-a-server" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/install-on-a-server" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

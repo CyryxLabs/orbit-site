@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あなたのコンピューターとスマートフォン · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/ja/docs/computers"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/computers"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/computers"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/computers"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/computers"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/computers"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/computers"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/computers"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/computers"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/computers"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/computers"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/computers"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/computers"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/computers"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/computers">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/ja/docs">ドキュメント</a>
+  <a class="cta" href="/#invite">招待をリクエスト</a>
+</div></header>
+<main>
+<h1>あなたのコンピューターとスマートフォン</h1>
+<p class="summary">Mac、PC、Linux コンピューター、サーバー、スマートフォンを持ち込めば、エージェントがそこで働きます。Orbit Cloud でも、自分のサーバーでも同じです。</p>
+<h2 id="app"><a href="#app">Orbit アプリから</a></h2>
+<p>そのコンピューターにアプリをインストールして開き、ワークスペースにサインインします。<b>&lt;workspace&gt;のエージェントにこのMacを使わせますか？</b> と聞かれます (Windows ではこのPC、Linux ではこのコンピューター)。使える人を選んで <b>許可</b> を押せば、それで完了です。</p>
+<p>すでにサインインしている場合は、<b>設定 › このコンピューター › 概要</b> を開き、<b>このコンピューターを使う人</b> にあるワークスペースの行で <b>許可</b> を押します。見つからなければ、そのリストのいちばん下にある <b>ワークスペースを追加…</b> を押してサインインします。</p>
+<h2 id="web"><a href="#web">Web サイトから</a></h2>
+<p><b>設定 › デバイス</b> で <b>デバイスを接続</b> を押します。</p>
+<ul><li><b>このMac</b> または <b>このPC</b>: アプリが開き、先に確認を求めます。</li><li><b>ほかのコンピューター</b>: そこにアプリをインストールし、自分のアカウントでサインインして <b>許可</b> を押します。ここに自動で表示されます。</li><li><b>サーバーまたはVPS</b>: そのターミナルで 1 行を実行し、参加を認めます。この行は 1 回だけ、10 分以内に使えます。</li></ul>
+<p>アプリがワンクリックで接続できるのは、<code>.ts.net</code> で終わる Tailscale のアドレスのような https のアドレスだけです。ふつうの http のアドレスでは、ターミナルの 1 行を使ってください。</p>
+<h2 id="phones"><a href="#phones">スマートフォン</a></h2>
+<p>Android スマートフォンは、すでに接続しているコンピューターを通してつながります。ケーブルで、または 2026 年 5 月のセキュリティアップデートを適用した Android 14 以降なら Wi-Fi でもつながります。iPhone は、アプリと Xcode を入れた Mac を通してつながり、残りはアプリが準備します。どちらも <b>デバイスを接続</b> から始めます。</p>
+<h2 id="who"><a href="#who">使える人</a></h2>
+<p>新しいデバイスはあなた専用です。<b>自分だけ</b> は、あなたと、あなたのために働くエージェントのことです。許可するときか、あとで <b>設定 › デバイス</b> のそのデバイスのページで、ワークスペースの全員や、一部の人やロールにも開放できます。</p>
+<h2 id="open"><a href="#open">アプリが開いている間</a></h2>
+<p>エージェントがコンピューターで働けるのは、そこでアプリが動いていて、コンピューターがスリープしていない間だけです。アプリが確認するときは、<b>準備しておく：ログイン時にOrbitを開く</b> にチェックを入れたままにしてください。電源が切れているかスリープ中のコンピューターは <b>オフライン</b> と表示され、エージェントは戻るまで待ちます。</p>
+<h2 id="pausing"><a href="#pausing">一時停止と切断</a></h2>
+<p>コンピューターでは、時計の横にある Orbit のアイコンで、すべてのワークスペースか 1 つのワークスペースのエージェントを一時停止します。<b>設定 › このコンピューター › 概要</b> では、各ワークスペースのスイッチでそのワークスペースだけを一時停止でき、その <b>⋯</b> メニューの <b>離れる</b> で切断します。一時停止中は新しい作業が始まらず、実行中の作業は最後まで続きます。切断しても、エージェントのフォルダはディスクに残ります。</p>
+<p>Web サイトからは、デバイスのページの <b>削除</b> で切断します。</p>
+<h2 id="organizations"><a href="#organizations">1台のコンピューターで複数のワークスペース</a></h2>
+<p>同じアプリでそれぞれのワークスペースにサインインし、ワークスペースごとに <b>許可</b> を押します。Orbit Cloud のワークスペースと自分のサーバーのワークスペースで、1台のコンピューターを共有できます (アプリ 0.6.1 以降)。それぞれがそこに専用のエージェントとフォルダを持ち、1つを切断してもほかには影響しません。</p>
+<p>このコンピューターでアプリが動かしているサーバーは最初から接続されていて、何もする必要はありません。そのコンピューターをほかの場所にあるワークスペースにも貸すには、<a href="/ja/docs/run-on-your-computer#another-workspace">ほかのワークスペースにも貸す</a> を参照してください。</p>
+<p>ノートパソコンのアプリを、ワークスペースを見るためのウインドウとしてだけ使っていますか？ エージェントにノートパソコンを使わせるか聞かれたら、<b>今はしない</b> を選べば、ふつうのウインドウのままです。</p>
+<p>ターミナルの1行で接続したサーバーは、1つのワークスペースのために働きます。別のワークスペースから接続すると、サーバーはそちらに移り、最初のワークスペースからは使えなくなります。1台のコンピューターで複数のワークスペースを使うには、アプリを使ってください。</p>
+<h2 id="line"><a href="#line">エージェントが順番を待つとき</a></h2>
+<p>エージェントの作業はそれぞれコンピューターのメモリを使います。空きメモリが足りなくなると、次の作業はほかの作業が終わるまで順番を待ちます。人が先です。CPUの数は関係ありません。</p>
+<p>メモリ4 GBのコンピューターは同時に2〜3件、8 GBなら約9件、MacやPCは最大8件の作業を実行します。エージェントが開いたままのブラウザーやデスクトップもメモリを使います。待ちを短くするには、メモリの多いコンピューターを使うか、もう1台接続してエージェントを分けてください。1台のコンピューターを共有するワークスペースは、そのメモリも共有します。</p>
+<h2 id="folders"><a href="#folders">フォルダ</a></h2>
+<p>各エージェントには必ず専用のフォルダが <code>~/orbit/&lt;workspace&gt;</code> にあります。ほかのフォルダの許可はコンピューター側でしかできず、Web サイトからはできません。アプリでは <b>設定 › このコンピューター › フォルダとツール</b>、サーバーでは <code>orbit-runner folders allow</code> を使います。フォルダの許可はワークスペースごとで、あるワークスペースで許可したフォルダはそのワークスペースのエージェントにしか適用されません。フォルダを外しても何も削除されません。アクセスがなくなるだけです。</p>
+<h2 id="reach"><a href="#reach">エージェントがアクセスできるもの</a></h2>
+<p>エージェントは、コンピューターのユーザーであるあなたとして動きます。ファイルツールは自分のフォルダの中だけで使いますが、コマンドはあなたが読めるものなら何でも読めます。</p>
+<ul><li>あなたのファイルとログイン情報</li><li>ほかのエージェントのフォルダ (ほかのワークスペースのものも含む) と、そのブラウザに残っているログイン</li><li>このコンピューターを接続しているトークン</li><li>Orbit も動かしているコンピューターでは、<code>.orbit</code> にあるそのデータベースとキー</li></ul>
+<p>Orbit はキー、トークン、サインイン情報を指定するコマンドを拒否しますが、それはルールであって壁ではありません。<b>コマンド</b> は最初からオンです。アプリの確認画面で <b>許可</b> を押す前に、またはあとから <b>設定 › このコンピューター › フォルダとツール</b> でオフにできます。そこにはワークスペースごとのスイッチがあり (アプリ 0.8.1 以降)、もう一度オンにする前にアプリが確認します。Claude Code と Codex は、コマンドがオフでも、エージェントのフォルダで、それぞれのルールに従って自分のコマンドを実行します。</p>
+<p>本当の壁が必要なら、Linux サーバーを使ってください。Debian 13 に <code>--system</code> でインストールすると、エージェントごとに専用のユーザーになります。Ubuntu では、エージェントは <code>orbit</code> という1つのユーザーを共有します。お互いのフォルダは見えますが、あなたやサーバーのものは見えません。または、エージェント専用のコンピューターを用意してください。</p>
+<nav class="langs" aria-label="ほかの言語"><a href="/docs/computers" hreflang="en" lang="en">English</a><a href="/pt/docs/computers" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/computers" hreflang="es" lang="es">Español</a><a href="/fr/docs/computers" hreflang="fr" lang="fr">Français</a><a href="/de/docs/computers" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/computers" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/computers" hreflang="nl" lang="nl">Nederlands</a><a href="/ko/docs/computers" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/computers" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/computers" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/computers" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/computers" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/computers" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

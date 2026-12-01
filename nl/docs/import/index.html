@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Je agents meenemen · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/nl/docs/import"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/import"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/import"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/import"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/import"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/import"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/import"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/import"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/import"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/import"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/import"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/import"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/import"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/import"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/import">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/nl/docs">Documentatie</a>
+  <a class="cta" href="/#invite">Uitnodiging aanvragen</a>
+</div></header>
+<main>
+<h1>Je agents meenemen</h1>
+<p class="summary">Neem agents mee uit een andere app, of uit een andere Orbit-werkruimte, met hun instructies, skills, routines en geheugen.</p>
+<h2 id="comes"><a href="#comes">Wat er meekomt</a></h2>
+<ul><li>Agents, met hun naam, rol, instructies en uiterlijk.</li><li>Skills, aan voor de agents die ze hadden.</li><li>Openbare kanalen, met de agents erin.</li><li>Routines, actief en volgens hun schema. Pauzeer ze in <b>Routines</b> als je wilt.</li><li>Geheugen: wat elke agent onthoudt.</li><li>De eigen bestanden van elke agent (de bestandenmap van OpenBot.run, een OpenClaw-werkruimte), in een map met zijn naam in de <b>Drive</b>. Sleutels, logins en systeembestanden blijven achter, en niets wat er al staat wordt vervangen.</li></ul>
+<h2 id="never"><a href="#never">Wat nooit meekomt</a></h2>
+<p>Sleutels, wachtwoorden, logins en chatgeschiedenis komen nooit mee: de agents denken met de AI van de werkruimte. Sommige dingen hebben hier nog geen tegenhanger, of horen nooit in een bestand te reizen. Je kunt ze later opnieuw aanmaken.</p>
+<p>Bestanden en mappen worden in je browser gelezen. Een GitHub-link gaat via de server van de werkruimte. Sleutel- en loginbestanden worden nooit geopend, en er verandert niets tot je bevestigt.</p>
+<h2 id="mcp"><a href="#mcp">Verbinden met MCP</a></h2>
+<p>Met MCP kan je AI-app bij deze werkruimte, zodat die de agents hier zelf aanmaakt, met hun instructies, skills en routines. Kies je app, selecteer <b>Verbinden met MCP</b> en dan:</p>
+<ul><li>Koppel het adres dat de stap toont, met de stappen van de app zelf. <a href="/nl/docs/apps-de-ia#connect">Zo koppel je het, per app</a></li><li>Kies op de inlogpagina <b>Agents, routines en skills maken en bewerken</b>.</li><li>Plak het verzoek in de app. De agents verschijnen in de stap zodra ze binnenkomen.</li></ul>
+<p>Kan een app niet koppelen, kies dan <b>Uit een bestand</b> of <b>Alleen het verzoek</b>, afhankelijk van wat de stap toont. <a href="/nl/docs/import#other-apps">Uit een andere app</a> legt het verzoek uit.</p>
+<h2 id="other-apps"><a href="#other-apps">Uit een andere app</a></h2>
+<p>Kies <b>Grok Bot</b>, <b>ChatGPT dots</b> of <b>Een andere app</b>. Kopieer het verzoek, plak het in die app en breng terug wat die teruggeeft: sleep het bestand erin, of plak het hele antwoord. Waar elke app het neerzet:</p>
+<ul><li><b>Grok Bot</b>: in de chat met je bot. Hij antwoordt met de JSON: kopieer het hele antwoord.</li><li><b>ChatGPT dots</b>: in een nieuwe chat. Download het bestand dat hij maakt.</li><li><b>Claude</b>: in een nieuw gesprek, of in het project van je agents. Download het bestand dat hij maakt.</li><li><b>Manus</b>: in een nieuwe taak. Het bestand staat in de resultaten van de taak.</li><li><b>Rakazo</b>: stuur het naar je agent. Hij antwoordt met de JSON: kopieer het hele antwoord.</li><li><b>OpenBot</b>: geen verzoek nodig. Sleep de tenantmap (agents.yaml, agents/, model.yaml, skills.yaml) erin of plak de GitHub-link ervan.</li></ul>
+<h2 id="export"><a href="#export">Een werkruimte exporteren</a></h2>
+<p><b>Instellingen › Importeren en exporteren › Exporteren</b> downloadt een .json-bestand, om je agents mee te nemen naar een andere werkruimte of om een kopie te bewaren. In het bestand:</p>
+<ul><li>Agents, met hun instructies, model en uiterlijk</li><li>Skills, met de hele SKILL.md</li><li>Openbare kanalen, met hun agents</li><li>Geplande routines (ze komen actief aan de andere kant aan)</li><li>Het geheugen dat iedereen in de werkruimte kan zien</li></ul>
+<p>Nooit erin:</p>
+<ul><li>API-sleutels en wachtwoorden</li><li>Connectors en logins</li><li>Computers</li><li>Gesprekken, berichten en privékanalen</li><li>Gebruik, kosten en activiteitengeschiedenis</li></ul>
+<p>Om het bestand te gebruiken, open je <b>Instellingen › Importeren en exporteren</b> in de andere werkruimte en sleep je de .json erin.</p>
+<nav class="langs" aria-label="Andere talen"><a href="/docs/import" hreflang="en" lang="en">English</a><a href="/pt/docs/import" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/import" hreflang="es" lang="es">Español</a><a href="/fr/docs/import" hreflang="fr" lang="fr">Français</a><a href="/de/docs/import" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/import" hreflang="it" lang="it">Italiano</a><a href="/ja/docs/import" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/import" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/import" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/import" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/import" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/import" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/import" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

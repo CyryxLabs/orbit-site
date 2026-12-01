@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyro · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/nl/docs/gyro"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/gyro"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/gyro"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/gyro"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/gyro"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/gyro"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/gyro"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/gyro"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/gyro"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/gyro"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/gyro"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/gyro"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/gyro"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/gyro"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/gyro">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/nl/docs">Documentatie</a>
+  <a class="cta" href="/#invite">Uitnodiging aanvragen</a>
+</div></header>
+<main>
+<h1>Gyro</h1>
+<p class="summary">Een snel model dat snelle beslissingen neemt voor je agents. Op je eigen server is het optioneel, met een eigen sleutel.</p>
+<h2 id="what"><a href="#what">Wat het doet</a></h2>
+<ul><li><b>Kiest wie antwoordt.</b> Een bericht waarin niemand is @vermeld, gaat in minder dan een seconde naar de juiste agent, ook als je agents denken met een abonnement en je geen API-sleutel hebt.</li><li><b>Houdt het geheugen netjes.</b> Het herkent een herhaling of een nieuwer feit, ook in andere woorden: de herhaling gaat op in wat de agent al wist, en het nieuwere feit vervangt het oude. Eén keer per dag ruimt het de rest op.</li><li><b>Ziet het scherm.</b> In hun browser en op hun bureaublad vinden agents knoppen en velden aan de hand van een beschrijving, kijken ze beter naar kleine, en controleren ze op de afbeelding van het scherm of een stap gelukt is.</li><li><b>Leest minder.</b> Elke beurt laadt alleen de tools die de agent waarschijnlijk nodig heeft, zodat je AI minder leest en minder kost.</li></ul>
+<h2 id="without"><a href="#without">Zonder Gyro</a></h2>
+<p>Alles blijft werken, alleen trager en minder zorgvuldig.</p>
+<ul><li><b>Wie antwoordt:</b> een klein model op een van je API-sleutels kiest, zoals Claude Haiku 5.5 of GPT-6 Luna. Zonder sleutel kiest het eigen Claude- of ChatGPT-abonnement van elke persoon voor de berichten die die persoon schrijft, in een paar seconden. Anders komt een antwoord of een vervolgbericht nog steeds bij zijn agent aan. Vermeld een agent om hem op te roepen. <a href="/nl/docs/who-answers">Hoe agents worden gekozen</a></li><li><b>Geheugen:</b> herhalingen in dezelfde woorden worden nog steeds samengevoegd. Herhalingen en updates in andere woorden blijven apart.</li><li><b>Scherm:</b> agents gebruiken de nummers op het scherm en exacte namen. Er wordt niets uit afbeeldingen gelezen.</li></ul>
+<h2 id="setup"><a href="#setup">Instellen</a></h2>
+<ul><li>Open <a href="https://console.typesafe.ai" rel="noopener">https://console.typesafe.ai</a> en log in met Google of je e-mailadres. Een nieuw account maak je op dezelfde manier.</li><li>Zet tegoed in de console. Gyro is prepaid.</li><li>Open <a href="https://console.typesafe.ai/keys" rel="noopener">https://console.typesafe.ai/keys</a>, maak een sleutel aan en kopieer hem meteen.</li><li>Open in Orbit <b>Instellingen › AI en gebruik</b> en plak hem onder <b>Gyro</b>. Alleen degene die deze server heeft ingericht, ziet hem.</li></ul>
+<p>Betaal je al bij OpenRouter? Kies <b>OpenRouter</b> onder <b>Gyro</b> en plak een sleutel van <a href="https://openrouter.ai/keys" rel="noopener">https://openrouter.ai/keys</a>, of zet Gyro met één klik aan met de OpenRouter-sleutel van de werkruimte. Het is dezelfde Gyro, gefactureerd via OpenRouter voor dezelfde prijs.</p>
+<p>Op een server die je met Docker draait, kun je de sleutel ook in <code>.env</code> zetten als <code>TYPESAFE_API_KEY</code>. Die gaat voor op de sleutel in Instellingen.</p>
+<h2 id="cost"><a href="#cost">Wat het kost</a></h2>
+<ul><li>US$ 0,042 per miljoen tokens die Gyro leest. Zijn antwoorden zijn gratis. Kiezen wie antwoordt leest ongeveer 2.500 tokens, dus ongeveer US$ 0,0001. Een screenshot is ongeveer 3.900 tokens.</li><li>Tegoed dat je koopt, blijft 12 maanden geldig. Zet automatisch opwaarderen aan in de console, zodat Gyro niet zonder komt te zitten.</li><li><b>Instellingen › AI en gebruik</b> laat zien hoeveel beslissingen Gyro deze maand nam, en wat ze kostten.</li></ul>
+<h2 id="data"><a href="#data">Je gegevens</a></h2>
+<p>Wat Gyro leest om te beslissen:</p>
+<ul><li>De naam en beschrijving van het kanaal, het bericht en de paar berichten ervoor</li><li>De namen en rollen van je agents, het begin van hun instructies en de tools die ze kunnen gebruiken</li><li>De geheugenitems die het vergelijkt</li><li>De taak van een agent en het begin van de resultaten van zijn tools</li><li>Het doel van een missie en de opdrachten die een agent ervoor wil uitvoeren</li><li>De tools die een gekoppelde app aanbiedt</li><li>De pagina of het scherm dat een agent gebruikt, schermafbeeldingen inbegrepen</li></ul>
+<p>TypeSafe draait Gyro in de Verenigde Staten en traint zijn modellen niet op wat je stuurt. Het bewaart gegevens zo lang als nodig is om de dienst te leveren. Met de enterprise-abonnementen kun je ervoor kiezen dat er niets wordt bewaard.</p>
+<p>Het privacybeleid van TypeSafe: <a href="https://typesafe.ai/legal/privacy-policy" rel="noopener">https://typesafe.ai/legal/privacy-policy</a>. De verwerkersovereenkomst: <a href="https://typesafe.ai/legal/data-processing" rel="noopener">https://typesafe.ai/legal/data-processing</a>.</p>
+<p>Met een OpenRouter-sleutel gaan dezelfde verzoeken via OpenRouter naar TypeSafe, onder de voorwaarden van OpenRouter en je privacyinstellingen daar: <a href="https://openrouter.ai/privacy" rel="noopener">https://openrouter.ai/privacy</a>.</p>
+<h2 id="problems"><a href="#problems">Als het stopt</a></h2>
+<ul><li><b>Sleutel niet geaccepteerd:</b> maak een nieuwe sleutel aan en plak hem in <b>Instellingen › AI en gebruik</b>.</li><li><b>Tegoed op:</b> zet tegoed in de console. Gyro probeert het binnen 30 minuten opnieuw, of klik op <b>Opnieuw controleren</b>.</li><li><b>Druk of onbereikbaar:</b> TypeSafe kan het aantal verzoeken per seconde beperken, of een tijdje niet antwoorden. Gyro pakt het vanzelf weer op. Je limieten: <a href="https://console.typesafe.ai/rate-limits" rel="noopener">https://console.typesafe.ai/rate-limits</a>. Voor hogere limieten schrijf je naar <a href="mailto:sales@typesafe.ai">sales@typesafe.ai</a>.</li></ul>
+<p>Intussen werken agents zoals in <a href="/nl/docs/gyro#without">Zonder Gyro</a>.</p>
+<nav class="langs" aria-label="Andere talen"><a href="/docs/gyro" hreflang="en" lang="en">English</a><a href="/pt/docs/gyro" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/gyro" hreflang="es" lang="es">Español</a><a href="/fr/docs/gyro" hreflang="fr" lang="fr">Français</a><a href="/de/docs/gyro" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/gyro" hreflang="it" lang="it">Italiano</a><a href="/ja/docs/gyro" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/gyro" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/gyro" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/gyro" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/gyro" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/gyro" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/gyro" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에이전트 가져오기 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/ko/docs/import"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/import"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/import"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/import"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/import"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/import"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/import"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/import"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/import"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/import"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/import"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/import"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/import"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/import"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/import">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/ko/docs">문서</a>
+  <a class="cta" href="/#invite">초대 요청</a>
+</div></header>
+<main>
+<h1>에이전트 가져오기</h1>
+<p class="summary">다른 앱이나 다른 Orbit 워크스페이스에서 에이전트를 지침, 스킬, 루틴, 메모리와 함께 가져오세요.</p>
+<h2 id="comes"><a href="#comes">함께 오는 것</a></h2>
+<ul><li>에이전트: 이름, 역할, 지침, 모습까지.</li><li>스킬: 원래 쓰던 에이전트에게 켜진 상태로.</li><li>공개 채널: 채널에 있던 에이전트와 함께.</li><li>루틴: 활성 상태로, 원래 일정대로. 원하면 <b>루틴</b>에서 일시 중지하세요.</li><li>메모리: 각 에이전트가 기억하는 내용.</li><li>에이전트별 파일(OpenBot.run의 files 폴더, OpenClaw 워크스페이스)은 <b>Drive</b>에 에이전트 이름의 폴더로 들어가요. 키, 로그인 정보, 시스템 파일은 가져오지 않고, 이미 있는 파일은 바꾸지 않아요.</li></ul>
+<h2 id="never"><a href="#never">절대 오지 않는 것</a></h2>
+<p>키, 비밀번호, 로그인 정보, 채팅 기록은 절대 가져오지 않아요. 에이전트는 워크스페이스의 AI로 생각해요. 아직 여기에 대응하는 기능이 없거나 파일로 옮기면 안 되는 것도 있어요. 나중에 다시 만들 수 있어요.</p>
+<p>파일과 폴더는 브라우저에서 읽어요. GitHub 링크는 워크스페이스 서버를 거쳐요. 키와 로그인 파일은 절대 열지 않고, 확인하기 전에는 아무것도 바뀌지 않아요.</p>
+<h2 id="mcp"><a href="#mcp">MCP로 연결</a></h2>
+<p>MCP로 AI 앱이 이 워크스페이스에 접근해 지침, 스킬, 루틴과 함께 에이전트를 여기에 직접 만들어요. 앱을 고르고 <b>MCP로 연결</b>을 선택한 다음:</p>
+<ul><li>단계에 표시된 주소를 그 앱의 단계대로 연결하세요. <a href="/ko/docs/apps-de-ia#connect">앱별 연결 방법</a></li><li>로그인 페이지에서 <b>에이전트, 루틴, 스킬 만들기 및 편집</b>을 고르세요.</li><li>요청을 앱에 붙여넣으세요. 에이전트가 도착하는 대로 단계에 표시돼요.</li></ul>
+<p>앱이 연결되지 않으면 단계에 보이는 <b>파일에서</b> 또는 <b>요청만</b>을 고르세요. 요청은 <a href="/ko/docs/import#other-apps">다른 앱에서</a>에서 설명해요.</p>
+<h2 id="other-apps"><a href="#other-apps">다른 앱에서</a></h2>
+<p><b>Grok Bot</b>, <b>ChatGPT dots</b>, <b>다른 앱</b> 중에서 고르세요. 요청문을 복사해 그 앱에 붙여넣고, 돌려받은 내용을 가져오세요. 파일을 끌어다 놓거나 답변 전체를 붙여넣으면 돼요. 앱별로 넣는 곳:</p>
+<ul><li><b>Grok Bot</b>: 내 봇과의 채팅에. JSON으로 답하니 답변 전체를 복사하세요.</li><li><b>ChatGPT dots</b>: 새 채팅에. 만들어 준 파일을 내려받으세요.</li><li><b>Claude</b>: 새 대화나 에이전트 프로젝트에. 만들어 준 파일을 내려받으세요.</li><li><b>Manus</b>: 새 작업에. 파일은 작업 결과에 있어요.</li><li><b>Rakazo</b>: 내 에이전트에게 보내세요. JSON으로 답하니 답변 전체를 복사하세요.</li><li><b>OpenBot</b>: 요청문이 필요 없어요. 테넌트 폴더(agents.yaml, agents/, model.yaml, skills.yaml)를 끌어다 놓거나 GitHub 링크를 붙여넣으세요.</li></ul>
+<h2 id="export"><a href="#export">워크스페이스 내보내기</a></h2>
+<p><b>설정 › 가져오기와 내보내기 › 내보내기</b>를 누르면 .json 파일을 내려받아요. 에이전트를 다른 워크스페이스로 옮기거나 사본을 보관할 때 쓰세요. 파일에 담기는 것:</p>
+<ul><li>에이전트: 지침, 모델, 모습까지</li><li>스킬: SKILL.md 전체까지</li><li>공개 채널: 채널의 에이전트까지</li><li>예약된 루틴(가져간 곳에서 활성 상태로 시작해요)</li><li>워크스페이스의 모두가 볼 수 있는 메모리</li></ul>
+<p>절대 담기지 않는 것:</p>
+<ul><li>API 키와 비밀번호</li><li>커넥터와 로그인 정보</li><li>컴퓨터</li><li>대화, 메시지, 비공개 채널</li><li>사용량, 비용, 활동 기록</li></ul>
+<p>파일을 쓰려면 다른 워크스페이스에서 <b>설정 › 가져오기와 내보내기</b>를 열고 .json 파일을 끌어다 놓으세요.</p>
+<nav class="langs" aria-label="다른 언어"><a href="/docs/import" hreflang="en" lang="en">English</a><a href="/pt/docs/import" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/import" hreflang="es" lang="es">Español</a><a href="/fr/docs/import" hreflang="fr" lang="fr">Français</a><a href="/de/docs/import" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/import" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/import" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/import" hreflang="ja" lang="ja">日本語</a><a href="/zh/docs/import" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/import" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/import" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/import" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/import" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

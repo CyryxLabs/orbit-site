@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作区的电脑 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/zh/docs/workspace-computer"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/workspace-computer"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/workspace-computer"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/workspace-computer"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/workspace-computer"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/workspace-computer"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/workspace-computer"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/workspace-computer"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/workspace-computer"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/workspace-computer"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/workspace-computer"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/workspace-computer"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/workspace-computer"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/workspace-computer"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/workspace-computer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/zh/docs">文档</a>
+  <a class="cta" href="/#invite">申请邀请</a>
+</div></header>
+<main>
+<h1>工作区的电脑</h1>
+<p class="summary">每个工作区都有一台始终开机的专属电脑，它的智能体就在上面工作。</p>
+<h2 id="what"><a href="#what">它是什么</a></h2>
+<p>一台只属于这个工作区、始终开机的电脑。每个智能体在上面都有自己的用户，有自己的文件夹、屏幕、浏览器和文件。在智能体页面上，你可以看着它工作，需要时也可以接管操作。</p>
+<h2 id="own"><a href="#own">你的电脑和手机</a></h2>
+<p>智能体也可以在你带来的电脑和手机上工作：装有 Orbit 应用的 Mac 或 PC、服务器、Android 手机或 iPhone。请看 <a href="/zh/docs/computers">你带来的电脑和手机</a>。</p>
+<h2 id="plans"><a href="#plans">你的 AI 套餐</a></h2>
+<p>你的智能体可以用你自己的 AI 套餐来思考，比如 Claude、ChatGPT、GLM 或 Kimi，只需在这台电脑上登录，无需 API 密钥。账号只留在这台电脑上，Orbit 永远看不到密码和登录凭据。</p>
+<p>Google 的 AI Pro 和 Ultra 套餐在这里无法使用：Google 的条款不允许在其他产品中使用它们。Gemini 的 API 密钥可以。</p>
+<h2 id="size"><a href="#size">配置</a></h2>
+<p>它的 CPU、内存和磁盘显示在 <b>设置 › 设备</b> 中。</p>
+<h2 id="trouble"><a href="#trouble">如果它没有响应</a></h2>
+<p>它通常几分钟内就会恢复，我们也在处理：你这边无需做任何事。</p>
+<nav class="langs" aria-label="其他语言"><a href="/docs/workspace-computer" hreflang="en" lang="en">English</a><a href="/pt/docs/workspace-computer" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/workspace-computer" hreflang="es" lang="es">Español</a><a href="/fr/docs/workspace-computer" hreflang="fr" lang="fr">Français</a><a href="/de/docs/workspace-computer" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/workspace-computer" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/workspace-computer" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/workspace-computer" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/workspace-computer" hreflang="ko" lang="ko">한국어</a><a href="/id/docs/workspace-computer" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/workspace-computer" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/workspace-computer" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/workspace-computer" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jalankan Orbit di komputermu · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/id/docs/run-on-your-computer"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/run-on-your-computer"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/run-on-your-computer"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/run-on-your-computer"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/run-on-your-computer"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/run-on-your-computer"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/run-on-your-computer"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/run-on-your-computer"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/run-on-your-computer"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/run-on-your-computer"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/run-on-your-computer"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/run-on-your-computer"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/run-on-your-computer"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/run-on-your-computer"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/run-on-your-computer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/id/docs">Dokumentasi</a>
+  <a class="cta" href="/#invite">Minta undangan</a>
+</div></header>
+<main>
+<h1>Jalankan Orbit di komputermu</h1>
+<p class="summary">Aplikasi Orbit juga bisa menjalankan Orbit sendiri, di Mac, PC, atau komputer Linux, untukmu atau tim kecil.</p>
+<h2 id="download"><a href="#download">Unduh aplikasinya</a></h2>
+<p><a href="/download">Unduh aplikasi Orbit</a> untuk Mac, PC, atau komputer Linux-mu, lalu buka. Pilih <b>Di server sendiri</b>, tekan <b>Lanjut di server saya</b>, lalu <b>Jalankan Orbit di komputer ini</b>.</p>
+<h2 id="how"><a href="#how">Cara kerjanya</a></h2>
+<p>Orbit berjalan di dalam aplikasi, dengan database bawaannya sendiri, dan menyimpan semuanya di satu folder di komputer ini, <code>.orbit</code> di folder pribadimu. Tidak ada lagi yang perlu dipasang: tanpa Docker, tanpa database yang perlu disiapkan.</p>
+<p>Orbit menyala bersama aplikasi dan berhenti saat kamu menutupnya. Aplikasi bertanya dulu sebelum ditutup, karena tidak ada yang bisa memakai Orbit sampai aplikasinya dibuka lagi. Untuk menghentikannya sebentar tanpa menutup aplikasi, klik ikon Orbit di dekat jam dan pilih <b>Hentikan</b> di menu <b>⋯</b> pada kartunya.</p>
+<h2 id="who"><a href="#who">Untuk siapa</a></h2>
+<p>Kamu atau tim kecil. Mac mini, PC cadangan, atau laptop yang tetap menyala cocok jadi rumahnya: siapkan seperti di <a href="#keep-on">Biarkan tetap menyala</a>. Di Mac atau PC, aplikasi inilah cara menjalankan Orbit tanpa Docker.</p>
+<p>Untuk tim yang lebih besar, lihat <a href="/id/docs/install-on-a-server#choose">Pilih cara penyiapan</a>. Datamu bisa dipindahkan ke server nanti.</p>
+<h2 id="keep-on"><a href="#keep-on">Biarkan tetap menyala</a></h2>
+<p>Di komputer yang juga diandalkan orang lain, siapkan sekali saja. <b>Selalu siap</b>, di <b>Pengaturan › komputer ini › Ringkasan</b>, menunjukkan apa yang masih kurang, masing-masing dengan satu tombol yang memperbaikinya:</p>
+<ul><li><b>Buka saat login</b> menyala sendiri setelah penyiapan.</li><li>Di Mac, nyalakan <b>Login otomatis</b> di <b>Pengaturan Sistem › Pengguna &amp; Grup</b>, supaya aplikasinya terbuka setelah restart. FileVault mematikan login otomatis.</li><li>Di Mac, nyalakan <b>Mulai secara otomatis setelah listrik padam</b> di <b>Pengaturan Sistem › Energi</b>.</li><li>Mac tetap terjaga selama server berjalan dan <b>Akses dari ponselmu dan rekan tim</b> menyala. Di Windows dan Linux, matikan mode tidur di pengaturan daya sistem.</li></ul>
+<h2 id="agents"><a href="#agents">Agen-agenmu juga bekerja di sini</a></h2>
+<p>Agen-agenmu juga bekerja di komputer ini, di folder mereka sendiri, dengan browser, dan dengan Claude Code atau Codex kalau terpasang di sini.</p>
+<p>Agen di sini berjalan sebagai kamu. <b>Perintah</b> menyala sejak awal, dan dengan itu agen dari setiap ruang kerja yang memakai komputer ini bisa menjangkau semua isinya, termasuk data server. Matikan di <b>Pengaturan › komputer ini › Folder dan alat</b>. Lihat <a href="/id/docs/computers#reach">Apa yang bisa dijangkau agen</a>.</p>
+<h2 id="another-workspace"><a href="#another-workspace">Pinjamkan juga ke ruang kerja lain</a></h2>
+<p>Ruang kerja dari server yang kamu jalankan di sini memakai komputer ini dengan sendirinya. Supaya ruang kerja di tempat lain juga bisa memakainya, misalnya ruang kerja di Orbit Cloud, tekan <b>Tambah ruang kerja…</b> di bagian bawah <b>Siapa yang memakai komputer ini</b>, di <b>Pengaturan › komputer ini › Ringkasan</b>, atau <b>Tambah server…</b> di <b>Pengaturan › komputer ini › Pengaturan aplikasi</b>. Masuk ke ruang kerja itu, lalu tekan <b>Izinkan</b> saat aplikasi bertanya.</p>
+<p>Tiap ruang kerja punya agen dan foldernya sendiri di sini. <b>Perintah</b> juga menyala sejak awal untuknya. Matikan di pertanyaan aplikasi sebelum menekan <b>Izinkan</b>, atau nanti di <b>Pengaturan › komputer ini › Folder dan alat</b>, tempat tiap ruang kerja punya sakelarnya sendiri dan aplikasi bertanya dulu sebelum menyalakannya lagi.</p>
+<h2 id="reach"><a href="#reach">Dari ponselmu dan timmu</a></h2>
+<p><b>Akses dari ponselmu dan rekan tim</b> menaruh Orbit di Tailscale, jaringan pribadi untuk perangkatmu: ponselmu dan orang yang kamu undang bergabung ke jaringan itu, dan tidak ada orang lain yang bisa menjangkau Orbit. Tailscale gratis: <a href="https://tailscale.com/download" rel="noopener">https://tailscale.com/download</a>. Kalau dimatikan, Orbit hanya bisa dipakai di komputer ini.</p>
+<p>Kalau komputer ini sudah membagikan hal lain di port 443 Tailscale, Orbit memakai port 8443, dan alamatnya diakhiri <code>:8443</code>.</p>
+<h2 id="password"><a href="#password">Masuk dari perangkat lain</a></h2>
+<p>Awalnya pemilik tidak punya kata sandi: aplikasi memasukkanmu di komputer ini. Untuk masuk dari browser di komputer lain, tambahkan kata sandi di <b>Pengaturan › Akunmu</b>. Selama belum ada, <b>Pengaturan › komputer ini › Server di komputer ini</b> mengingatkanmu, dan <b>Tambahkan kata sandi</b> membuka halaman itu. Aplikasi ponsel terhubung dengan memindai kode QR di bawah <b>Di ponselmu</b>, di <b>Pengaturan › komputer ini › Server di komputer ini</b>. Untuk itu, <b>Akses dari ponselmu dan rekan tim</b> harus menyala.</p>
+<p>Saat pemilik menghapus akunnya, di <b>Pengaturan › Akunmu</b>, akun itu hilang untuk selamanya 7 hari kemudian, dan ruang kerja yang hanya berisi dia ikut hilang. Sampai saat itu, masuk lalu tekan <b>Pulihkan akun</b> untuk memulihkannya. Setelah akun itu hilang, kalau tidak ada akun yang tersisa, aplikasi membuka jendela sambutan untuk membuat pemilik baru. Kalau orang lain masih punya akun, masing-masing masuk dengan email mereka sendiri.</p>
+<h2 id="updates"><a href="#updates">Pembaruan</a></h2>
+<p>Aplikasi mencari pembaruan sendiri. Kalau <b>Pasang pembaruan sendiri, di malam hari</b> menyala, di <b>Pengaturan › komputer ini › Pengaturan aplikasi</b>, aplikasi memasangnya antara pukul 3:00 dan 5:00 selama aplikasinya terbuka. Pengaturan ini menyala sejak awal kalau server berjalan di sini. Kalau tidak, tekan <b>Perbarui dan buka ulang</b>. Server dan semua agen ikut dimulai ulang. Database disalin dulu, dan kalau versi baru tidak merespons dalam 3 menit, aplikasi kembali sendiri ke versi sebelumnya beserta datanya.</p>
+<h2 id="backups"><a href="#backups">Cadangan</a></h2>
+<p>Kalau <b>Cadangkan setiap malam</b> menyala (aplikasi 0.8.1 ke atas), di bagian <b>Cadangan</b> di <b>Pengaturan › komputer ini › Server di komputer ini</b>, aplikasi menyimpan database, file, dan <code>.env</code> di <code>.orbit/backups</code>, di folder pribadimu, setiap malam pukul 3:00. Komputer yang sedang tidur saat itu mencadangkan begitu bangun. <b>Cadangkan sekarang</b> melakukan hal yang sama saat itu juga. Setiap pencadangan menghentikan server sebentar, dan dua cadangan terbaru yang disimpan.</p>
+<p><b>Salin ke</b> juga menaruh setiap cadangan baru di folder pilihanmu, seperti flashdisk atau iCloud Drive, tempat dua cadangan terbaru disimpan. Isinya kunci-kuncimu: jaga kerahasiaannya. <b>Pulihkan…</b> mengembalikan Orbit ke sebuah cadangan: pesan, file, dan pengaturan. Orbit berhenti selama semenit, dan isi sebelumnya tetap disimpan di folder cadangan.</p>
+<h2 id="uninstall"><a href="#uninstall">Mulai dari awal atau copot pemasangan</a></h2>
+<p>Semua yang disimpan Orbit di komputer ini ada di folder-folder dalam folder pribadimu, bukan di dalam aplikasi. Jadi memindahkan aplikasi ke Tempat Sampah tidak menghapus apa pun dari situ, dan tidak menghentikan Orbit kalau sedang berjalan.</p>
+<p>Untuk mulai dari awal, tekan <b>Hapus dan mulai dari awal…</b> di <b>Pengaturan › komputer ini › Server di komputer ini</b>. Orbit di sini berhenti dan semua isinya dipindahkan ke folder baru di folder pribadimu, bernama <code>Orbit erased</code> dengan tanggal hari itu, dan tetap di sana sampai kamu menghapusnya. Yang disimpan para agennya di komputer ini, seperti browser dan login mereka, dihapus dari <code>.orbit-runner</code>. Ruang kerjanya hilang bagi semua orang yang memakainya. Lalu aplikasi membuka penyiapannya, dan kamu menyiapkannya lagi dengan akun pemilik baru. File para agen, di <code>orbit</code> dalam folder pribadimu, tetap di tempatnya.</p>
+<p>Untuk mengembalikannya nanti, keluar dari aplikasi, singkirkan folder <code>.orbit</code> yang lebih baru kalau ada, ubah nama folder <code>Orbit erased</code> menjadi <code>.orbit</code>, lalu buka aplikasi dan siapkan lagi di komputer ini. Ia berjalan lagi dengan ruang kerja dan pemiliknya seperti semula. Yang disimpan para agennya di komputer ini tidak kembali, jadi mereka perlu login lagi.</p>
+<p>Untuk menghapus Orbit dari komputer ini sepenuhnya:</p>
+<ul><li>Matikan <b>Buka saat login</b> di <b>Pengaturan › komputer ini › Pengaturan aplikasi</b>.</li><li>Keluar dari aplikasi. Menutup jendelanya saja tidak cukup. Di Mac, klik ikonnya di Dock, lalu pilih <b>Keluar dari Orbit</b> di menu Orbit di bagian atas layar, atau tekan ⌘Q. Di Windows dan Linux, klik ikon Orbit di dekat jam dan pilih <b>Keluar dari Orbit</b>. Kalau muncul pertanyaan <b>Keluar dari Orbit?</b>, tekan <b>Keluar</b>.</li><li>Hapus aplikasinya. Di Mac, pindahkan ke Tempat Sampah. Di Windows dan Linux, copot pemasangannya seperti aplikasi lain.</li><li>Hapus folder-folder ini di folder pribadimu. Isinya datamu, dan setelah dihapus tidak bisa kembali, jadi simpan dulu cadangan di tempat lain kalau mungkin masih kamu perlukan: <code>.orbit</code> (pesan, file, akun, pengaturan, dan cadangan), setiap folder <code>Orbit erased</code>, <code>.orbit-runner</code> (yang disimpan para agen di komputer ini, seperti browser dan login mereka), dan <code>orbit</code> (file para agen). Folder yang namanya diawali titik tersembunyi. Di Mac, buka folder pribadimu di Finder lalu tekan ⇧⌘. (Shift, Command, dan tombol titik) untuk menampilkannya.</li><li>Hapus folder milik aplikasi itu sendiri. Isinya hanya pengaturannya, login jendelanya, dan log-nya. Di Mac: semua yang namanya diawali <code>com.cyryxlabs.orbit.desktop</code> di folder Application Support, Caches, HTTPStorages, Logs, Preferences, dan WebKit di <code>~/Library</code>, serta <code>Orbit.plist</code> di <code>~/Library/LaunchAgents</code>. Di Windows: <code>%APPDATA%\com.cyryxlabs.orbit.desktop</code> dan <code>%LOCALAPPDATA%\com.cyryxlabs.orbit.desktop</code>. Di Linux: <code>~/.config/com.cyryxlabs.orbit.desktop</code> dan <code>~/.local/share/com.cyryxlabs.orbit.desktop</code>. Di Mac, untuk membuka salah satu folder ini, tekan ⇧⌘G di Finder lalu ketik jalurnya, misalnya <code>~/Library/Caches</code>.</li></ul>
+<h2 id="ai-programs"><a href="#ai-programs">Claude Code dan Codex</a></h2>
+<p>Aplikasi mencari Claude Code dan Codex lewat <code>PATH</code> shell login-mu, ditambah folder yang biasa seperti <code>~/.local/bin</code>, <code>/opt/homebrew/bin</code>, dan <code>/usr/local/bin</code>. Kalau <b>Pengaturan › komputer ini › Folder dan alat</b> menampilkan <b>Tidak ditemukan</b>, di situ ada baris untuk memasangnya. Jalankan baris itu di Terminal, lalu tekan <b>Periksa lagi</b>.</p>
+<h2 id="moving"><a href="#moving">Pindah ke server</a></h2>
+<ul><li>Tutup aplikasi, lalu buat dump database dengan salinan server milik aplikasi itu sendiri. Di Mac:</li></ul>
+<pre><code>BUN_BE_BUN=1 /Applications/Orbit.app/Contents/MacOS/orbit-runner \
+  ~/.orbit/app/current/server/native.js db dump --data ~/.orbit --out orbit.sql</code></pre>
+<ul><li><a href="/id/docs/install-on-a-server">Pasang Orbit di server</a>, tapi jangan dijalankan dulu. Di <code>.env</code>-nya, isi <code>ORBIT_SECRET</code> dari <code>~/.orbit/.env</code>, lalu jalankan databasenya saja: <code>docker compose up -d postgres</code>.</li><li>Muat dump-nya: <code>docker compose exec -T postgres psql -U orbit -d orbit -v ON_ERROR_STOP=1 &lt; orbit.sql</code>.</li><li>Jalankan dengan <code>docker compose up -d</code>, salin <code>~/.orbit/files</code> ke dalamnya seperti di panduan lengkap, lalu masuk seperti sebelumnya.</li></ul>
+<nav class="langs" aria-label="Bahasa lain"><a href="/docs/run-on-your-computer" hreflang="en" lang="en">English</a><a href="/pt/docs/run-on-your-computer" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/run-on-your-computer" hreflang="es" lang="es">Español</a><a href="/fr/docs/run-on-your-computer" hreflang="fr" lang="fr">Français</a><a href="/de/docs/run-on-your-computer" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/run-on-your-computer" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/run-on-your-computer" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/run-on-your-computer" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/run-on-your-computer" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/run-on-your-computer" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/tr/docs/run-on-your-computer" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/run-on-your-computer" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/run-on-your-computer" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit'i kendi bilgisayarınızda çalıştırın · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/tr/docs/run-on-your-computer"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/run-on-your-computer"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/run-on-your-computer"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/run-on-your-computer"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/run-on-your-computer"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/run-on-your-computer"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/run-on-your-computer"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/run-on-your-computer"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/run-on-your-computer"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/run-on-your-computer"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/run-on-your-computer"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/run-on-your-computer"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/run-on-your-computer"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/run-on-your-computer"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/run-on-your-computer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/tr/docs">Belgeler</a>
+  <a class="cta" href="/#invite">Davet iste</a>
+</div></header>
+<main>
+<h1>Orbit'i kendi bilgisayarınızda çalıştırın</h1>
+<p class="summary">Orbit uygulaması, Orbit'in kendisini de bir Mac, PC ya da Linux bilgisayarda, sizin ya da küçük bir ekip için çalıştırabilir.</p>
+<h2 id="download"><a href="#download">Uygulamayı indirin</a></h2>
+<p>Mac, PC veya Linux bilgisayarınız için <a href="/download">Orbit uygulamasını indirin</a> ve açın. <b>Kendi sunucunuzda</b> seçeneğini seçin, <b>Kendi sunucumla devam et</b>'e ve ardından <b>Orbit'i bu bilgisayar üzerinde çalıştır</b>'a basın.</p>
+<h2 id="how"><a href="#how">Nasıl çalışır</a></h2>
+<p>Uygulamanın içinde, kendi yerleşik veritabanıyla çalışır ve her şeyi bu bilgisayardaki tek bir klasörde, ana klasörünüzdeki <code>.orbit</code> içinde tutar. Başka hiçbir şey kurmanız gerekmez: Docker yok, kurulacak bir veritabanı yok.</p>
+<p>Uygulamayla birlikte başlar ve uygulamadan çıktığınızda durur. Çıkmadan önce uygulama sorar, çünkü uygulama yeniden açılana kadar kimse Orbit'i kullanamaz. Uygulamadan çıkmadan bir süre durdurmak için saatin yanındaki Orbit simgesine tıklayın ve kartının <b>⋯</b> menüsünden <b>Durdur</b>'u seçin.</p>
+<h2 id="who"><a href="#who">Kimin için</a></h2>
+<p>Siz ya da küçük bir ekip. Açık kalan bir Mac mini, yedek bir PC ya da dizüstü bilgisayar iyi bir yuva olur: onu <a href="#keep-on">Açık tutun</a> bölümündeki gibi ayarlayın. Bir Mac'te ya da PC'de Orbit'i Docker olmadan çalıştırmanın yolu uygulamadır.</p>
+<p>Daha büyük bir ekip için <a href="/tr/docs/install-on-a-server#choose">Hangi kurulumu seçmeli</a> sayfasına bakın. Verilerinizi sonra bir sunucuya taşıyabilirsiniz.</p>
+<h2 id="keep-on"><a href="#keep-on">Açık tutun</a></h2>
+<p>Başkalarının da kullandığı bir bilgisayarda bunu bir kez ayarlayın. <b>Ayarlar › Bu bilgisayar › Genel bakış</b> içindeki <b>Her zaman hazır</b>, hâlâ eksik olanı, her birini düzelten tek düğmeyle birlikte gösterir:</p>
+<ul><li><b>Oturum açılınca başlat</b> kurulumdan sonra kendiliğinden açılır.</li><li>Mac'te <b>Sistem Ayarları › Kullanıcılar ve Gruplar</b> içinde <b>Otomatik oturum açma</b> seçeneğini açın, böylece uygulama yeniden başlatmadan sonra açılır. FileVault otomatik oturum açmayı kapatır.</li><li>Mac'te <b>Sistem Ayarları › Enerji</b> içinde <b>Elektrik kesintisinden sonra otomatik olarak başlat</b> seçeneğini açın.</li><li>Sunucu çalışırken ve <b>Telefonunuzdan ve ekip arkadaşlarınızdan erişin</b> açıkken Mac uyku moduna geçmez. Windows ve Linux'ta uykuyu sistemin güç ayarlarından kapatın.</li></ul>
+<h2 id="agents"><a href="#agents">Ajanlarınız da burada çalışır</a></h2>
+<p>Ajanlarınız da bu bilgisayarda, kendi klasörlerinde, bir tarayıcıyla ve burada kuruluysa Claude Code ya da Codex ile çalışır.</p>
+<p>Buradaki ajanlar sizin adınıza çalışır. <b>Komutlar</b> varsayılan olarak açıktır. Açıkken bu bilgisayarı kullanan her çalışma alanının ajanları, sunucunun verileri dahil, bu bilgisayardaki her şeye ulaşabilir. Onları <b>Ayarlar › Bu bilgisayar › Klasörler ve araçlar</b> içinde kapatabilirsiniz. <a href="/tr/docs/computers#reach">Ajanlar nelere ulaşabilir</a> bölümüne bakın.</p>
+<h2 id="another-workspace"><a href="#another-workspace">Başka bir çalışma alanına da açın</a></h2>
+<p>Burada çalıştırdığınız sunucunun çalışma alanları bu bilgisayarı kendiliğinden kullanır. Başka bir yerdeki bir çalışma alanının da, örneğin Orbit Cloud'daki birinin, kullanmasını istiyorsanız <b>Ayarlar › Bu bilgisayar › Genel bakış</b> içindeki <b>Bu bilgisayarı kimler kullanıyor</b> bölümünün en altında bulunan <b>Çalışma alanı ekle…</b> düğmesine ya da <b>Ayarlar › Bu bilgisayar › Uygulama ayarları</b> içindeki <b>Sunucu ekle…</b> düğmesine basın. O çalışma alanında oturum açın ve uygulama sorduğunda <b>İzin ver</b> düğmesine basın.</p>
+<p>Her çalışma alanının burada kendi ajanları ve klasörleri olur. <b>Komutlar</b> onun için de varsayılan olarak açıktır. Onları uygulamanın sorusunda <b>İzin ver</b>'e basmadan önce ya da daha sonra <b>Ayarlar › Bu bilgisayar › Klasörler ve araçlar</b> içinde kapatın. Orada her çalışma alanının kendi anahtarı vardır ve uygulama birini yeniden açmadan önce sorar.</p>
+<h2 id="reach"><a href="#reach">Telefonunuzdan ve ekibinizden erişim</a></h2>
+<p><b>Telefonunuzdan ve ekip arkadaşlarınızdan erişin</b>, Orbit'i cihazlarınız için özel bir ağ olan Tailscale'e koyar: telefonunuz ve davet ettiğiniz kişiler bu ağa katılır, başka hiç kimse Orbit'e ulaşamaz. Tailscale ücretsizdir: <a href="https://tailscale.com/download" rel="noopener">https://tailscale.com/download</a>. Bu seçenek kapalıyken Orbit yalnızca bu bilgisayarda çalışır.</p>
+<p>Bu bilgisayar Tailscale'in 443 portunda zaten başka bir şey paylaşıyorsa Orbit 8443 portunu kullanır ve adresi <code>:8443</code> ile biter.</p>
+<h2 id="password"><a href="#password">Diğer cihazlardan giriş</a></h2>
+<p>Sahibin başta bir şifresi yoktur: uygulama bu bilgisayarda sizin yerinize oturum açar. Başka bir bilgisayardaki tarayıcıdan giriş yapmak için <b>Ayarlar › Hesabınız</b> bölümünden bir şifre ekleyin. Eklemediğiniz sürece <b>Ayarlar › Bu bilgisayar › Bu bilgisayar üzerindeki sunucu</b> bunu hatırlatır ve <b>Parola ekle</b> o sayfayı açar. Telefon uygulaması, <b>Ayarlar › Bu bilgisayar › Bu bilgisayar üzerindeki sunucu</b> içindeki <b>Telefonunuzda</b> altında bulunan QR kodunu tarayarak bağlanır. Bunun için <b>Telefonunuzdan ve ekip arkadaşlarınızdan erişin</b> açık olmalıdır.</p>
+<p>Sahip, <b>Ayarlar › Hesabınız</b> bölümünden hesabını sildiğinde hesap 7 gün sonra tamamen silinir ve yalnızca onun bulunduğu çalışma alanları da onunla gider. O zamana kadar oturum açıp <b>Hesabı geri yükle</b> düğmesine basarak hesabı geri getirebilirsiniz. Hesap silindikten sonra hiç hesap kalmadıysa uygulama yeni bir sahip oluşturmak için karşılama penceresini açar. Başkalarının hâlâ hesabı varsa her biri kendi e-postasıyla giriş yapar.</p>
+<h2 id="updates"><a href="#updates">Güncellemeler</a></h2>
+<p>Uygulama güncellemeleri kendisi arar. <b>Ayarlar › Bu bilgisayar › Uygulama ayarları</b> içinde <b>Güncellemeleri gece kendiliğinden yükle</b> açıksa, uygulama açık olduğu sürece onları 3:00 ile 5:00 arasında yükler. Sunucu burada çalışıyorsa bu baştan açıktır. Değilse <b>Güncelle ve yeniden aç</b> düğmesine basın. Sunucu ve tüm ajanlar onunla birlikte yeniden başlar. Önce veritabanı kopyalanır ve yeni sürüm 3 dakika içinde yanıt vermezse uygulama kendiliğinden önceki sürüme ve onun verilerine geri döner.</p>
+<h2 id="backups"><a href="#backups">Yedekler</a></h2>
+<p><b>Ayarlar › Bu bilgisayar › Bu bilgisayar üzerindeki sunucu</b> içindeki <b>Yedekler</b> bölümünde <b>Her gece yedekle</b> açıksa (uygulama 0.8.1 ve sonrası), uygulama her gece saat 3:00'te veritabanını, dosyaları ve <code>.env</code> dosyasını ana klasörünüzdeki <code>.orbit/backups</code> içine kaydeder. O saatte uykuda olan bir bilgisayar uyandığında yedekler. <b>Şimdi yedekle</b> aynısını hemen yapar. Her yedekleme sunucuyu kısa bir süre durdurur ve en yeni iki yedek kalır.</p>
+<p><b>Şuraya kopyala</b>, her yeni yedeği seçtiğiniz bir klasöre de koyar, örneğin bir USB belleğe ya da iCloud Drive'a, ve orada da en yeni iki yedek kalır. İçlerinde anahtarlarınız var: onları gizli tutun. <b>Geri yükle…</b> Orbit'i bir yedeğe döndürür: mesajlar, dosyalar ve ayarlar. Bir dakikalığına durur ve önceden orada olanlar yedek klasöründe kalır.</p>
+<h2 id="uninstall"><a href="#uninstall">Baştan başlamak veya kaldırmak</a></h2>
+<p>Orbit'in bu bilgisayarda tuttuğu her şey uygulamanın içinde değil, ana klasörünüzdeki klasörlerdedir. Bu yüzden uygulamayı Çöp Sepeti'ne taşımak bunların hiçbirini silmez ve çalışıyorsa Orbit'i durdurmaz.</p>
+<p>Baştan başlamak için <b>Ayarlar › Bu bilgisayar › Bu bilgisayar üzerindeki sunucu</b> içindeki <b>Sil ve baştan başla…</b> düğmesine basın. Buradaki Orbit durur ve içindeki her şey ana klasörünüzde <code>Orbit erased</code> ve günün tarihiyle adlandırılan yeni bir klasöre taşınır, siz silene kadar orada kalır. Ajanlarının bu bilgisayarda tuttukları, örneğin tarayıcıları ve oturumları, <code>.orbit-runner</code> içinden silinir. Çalışma alanları, onları kullanan herkes için kaybolur. Sonra uygulama kurulumunu açar ve onu yeni bir sahip hesabıyla yeniden kurarsınız. Ajanların ana klasörünüzdeki <code>orbit</code> içinde bulunan dosyaları oldukları yerde kalır.</p>
+<p>Sonradan geri getirmek için uygulamadan çıkın, varsa daha yeni bir <code>.orbit</code> klasörünü kenara alın, <code>Orbit erased</code> klasörünün adını <code>.orbit</code> olarak değiştirin, sonra uygulamayı açıp onu bu bilgisayarda yeniden kurun. Çalışma alanları ve sahibiyle, bıraktığınız gibi açılır. Ajanlarının bu bilgisayarda tuttukları geri gelmez, bu yüzden yeniden oturum açmaları gerekir.</p>
+<p>Orbit'i bu bilgisayardan tamamen kaldırmak için:</p>
+<ul><li><b>Ayarlar › Bu bilgisayar › Uygulama ayarları</b> içinde <b>Oturum açılınca başlat</b> seçeneğini kapatın.</li><li>Uygulamadan çıkın. Penceresini kapatmak yetmez. Mac'te Dock'taki simgesine tıklayın, sonra ekranın üstündeki Orbit menüsünden <b>Orbit'ten çık</b> seçeneğini seçin ya da ⌘Q tuşlarına basın. Windows ve Linux'ta saatin yanındaki Orbit simgesine tıklayın ve <b>Orbit'ten çık</b> seçeneğini seçin. <b>Orbit'ten çıkılsın mı?</b> diye sorarsa <b>Çık</b> düğmesine basın.</li><li>Uygulamayı silin. Mac'te Çöp Sepeti'ne taşıyın. Windows ve Linux'ta diğer uygulamalar gibi kaldırın.</li><li>Ana klasörünüzdeki şu klasörleri silin. Verileriniz bunlardadır ve silindikten sonra geri gelmez, bu yüzden ileride isteyebilirseniz önce başka bir yerde yedek alın: <code>.orbit</code> (mesajlar, dosyalar, hesaplar, ayarlar ve yedekler), her <code>Orbit erased</code> klasörü, <code>.orbit-runner</code> (ajanların bu bilgisayarda tuttukları, örneğin tarayıcıları ve oturumları) ve <code>orbit</code> (ajanların dosyaları). Adı nokta ile başlayan klasörler gizlidir. Mac'te ana klasörünüzü Finder'da açın ve göstermek için ⇧⌘. (Shift, Command ve nokta tuşu) tuşlarına basın.</li><li>Uygulamanın kendi klasörlerini silin. Bunlarda yalnızca ayarları, penceresinin oturumları ve günlükleri bulunur. Mac'te: <code>~/Library</code> içindeki Application Support, Caches, HTTPStorages, Logs, Preferences ve WebKit klasörlerinde adı <code>com.cyryxlabs.orbit.desktop</code> ile başlayan her şey ve <code>~/Library/LaunchAgents</code> içindeki <code>Orbit.plist</code>. Windows'ta: <code>%APPDATA%\com.cyryxlabs.orbit.desktop</code> ve <code>%LOCALAPPDATA%\com.cyryxlabs.orbit.desktop</code>. Linux'ta: <code>~/.config/com.cyryxlabs.orbit.desktop</code> ve <code>~/.local/share/com.cyryxlabs.orbit.desktop</code>. Mac'te bu klasörlerden birini açmak için Finder'da ⇧⌘G tuşlarına basıp yolunu yazın, örneğin <code>~/Library/Caches</code>.</li></ul>
+<h2 id="ai-programs"><a href="#ai-programs">Claude Code ve Codex</a></h2>
+<p>Uygulama Claude Code ve Codex'i oturum açma kabuğunuzun <code>PATH</code> değişkeniyle ve <code>~/.local/bin</code>, <code>/opt/homebrew/bin</code> ve <code>/usr/local/bin</code> gibi alışılmış klasörlerde arar. <b>Ayarlar › Bu bilgisayar › Klasörler ve araçlar</b> <b>Bulunamadı</b> diyorsa, onu kuran satırı da gösterir. O satırı Terminal'de çalıştırın, sonra <b>Tekrar kontrol et</b> düğmesine basın.</p>
+<h2 id="moving"><a href="#moving">Bir sunucuya taşıma</a></h2>
+<ul><li>Uygulamadan çıkın, sonra veritabanının dökümünü uygulamanın kendi sunucu kopyasıyla alın. Mac'te:</li></ul>
+<pre><code>BUN_BE_BUN=1 /Applications/Orbit.app/Contents/MacOS/orbit-runner \
+  ~/.orbit/app/current/server/native.js db dump --data ~/.orbit --out orbit.sql</code></pre>
+<ul><li><a href="/tr/docs/install-on-a-server">Orbit'i bir sunucuya kurun</a>, ama henüz başlatmayın. Onun <code>.env</code> dosyasına <code>~/.orbit/.env</code> içindeki <code>ORBIT_SECRET</code> değerini yazın, sonra yalnızca veritabanını başlatın: <code>docker compose up -d postgres</code>.</li><li>Dökümü yükleyin: <code>docker compose exec -T postgres psql -U orbit -d orbit -v ON_ERROR_STOP=1 &lt; orbit.sql</code>.</li><li><code>docker compose up -d</code> ile başlatın, <code>~/.orbit/files</code> klasörünü tam kılavuzda gösterildiği gibi içine kopyalayın ve eskisi gibi giriş yapın.</li></ul>
+<nav class="langs" aria-label="Diğer diller"><a href="/docs/run-on-your-computer" hreflang="en" lang="en">English</a><a href="/pt/docs/run-on-your-computer" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/run-on-your-computer" hreflang="es" lang="es">Español</a><a href="/fr/docs/run-on-your-computer" hreflang="fr" lang="fr">Français</a><a href="/de/docs/run-on-your-computer" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/run-on-your-computer" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/run-on-your-computer" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/run-on-your-computer" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/run-on-your-computer" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/run-on-your-computer" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/run-on-your-computer" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/pl/docs/run-on-your-computer" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/run-on-your-computer" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

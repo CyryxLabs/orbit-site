@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyro · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/zh/docs/gyro"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/gyro"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/gyro"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/gyro"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/gyro"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/gyro"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/gyro"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/gyro"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/gyro"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/gyro"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/gyro"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/gyro"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/gyro"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/gyro"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/gyro">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/zh/docs">文档</a>
+  <a class="cta" href="/#invite">申请邀请</a>
+</div></header>
+<main>
+<h1>Gyro</h1>
+<p class="summary">一个快速模型，替你的智能体做快速决定。在你自己的服务器上它是可选的，需要你自己的密钥。</p>
+<h2 id="what"><a href="#what">它能做什么</a></h2>
+<ul><li><b>选择谁来回复。</b> 没有被 @提及的消息会在一秒内交给合适的智能体，即使你的智能体用套餐思考、你没有 API 密钥也一样。</li><li><b>整理记忆。</b> 即使换了说法，它也能认出重复的内容或更新的事实：重复的内容会合并进智能体已知的内容，更新的事实会替换旧的。每天一次，它会整理其余内容。</li><li><b>看懂屏幕。</b> 在浏览器和桌面上，智能体可以根据描述找到按钮和输入框，凑近查看小的元素，并在屏幕截图上确认某一步是否成功。</li><li><b>少读一些。</b> 每一轮只加载智能体可能用到的工具，让你的 AI 读得更少、花得更少。</li></ul>
+<h2 id="without"><a href="#without">没有它时</a></h2>
+<p>一切照常运行，只是更慢，也没那么细致。</p>
+<ul><li><b>谁来回复：</b> 由你某个 API 密钥上的小模型来选，比如 Claude Haiku 5.5 或 GPT-6 Luna。没有密钥时，由每个人自己的 Claude 或 ChatGPT 套餐为他们写的消息做选择，需要几秒钟。否则，回复和追问仍会交给对应的智能体。提及一个智能体即可叫它。<a href="/zh/docs/who-answers">智能体是如何选出的</a></li><li><b>记忆：</b> 措辞相同的重复内容仍会合并。换了说法的重复和更新会分开保存。</li><li><b>屏幕：</b> 智能体使用屏幕上显示的编号和确切的名称。不会从图片中读取任何内容。</li></ul>
+<h2 id="setup"><a href="#setup">设置</a></h2>
+<ul><li>打开 <a href="https://console.typesafe.ai" rel="noopener">https://console.typesafe.ai</a> ，用 Google 或你的邮箱登录。新账号也用同样的方式创建。</li><li>在控制台中充值。Gyro 是预付费的。</li><li>打开 <a href="https://console.typesafe.ai/keys" rel="noopener">https://console.typesafe.ai/keys</a> ，创建一个密钥并立即复制。</li><li>在 Orbit 中打开 <b>设置 › AI 和用量</b>，把它粘贴到 <b>Gyro</b> 下面。只有设置这台服务器的人能看到它。</li></ul>
+<p>已经在用 OpenRouter？在 <b>Gyro</b> 下选择 <b>OpenRouter</b>，粘贴 <a href="https://openrouter.ai/keys" rel="noopener">https://openrouter.ai/keys</a> 的密钥，或一键用工作区的 OpenRouter 密钥开启 Gyro。还是同一个 Gyro，以同样的价格通过 OpenRouter 计费。</p>
+<p>在用 Docker 运行的服务器上，你也可以把密钥写进 <code>.env</code> 的 <code>TYPESAFE_API_KEY</code>。它优先于设置中的密钥。</p>
+<h2 id="cost"><a href="#cost">费用</a></h2>
+<ul><li>Gyro 每读取一百万 token 收费 0.042 美元。它的回答免费。选择谁来回复大约读取 2,500 个 token，也就是约 0.0001 美元。一张屏幕截图大约 3,900 个 token。</li><li>购买的额度 12 个月内有效。在控制台中开启自动充值，以免 Gyro 额度用完。</li><li><b>设置 › AI 和用量</b> 会显示 Gyro 本月做了多少次决定，以及花了多少钱。</li></ul>
+<h2 id="data"><a href="#data">你的数据</a></h2>
+<p>Gyro 为了做决定会读取：</p>
+<ul><li>频道的名称和描述、这条消息以及之前的几条</li><li>你的智能体的名称和角色、指令的开头部分，以及它们能使用的工具</li><li>它比较的记忆条目</li><li>智能体的任务及其工具结果的开头部分</li><li>专项任务的目标，以及智能体想为它运行的命令</li><li>已连接应用提供的工具</li><li>智能体正在使用的页面或屏幕，包括屏幕截图</li></ul>
+<p>TypeSafe 在美国运行 Gyro，不会用你发送的内容训练它的模型。它只在提供服务所需的时间内保留数据。它的企业版套餐提供零数据保留。</p>
+<p>TypeSafe 的隐私政策：<a href="https://typesafe.ai/legal/privacy-policy" rel="noopener">https://typesafe.ai/legal/privacy-policy</a> 。它的数据处理协议：<a href="https://typesafe.ai/legal/data-processing" rel="noopener">https://typesafe.ai/legal/data-processing</a> 。</p>
+<p>使用 OpenRouter 密钥时，同样的请求会经由 OpenRouter 发往 TypeSafe，适用 OpenRouter 的条款和你在那里的隐私设置：<a href="https://openrouter.ai/privacy。" rel="noopener">https://openrouter.ai/privacy。</a></p>
+<h2 id="problems"><a href="#problems">当它停止工作时</a></h2>
+<ul><li><b>密钥不被接受：</b> 创建一个新密钥，粘贴到 <b>设置 › AI 和用量</b> 中。</li><li><b>额度用完：</b> 在控制台中充值。Gyro 会在 30 分钟内重试，你也可以点 <b>重新检查</b>。</li><li><b>繁忙或无法连接：</b> TypeSafe 可能会限制每秒请求数，或暂时停止响应。Gyro 会自行恢复。你的限额：<a href="https://console.typesafe.ai/rate-limits" rel="noopener">https://console.typesafe.ai/rate-limits</a> 。需要更高的限额，请写信至 <a href="mailto:sales@typesafe.ai">sales@typesafe.ai</a>。</li></ul>
+<p>在此期间，智能体会按 <a href="/zh/docs/gyro#without">没有它时</a> 的方式工作。</p>
+<nav class="langs" aria-label="其他语言"><a href="/docs/gyro" hreflang="en" lang="en">English</a><a href="/pt/docs/gyro" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/gyro" hreflang="es" lang="es">Español</a><a href="/fr/docs/gyro" hreflang="fr" lang="fr">Français</a><a href="/de/docs/gyro" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/gyro" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/gyro" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/gyro" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/gyro" hreflang="ko" lang="ko">한국어</a><a href="/id/docs/gyro" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/gyro" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/gyro" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/gyro" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

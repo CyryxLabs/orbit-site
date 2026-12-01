@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit op je eigen computer draaien · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/nl/docs/run-on-your-computer"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/run-on-your-computer"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/run-on-your-computer"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/run-on-your-computer"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/run-on-your-computer"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/run-on-your-computer"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/run-on-your-computer"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/run-on-your-computer"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/run-on-your-computer"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/run-on-your-computer"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/run-on-your-computer"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/run-on-your-computer"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/run-on-your-computer"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/run-on-your-computer"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/run-on-your-computer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/nl/docs">Documentatie</a>
+  <a class="cta" href="/#invite">Uitnodiging aanvragen</a>
+</div></header>
+<main>
+<h1>Orbit op je eigen computer draaien</h1>
+<p class="summary">De Orbit-app kan ook Orbit zelf draaien, op een Mac, een pc of een Linux-computer, voor jou of een klein team.</p>
+<h2 id="download"><a href="#download">Download de app</a></h2>
+<p><a href="/download">Download de Orbit-app</a> voor je Mac, pc of Linux-computer en open hem. Kies <b>Op je eigen server</b>, druk op <b>Verder met mijn server</b> en dan op <b>Orbit draaien op deze computer</b>.</p>
+<h2 id="how"><a href="#how">Hoe het draait</a></h2>
+<p>Het draait in de app, met een eigen ingebouwde database, en bewaart alles in één map op deze computer: <code>.orbit</code> in je thuismap. Verder hoef je niets te installeren: geen Docker, geen database om in te richten.</p>
+<p>Het start met de app en stopt als je de app afsluit. Afsluiten vraagt eerst om bevestiging, want niemand kan Orbit gebruiken tot de app weer opent. Wil je het even stoppen zonder de app af te sluiten, klik dan op het Orbit-icoon bij de klok en kies <b>Stoppen</b> in het <b>⋯</b>-menu van de kaart.</p>
+<h2 id="who"><a href="#who">Voor wie het is</a></h2>
+<p>Voor jou of een klein team. Een Mac mini, een reserve-pc of een laptop die aan blijft, is een goed thuis: stel hem in zoals in <a href="#keep-on">Aan laten staan</a>. Op een Mac of een pc draai je Orbit met de app, zonder Docker.</p>
+<p>Voor een groter team, zie <a href="/nl/docs/install-on-a-server#choose">Welke opzet je kiest</a>. Je gegevens kunnen later naar een server verhuizen.</p>
+<h2 id="keep-on"><a href="#keep-on">Aan laten staan</a></h2>
+<p>Op een computer die anderen gebruiken, stel je dit één keer in. <b>Altijd klaar</b>, in <b>Instellingen › Deze computer › Overzicht</b>, laat zien wat er nog ontbreekt, elk met de ene knop die het oplost:</p>
+<ul><li><b>Openen bij inloggen</b> gaat na de installatie vanzelf aan.</li><li>Zet op een Mac <b>Automatisch inloggen</b> aan in <b>Systeeminstellingen › Gebruikers en groepen</b>, zodat de app na een herstart opent. FileVault zet automatisch inloggen uit.</li><li>Zet op een Mac <b>Start automatisch op na een stroomstoring</b> aan in <b>Systeeminstellingen › Energie</b>.</li><li>Een Mac blijft wakker zolang de server draait en <b>Bereik het vanaf je telefoon en je teamgenoten</b> aanstaat. Zet op Windows en Linux de slaapstand uit in de energie-instellingen van het systeem.</li></ul>
+<h2 id="agents"><a href="#agents">Je agents werken hier ook</a></h2>
+<p>Je agents werken ook op deze computer, in hun eigen mappen, met een browser, en met Claude Code of Codex als die hier zijn geïnstalleerd.</p>
+<p>Agents draaien hier onder jouw naam. <b>Opdrachten</b> staan standaard aan, en daarmee kunnen de agents van elke werkruimte die deze computer gebruikt bij alles op deze computer, ook bij de gegevens van de server. Zet ze uit in <b>Instellingen › Deze computer › Mappen en tools</b>. Zie <a href="/nl/docs/computers#reach">Waar agents bij kunnen</a>.</p>
+<h2 id="another-workspace"><a href="#another-workspace">Leen hem ook uit aan een andere werkruimte</a></h2>
+<p>De werkruimtes van de server die je hier draait, gebruiken deze computer vanzelf. Wil je dat een werkruimte ergens anders hem ook gebruikt, zoals een op Orbit Cloud, druk dan op <b>Werkruimte toevoegen…</b> onderaan <b>Wie deze computer gebruikt</b>, in <b>Instellingen › Deze computer › Overzicht</b>, of op <b>Een server toevoegen…</b> in <b>Instellingen › Deze computer › App-instellingen</b>. Meld je aan bij die werkruimte en druk op <b>Toestaan</b> als de app het vraagt.</p>
+<p>Elke werkruimte krijgt hier eigen agents en mappen. Ook daar staan <b>Opdrachten</b> standaard aan. Zet ze uit in de vraag van de app voordat je op <b>Toestaan</b> drukt, of later in <b>Instellingen › Deze computer › Mappen en tools</b>, waar elke werkruimte een eigen schakelaar heeft en de app het eerst vraagt voordat er een weer aangaat.</p>
+<h2 id="reach"><a href="#reach">Vanaf je telefoon en voor je team</a></h2>
+<p><b>Bereik het vanaf je telefoon en je teamgenoten</b> zet Orbit op Tailscale, een privénetwerk voor je apparaten: je telefoon en de mensen die je uitnodigt doen mee, en verder kan niemand Orbit bereiken. Tailscale is gratis: <a href="https://tailscale.com/download" rel="noopener">https://tailscale.com/download</a>. Staat het uit, dan werkt Orbit alleen op deze computer.</p>
+<p>Deelt deze computer al iets anders op poort 443 van Tailscale, dan neemt Orbit 8443, en eindigt het adres op <code>:8443</code>.</p>
+<h2 id="password"><a href="#password">Inloggen vanaf andere apparaten</a></h2>
+<p>De eigenaar begint zonder wachtwoord: de app logt je in op deze computer. Om in te loggen vanuit een browser op een andere computer, stel je er een in bij <b>Instellingen › Je account</b>. Tot je dat doet, meldt <b>Instellingen › Deze computer › Server op deze computer</b> het, en <b>Wachtwoord toevoegen</b> opent die pagina. De telefoonapp maakt verbinding als je de QR-code scant onder <b>Op je telefoon</b>, in <b>Instellingen › Deze computer › Server op deze computer</b>. Daarvoor moet <b>Bereik het vanaf je telefoon en je teamgenoten</b> aan staan.</p>
+<p>Als de eigenaar zijn account verwijdert, bij <b>Instellingen › Je account</b>, is het 7 dagen later voorgoed weg, en de werkruimtes waar alleen hij in zat gaan mee. Tot dan log je in en druk je op <b>Account herstellen</b> om het terug te halen. Is het weg en is er geen account meer over, dan opent de app het welkomstvenster om een nieuwe eigenaar aan te maken. Hebben anderen nog een account, dan logt ieder in met zijn eigen e-mailadres.</p>
+<h2 id="updates"><a href="#updates">Updates</a></h2>
+<p>De app zoekt zelf naar updates. Met <b>Updates 's nachts vanzelf installeren</b> aan, in <b>Instellingen › Deze computer › App-instellingen</b>, installeert hij ze tussen 3:00 en 5:00 zolang de app open is. Dat staat standaard aan als de server hier draait. Anders druk je op <b>Bijwerken en opnieuw openen</b>. De server en alle agents starten mee opnieuw op. Eerst wordt de database gekopieerd, en als de nieuwe versie niet binnen 3 minuten reageert, gaat de app vanzelf terug naar de vorige versie en de gegevens daarvan.</p>
+<h2 id="backups"><a href="#backups">Back-ups</a></h2>
+<p>Met <b>Elke nacht een back-up maken</b> aan (app 0.8.1 en nieuwer), onder <b>Back-ups</b> in <b>Instellingen › Deze computer › Server op deze computer</b>, bewaart de app elke nacht om 3:00 de database, de bestanden en <code>.env</code> in <code>.orbit/backups</code>, in je thuismap. Een computer die toen sliep, maakt de back-up zodra hij wakker is. <b>Nu een back-up maken</b> doet hetzelfde meteen. Elke back-up stopt de server even, en de twee nieuwste blijven bewaard.</p>
+<p><b>Kopiëren naar</b> zet elke nieuwe back-up ook in een map die je kiest, zoals een USB-stick of iCloud Drive, waar de twee nieuwste blijven. Ze bevatten je sleutels: houd ze privé. <b>Terugzetten…</b> zet Orbit terug naar een back-up: berichten, bestanden en instellingen. Het stopt een minuut, en wat er eerst stond, blijft bewaard in de back-upmap.</p>
+<h2 id="uninstall"><a href="#uninstall">Opnieuw beginnen of de-installeren</a></h2>
+<p>Alles wat Orbit op deze computer bewaart, staat in mappen in je thuismap, niet in de app. Als je de app naar de prullenmand sleept, verdwijnt daar dus niets van, en stopt Orbit niet als het draait.</p>
+<p>Wil je opnieuw beginnen, druk dan op <b>Wissen en opnieuw beginnen…</b> in <b>Instellingen › Deze computer › Server op deze computer</b>. Orbit stopt hier en alles wat erin staat gaat naar een nieuwe map in je thuismap, <code>Orbit erased</code> met de datum van die dag, waar het blijft tot je de map verwijdert. Wat de agenten op deze computer bewaarden, zoals hun browsers en logins, wordt uit <code>.orbit-runner</code> verwijderd. Zijn werkruimtes verdwijnen voor iedereen die ze gebruikt. Daarna opent de app de inrichting en stel je het opnieuw in met een nieuw eigenaarsaccount. De bestanden van de agenten, in <code>orbit</code> in je thuismap, blijven waar ze zijn.</p>
+<p>Wil je het later terughalen, sluit dan de app af, zet een nieuwere map <code>.orbit</code> opzij als die er is, hernoem de map <code>Orbit erased</code> naar <code>.orbit</code>, open de app en stel het opnieuw in op deze computer. Het start met zijn werkruimtes en zijn eigenaar zoals ze waren. Wat de agenten op deze computer bewaarden komt niet terug, dus ze moeten opnieuw inloggen.</p>
+<p>Zo haal je Orbit helemaal van deze computer:</p>
+<ul><li>Zet <b>Openen bij inloggen</b> uit in <b>Instellingen › Deze computer › App-instellingen</b>.</li><li>Sluit de app af. Het venster sluiten is niet genoeg. Klik op een Mac op het icoon in het Dock en kies <b>Orbit afsluiten</b> in het menu Orbit bovenaan het scherm, of druk op ⌘Q. Klik op Windows en Linux op het Orbit-icoon bij de klok en kies <b>Orbit afsluiten</b>. Vraagt hij <b>Orbit afsluiten?</b>, druk dan op <b>Afsluiten</b>.</li><li>Verwijder de app. Sleep hem op een Mac naar de prullenmand. Verwijder hem op Windows en Linux zoals elke andere app.</li><li>Verwijder deze mappen in je thuismap. Ze bevatten je gegevens, en eenmaal verwijderd komen die niet terug, dus bewaar eerst ergens anders een back-up als je ze misschien nog wilt: <code>.orbit</code> (berichten, bestanden, accounts, instellingen en back-ups), elke map <code>Orbit erased</code>, <code>.orbit-runner</code> (wat de agenten op deze computer bewaren, zoals hun browsers en logins) en <code>orbit</code> (de bestanden van de agenten). Mappen waarvan de naam met een punt begint, zijn verborgen. Open op een Mac je thuismap in de Finder en druk op ⇧⌘. (Shift, Command en de punttoets) om ze te tonen.</li><li>Verwijder de mappen van de app zelf. Daarin staan alleen de instellingen, de logins van het venster en de logboeken. Op een Mac: alles waarvan de naam begint met <code>com.cyryxlabs.orbit.desktop</code> in de mappen Application Support, Caches, HTTPStorages, Logs, Preferences en WebKit van <code>~/Library</code>, en <code>Orbit.plist</code> in <code>~/Library/LaunchAgents</code>. Op Windows: <code>%APPDATA%\com.cyryxlabs.orbit.desktop</code> en <code>%LOCALAPPDATA%\com.cyryxlabs.orbit.desktop</code>. Op Linux: <code>~/.config/com.cyryxlabs.orbit.desktop</code> en <code>~/.local/share/com.cyryxlabs.orbit.desktop</code>. Open op een Mac een van deze mappen door in de Finder op ⇧⌘G te drukken en het pad te typen, zoals <code>~/Library/Caches</code>.</li></ul>
+<h2 id="ai-programs"><a href="#ai-programs">Claude Code en Codex</a></h2>
+<p>De app vindt Claude Code en Codex via de <code>PATH</code> van je login-shell, plus de gebruikelijke mappen zoals <code>~/.local/bin</code>, <code>/opt/homebrew/bin</code> en <code>/usr/local/bin</code>. Staat er in <b>Instellingen › Deze computer › Mappen en tools</b> <b>Niet gevonden</b>, dan zie je daar de regel die het installeert. Voer die uit in Terminal en druk daarna op <b>Opnieuw controleren</b>.</p>
+<h2 id="moving"><a href="#moving">Verhuizen naar een server</a></h2>
+<ul><li>Sluit de app af en maak dan een dump van de database met de eigen kopie van de server in de app. Op een Mac:</li></ul>
+<pre><code>BUN_BE_BUN=1 /Applications/Orbit.app/Contents/MacOS/orbit-runner \
+  ~/.orbit/app/current/server/native.js db dump --data ~/.orbit --out orbit.sql</code></pre>
+<ul><li><a href="/nl/docs/install-on-a-server">Installeer Orbit op een server</a>, maar start het nog niet. Zet in de <code>.env</code> ervan het <code>ORBIT_SECRET</code> uit <code>~/.orbit/.env</code> en start dan alleen de database: <code>docker compose up -d postgres</code>.</li><li>Laad de dump: <code>docker compose exec -T postgres psql -U orbit -d orbit -v ON_ERROR_STOP=1 &lt; orbit.sql</code>.</li><li>Start het met <code>docker compose up -d</code>, kopieer <code>~/.orbit/files</code> erin zoals de volledige gids laat zien, en log in zoals eerst.</li></ul>
+<nav class="langs" aria-label="Andere talen"><a href="/docs/run-on-your-computer" hreflang="en" lang="en">English</a><a href="/pt/docs/run-on-your-computer" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/run-on-your-computer" hreflang="es" lang="es">Español</a><a href="/fr/docs/run-on-your-computer" hreflang="fr" lang="fr">Français</a><a href="/de/docs/run-on-your-computer" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/run-on-your-computer" hreflang="it" lang="it">Italiano</a><a href="/ja/docs/run-on-your-computer" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/run-on-your-computer" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/run-on-your-computer" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/run-on-your-computer" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/run-on-your-computer" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/run-on-your-computer" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/run-on-your-computer" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

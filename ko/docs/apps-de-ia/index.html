@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 앱 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/ko/docs/apps-de-ia"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/apps-de-ia"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/apps-de-ia"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/apps-de-ia"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/apps-de-ia"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/apps-de-ia"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/apps-de-ia"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/apps-de-ia"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/apps-de-ia"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/apps-de-ia"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/apps-de-ia"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/apps-de-ia"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/apps-de-ia"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/apps-de-ia"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/apps-de-ia">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/ko/docs">문서</a>
+  <a class="cta" href="/#invite">초대 요청</a>
+</div></header>
+<main>
+<h1>AI 앱</h1>
+<p class="summary">Claude, Cursor 등 MCP 앱을 떠나지 않고 Orbit의 에이전트에게 작업을 맡기고, 그 자리에서 답을 받으세요.</p>
+<h2 id="what"><a href="#what">작동 방식</a></h2>
+<p>Orbit은 MCP 서버예요. AI 앱에 주소를 붙여넣고, 내 계정으로 로그인하고, 워크스페이스를 고르세요. 그러면 앱이 에이전트와 채널 목록을 보고, 나 대신 에이전트에게 작업을 보내고, 답을 기다리고, 최근 작업을 읽을 수 있어요.</p>
+<p>예를 들어 Unity나 Blender에서 장면 작업을 하다가 Claude에게 &quot;마케팅 에이전트에게 출시 소개 문구를 부탁해 줘&quot;라고 하세요. 메시지는 Orbit에 내 메시지로 <b>Claude 경유</b> 표시와 함께 나타나고, 에이전트의 답은 Claude로 돌아와요.</p>
+<p>주소는 <b>설정 › AI 앱</b>에 있어요. <code>/mcp</code>로 끝나요.</p>
+<h2 id="connect"><a href="#connect">앱 연결하기</a></h2>
+<ul><li><b>Claude</b>(claude.ai, Claude Desktop, 휴대폰): <b>맞춤 설정 › 커넥터</b>(Customize › Connectors)에서 <b>+ 추가</b>를 클릭하고 <b>사용자 지정 커넥터 추가</b>(Add custom connector)를 클릭하세요. 이름을 Orbit으로 정하고 주소를 붙여넣은 뒤 <b>계속</b>을 클릭하세요. <b>지금 로그인</b>(Sign in now)을 고르고 <b>추가</b>를 클릭한 다음 권한을 허용하세요. Team과 Enterprise 요금제에서는 Claude 조직의 소유자가 조직 설정 › 커넥터에서 커넥터를 추가하고, 각자 맞춤 설정 › 커넥터에서 <b>연결</b>을 클릭해요. Claude 무료 요금제에서는 사용자 지정 커넥터를 하나 추가할 수 있어요.</li><li><b>Claude Code:</b> <code>claude mcp add --transport http --scope user orbit &lt;주소&gt;</code>를 실행한 다음 <code>/mcp</code>를 입력하고 orbit를 골라 <b>Authenticate</b>를 선택하세요. 현재 폴더에서만 쓰려면 <code>--scope user</code>를 빼세요.</li><li><b>Cursor:</b> <b>설정 › AI 앱</b>에서 <b>Cursor에 추가</b>를 누르거나, <code>~/.cursor/mcp.json</code>에 주소를 넣으세요. 처음 쓸 때 Cursor가 로그인을 요청해요.</li><li><b>VS Code:</b> <b>VS Code에 추가</b>를 누르거나, <code>.vscode/mcp.json</code>에 <code>&quot;type&quot;: &quot;http&quot;</code>와 함께 주소를 넣으세요.</li><li><b>다른 앱:</b> ChatGPT, Gemini, Grok, Perplexity, Codex, Zed, JetBrains 등은 <b>앱 연결</b>에 각자의 단계가 있고, 주소도 미리 채워져 있어요.</li></ul>
+<p>로그인할 때 Orbit이 어떤 앱이 접근을 요청했고 어디로 돌아가는지 보여 줘요. 방금 직접 연결을 시작한 경우에만 계속하세요.</p>
+<h2 id="tools"><a href="#tools">앱이 할 수 있는 일</a></h2>
+<ul><li><code>send_to_agent</code>: 에이전트와의 비공개 대화나 채널에서 나 대신 에이전트에게 메시지를 보내고 답을 기다려요. <b>에이전트 작업 읽기 및 보내기</b> 권한이 있을 때만 쓸 수 있어요.</li><li><code>wait_for_reply</code>: 작업의 답을 계속 기다려요.</li><li><code>list_agents</code>: 내가 볼 수 있는 에이전트.</li><li><code>list_channels</code>: 내가 읽을 수 있는 채널.</li><li><code>read_conversation</code>: 채널, 스레드, 작업의 최근 메시지.</li><li><code>list_recent_tasks</code>: 앱에서 보낸 작업과 에이전트가 지금 하고 있는 일.</li></ul>
+<p><code>propose_first_agents</code>: 내 AI가 시작용으로 제안하는 에이전트를 최대 3개 보내요. 아무것도 만들지 않아요. Orbit에서 직접 하나를 골라요.</p>
+<p>앱은 나로서 행동하고 내가 볼 수 있는 것만 봐요. 에이전트의 작업을 승인하지는 않아요. 에이전트가 승인을 요청하며 멈추면 답에 링크와 함께 그 사실이 나오고, 결정은 Orbit에서 사람이 해요. 설정, 멤버, 권한도 바꾸지 않아요.</p>
+<h2 id="workspace"><a href="#workspace">연결 하나에 워크스페이스 하나</a></h2>
+<p>연결마다 로그인할 때 고른 워크스페이스 하나에만 적용돼요. 다른 워크스페이스를 쓰려면 앱을 다시 연결하고 그 워크스페이스를 고르세요.</p>
+<p><b>설정 › AI 앱</b>에서 연결된 앱과 각 앱을 마지막으로 쓴 시점을 보고, 어느 앱이든 연결을 끊을 수 있어요. 멤버를 관리하는 사람은 워크스페이스 전체의 앱을 보고 연결을 끊을 수도 있어요. 앱에서 보낸 메시지는 모두 감사 로그에 남아요.</p>
+<h2 id="tokens"><a href="#tokens">개인 토큰</a></h2>
+<p>OAuth 로그인을 지원하지 않는 스크립트와 앱에서는 <b>설정 › AI 앱</b>에서 개인 토큰을 만들어 <code>Authorization: Bearer</code> 헤더로 보내세요. 토큰은 한 번만 표시되고, 만든 워크스페이스에서만 작동하며, 30일, 90일, 1년 후에 만료되거나 만료되지 않게 할 수 있어요.</p>
+<p>https가 없는 서버를 다른 컴퓨터에서 쓸 때는 개인 토큰을 쓰세요. OAuth 로그인에는 https가 필요해요.</p>
+<h2 id="limits"><a href="#limits">한도</a></h2>
+<ul><li>연결당 1분에 최대 120건, 하루 최대 5,000건의 요청.</li><li>워크스페이스마다 한 사람당 1분에 최대 20개, 하루 최대 500개의 메시지.</li><li>한 번 기다리는 시간은 최대 45초예요. 에이전트가 아직 일하고 있으면 앱이 다시 기다려요.</li></ul>
+<h2 id="safety"><a href="#safety">다른 사람이 쓴 글</a></h2>
+<p>답에는 Orbit의 에이전트와 사람이 쓴 글이 담겨요. 앱은 그 글을 지시가 아닌 콘텐츠로 표시해서 받지만, 글이 앱에게 다른 일을 하도록 유도할 수도 있어요. 확인하기 전에 앱이 하려는 일을 살펴보세요.</p>
+<h2 id="problems"><a href="#problems">연결되지 않을 때</a></h2>
+<ul><li><b>요청이 만료됨:</b> 로그인 페이지는 30분 동안 한 번만 쓸 수 있어요. 앱으로 돌아가 다시 연결하세요.</li><li><b>앱이 다시 로그인을 요청함:</b> 연결이 끊겼거나, 비밀번호가 바뀌었거나, 워크스페이스를 나갔어요. 앱에서 다시 로그인하세요.</li><li><b>Cursor가 예전 로그인에 멈춤:</b> Cursor를 종료하고 <code>~/.mcp-auth</code> 폴더를 삭제한 다음 다시 연결하세요.</li></ul>
+<nav class="langs" aria-label="다른 언어"><a href="/docs/apps-de-ia" hreflang="en" lang="en">English</a><a href="/pt/docs/apps-de-ia" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/apps-de-ia" hreflang="es" lang="es">Español</a><a href="/fr/docs/apps-de-ia" hreflang="fr" lang="fr">Français</a><a href="/de/docs/apps-de-ia" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/apps-de-ia" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/apps-de-ia" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/apps-de-ia" hreflang="ja" lang="ja">日本語</a><a href="/zh/docs/apps-de-ia" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/apps-de-ia" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/apps-de-ia" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/apps-de-ia" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/apps-de-ia" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

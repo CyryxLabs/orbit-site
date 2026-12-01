@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyro · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/pt/docs/gyro"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/gyro"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/gyro"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/gyro"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/gyro"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/gyro"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/gyro"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/gyro"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/gyro"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/gyro"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/gyro"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/gyro"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/gyro"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/gyro"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/gyro">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/pt/docs">Documentação</a>
+  <a class="cta" href="/#invite">Pedir convite</a>
+</div></header>
+<main>
+<h1>Gyro</h1>
+<p class="summary">Um modelo rápido que toma as pequenas decisões pelos seus agentes, com uma chave da TypeSafe ou do OpenRouter. No seu próprio servidor ele é opcional, com uma chave sua.</p>
+<h2 id="what"><a href="#what">O que ele faz</a></h2>
+<ul><li><b>Escolhe quem responde.</b> Uma mensagem sem @menção vai para o agente certo em menos de um segundo, mesmo quando os agentes pensam com um plano e você não tem chave de API.</li><li><b>Organiza a memória.</b> Ele percebe uma repetição ou um fato novo mesmo com outras palavras: a repetição se junta ao que o agente já sabia, e o fato novo substitui o antigo. Uma vez por dia ele organiza o resto.</li><li><b>Enxerga a tela.</b> No navegador e no desktop, os agentes acham botões e campos pela descrição, olham de perto os pequenos e conferem na imagem da tela se um passo deu certo.</li><li><b>Lê menos.</b> A cada vez, o agente carrega só as ferramentas de que deve precisar. A sua IA lê menos e custa menos.</li></ul>
+<h2 id="without"><a href="#without">Sem ele</a></h2>
+<p>Tudo continua funcionando, mais devagar e com menos cuidado.</p>
+<ul><li><b>Quem responde:</b> um modelo pequeno numa das suas chaves de API escolhe, como o Claude Haiku 5.5 ou o GPT-6 Luna. Sem chave, o plano do Claude ou do ChatGPT de cada pessoa escolhe nas mensagens que ela escreve, em alguns segundos. Fora isso, uma resposta ou uma continuação ainda chega ao agente. Mencione um agente para chamá-lo. <a href="/pt/docs/who-answers">Como os agentes são escolhidos</a></li><li><b>Memória:</b> repetições com as mesmas palavras ainda se juntam. Repetições e novidades ditas de outro jeito ficam separadas.</li><li><b>Tela:</b> os agentes usam os números mostrados na tela e os nomes exatos. Nada é lido de imagens.</li></ul>
+<h2 id="setup"><a href="#setup">Como configurar</a></h2>
+<ul><li>Abra <a href="https://console.typesafe.ai" rel="noopener">https://console.typesafe.ai</a> e entre com o Google ou o seu e-mail. Uma conta nova é criada do mesmo jeito.</li><li>Adicione crédito no console. O Gyro é pré-pago.</li><li>Abra <a href="https://console.typesafe.ai/keys" rel="noopener">https://console.typesafe.ai/keys</a>, crie uma chave e copie na hora.</li><li>No Orbit, abra <b>Configurações › IA e uso</b> e cole em <b>Gyro</b>. Só quem configurou este servidor vê essa parte.</li></ul>
+<p>Já paga o OpenRouter? Escolha <b>OpenRouter</b> em <b>Gyro</b> e cole uma chave de <a href="https://openrouter.ai/keys" rel="noopener">https://openrouter.ai/keys</a>, ou ligue o Gyro com a chave do OpenRouter do workspace num clique. É o mesmo Gyro, cobrado pelo OpenRouter pelo mesmo preço.</p>
+<p>Num servidor que você roda com Docker, dá para colocar a chave no <code>.env</code> como <code>TYPESAFE_API_KEY</code>. Essa vale mais que a das Configurações.</p>
+<h2 id="cost"><a href="#cost">Quanto custa</a></h2>
+<ul><li>US$ 0,042 por milhão de tokens que o Gyro lê. As respostas são grátis. Escolher quem responde lê cerca de 2.500 tokens, ou seja, cerca de US$ 0,0001. Uma captura de tela tem cerca de 3.900 tokens.</li><li>O crédito comprado vale por 12 meses. Ligue a recarga automática no console para o Gyro não ficar sem crédito.</li><li><b>Configurações › IA e uso</b> mostra quantas decisões o Gyro tomou no mês e quanto custaram.</li></ul>
+<h2 id="data"><a href="#data">Os seus dados</a></h2>
+<p>O que o Gyro lê para decidir:</p>
+<ul><li>O nome e a descrição do canal, a mensagem e as poucas antes dela</li><li>Os nomes e funções dos agentes, o começo das instruções deles e as ferramentas que eles podem usar</li><li>Os itens de memória que ele compara</li><li>A tarefa de um agente e o começo dos resultados das ferramentas</li><li>O objetivo de uma missão e os comandos que um agente quer rodar nela</li><li>As ferramentas que um app conectado oferece</li><li>A página ou a tela que um agente está usando, inclusive capturas</li></ul>
+<p>A TypeSafe roda o Gyro nos Estados Unidos e não treina os modelos dela com o que você envia. Ela guarda os dados pelo tempo necessário para operar o serviço. A TypeSafe oferece retenção zero nos planos enterprise.</p>
+<p>Política de privacidade da TypeSafe: <a href="https://typesafe.ai/legal/privacy-policy" rel="noopener">https://typesafe.ai/legal/privacy-policy</a>. Contrato de tratamento de dados: <a href="https://typesafe.ai/legal/data-processing" rel="noopener">https://typesafe.ai/legal/data-processing</a>.</p>
+<p>Com uma chave do OpenRouter, os mesmos pedidos passam pelo OpenRouter a caminho da TypeSafe, sob os termos do OpenRouter e as suas configurações de privacidade lá: <a href="https://openrouter.ai/privacy" rel="noopener">https://openrouter.ai/privacy</a>.</p>
+<h2 id="problems"><a href="#problems">Quando ele para</a></h2>
+<ul><li><b>Chave recusada:</b> crie uma chave nova e cole em <b>Configurações › IA e uso</b>.</li><li><b>Sem crédito:</b> adicione crédito no console. O Gyro tenta de novo em até 30 minutos, ou clique em <b>Verificar de novo</b>.</li><li><b>Ocupado ou fora do ar:</b> a TypeSafe pode limitar os pedidos por segundo, ou parar de responder por um tempo. O Gyro volta sozinho. Os seus limites: <a href="https://console.typesafe.ai/rate-limits" rel="noopener">https://console.typesafe.ai/rate-limits</a>. Para limites maiores, escreva para <a href="mailto:sales@typesafe.ai">sales@typesafe.ai</a>.</li></ul>
+<p>Enquanto isso, os agentes trabalham como em <a href="/pt/docs/gyro#without">Sem ele</a>.</p>
+<nav class="langs" aria-label="Outros idiomas"><a href="/docs/gyro" hreflang="en" lang="en">English</a><a href="/es/docs/gyro" hreflang="es" lang="es">Español</a><a href="/fr/docs/gyro" hreflang="fr" lang="fr">Français</a><a href="/de/docs/gyro" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/gyro" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/gyro" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/gyro" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/gyro" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/gyro" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/gyro" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/gyro" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/gyro" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/gyro" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

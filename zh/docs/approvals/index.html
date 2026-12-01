@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>审批 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/zh/docs/approvals"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/approvals"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/approvals"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/approvals"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/approvals"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/approvals"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/approvals"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/approvals"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/approvals"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/approvals"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/approvals"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/approvals"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/approvals"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/approvals"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/approvals">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/zh/docs">文档</a>
+  <a class="cta" href="/#invite">申请邀请</a>
+</div></header>
+<main>
+<h1>审批</h1>
+<p class="summary">敏感操作要等一个人批准，一次或永久。</p>
+<h2 id="what"><a href="#what">哪些操作要先询问</a></h2>
+<p>当智能体想要合并、部署、回滚、向外部发送内容或删除数据时，会先询问。这是每个智能体起始的级别 <b>仅有风险的操作</b>。在智能体页面的 <b>审批</b> 中，选择 <b>始终询问</b> 会让它在更改任何内容前先询问，选择 <b>从不询问</b> 则什么都不问，包括合并、部署、付款和例程。请求会出现在 <b>审批</b> 和对话中，附有具体操作和原因。</p>
+<h2 id="always"><a href="#always">一次，还是始终</a></h2>
+<p>批准只涵盖一个具体操作及其参数值。如果智能体改动了任何内容，它会重新询问。</p>
+<p><b>始终批准</b> 让智能体从现在起执行这类操作时不再询问，参数值不限。在例行工作的请求上，<b>在此例行工作中始终批准</b> 只对这个例行工作生效。只要智能体处于 <b>仅有风险的操作</b> 级别，<b>始终批准</b> 对任何类型的操作都会提供，包括合并和部署。合并、部署、回滚等操作不会提供 <b>在此例行工作中始终批准</b>。要撤销，请到智能体页面的 <b>工具和权限</b>，或例行工作的设置。</p>
+<h2 id="tool-levels"><a href="#tool-levels">已连接应用的每个工具</a></h2>
+<p>通过地址连接的应用，每个工具都有自己的级别，在 <b>设置 › 连接器</b> 中该连接的工具里选择。在智能体页面，<b>工具和权限</b> 会显示它可以使用哪些应用和工具。</p>
+<ul><li><b>只查看</b>：只读取，不做任何修改。从不询问。</li><li><b>会修改内容</b>：不询问就创建和修改。设为 <b>始终询问</b> 的智能体仍会询问。</li><li><b>需要你审批</b>：每次使用前在对话中询问。</li><li><b>关闭</b>：智能体拿不到它。</li></ul>
+<p>智能体页面上的 <b>从不询问</b> 优先于以上所有设置：这一级别的智能体什么都不问，设为 <b>需要你审批</b> 的工具也一样。如果在有请求等待时级别发生变化，不再需要询问的请求会被取消，智能体会在没有卡片的情况下重新执行。</p>
+<h2 id="sensitive"><a href="#sensitive">敏感工具</a></h2>
+<p>应用的服务器标记为会删除、发送或付款的工具，只能设为 <b>需要你审批</b> 或 <b>关闭</b>。</p>
+<h2 id="order"><a href="#order">已批准的操作按什么顺序执行</a></h2>
+<p>在同一轮中，无论你按什么顺序批准，智能体都按它提出请求的顺序执行操作。智能体等待时发送的消息会开始新的一轮，这一轮的操作会在智能体已知正在等待的请求之后执行。不同对话中的请求从不互相等待。</p>
+<p>等待处理超过 30 分钟的请求不会挡住任何操作。正在等待的已批准操作会说明它在等什么，并提供针对该请求的 <b>批准</b> 和 <b>拒绝</b>，以及不再等待、直接继续的 <b>立即运行</b>。</p>
+<h2 id="many"><a href="#many">一次处理多个</a></h2>
+<p>在等待你处理的请求列表中，无论网页还是手机，<b>全部批准</b> 和 <b>全部拒绝</b> 都能一次处理一个智能体的所有请求。</p>
+<h2 id="who"><a href="#who">谁来审批</a></h2>
+<ul><li>智能体的负责人，审批它的请求。</li><li>角色拥有 <b>批准智能体的操作</b> 的人，审批所有智能体的请求。</li><li>智能体在请求时点名的人，代替负责人审批。</li><li>在 <b>谁替我审批</b> 中替别人审批的人，审批向那个人提出的请求。合并、部署等高风险操作仅在开启时才包括。</li></ul>
+<p>某人自己邮箱里的操作只等那个人本人。给智能体的新权限要等管理智能体的人。</p>
+<p>你的得力助手 Kepler 也可以替你批准其他智能体提议的新智能体，以及对某个智能体的模型、预算和频道的更改，但仅限你自己提出的请求。谁替你审批、Kepler 批准什么，都在 <b>设置 › 你 › 审批</b> 中选择。</p>
+<h2 id="refusing"><a href="#refusing">拒绝</a></h2>
+<p>愿意的话可以说明原因：智能体会读到它，调整计划，并把它记作一条经验。</p>
+<h2 id="meetings"><a href="#meetings">会议</a></h2>
+<p>智能体只会建议时间。给成员的邀请总是由提出请求的人发出。</p>
+<nav class="langs" aria-label="其他语言"><a href="/docs/approvals" hreflang="en" lang="en">English</a><a href="/pt/docs/approvals" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/approvals" hreflang="es" lang="es">Español</a><a href="/fr/docs/approvals" hreflang="fr" lang="fr">Français</a><a href="/de/docs/approvals" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/approvals" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/approvals" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/approvals" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/approvals" hreflang="ko" lang="ko">한국어</a><a href="/id/docs/approvals" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/approvals" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/approvals" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/approvals" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

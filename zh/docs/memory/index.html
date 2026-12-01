@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>记忆 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/zh/docs/memory"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/memory"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/memory"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/memory"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/memory"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/memory"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/memory"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/memory"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/memory"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/memory"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/memory"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/memory"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/memory"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/memory"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/memory">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/zh/docs">文档</a>
+  <a class="cta" href="/#invite">申请邀请</a>
+</div></header>
+<main>
+<h1>记忆</h1>
+<p class="summary">每个智能体从对话和团队的纠正中学到的东西。</p>
+<h2 id="learns"><a href="#learns">智能体如何学习</a></h2>
+<p>智能体从对话和团队的纠正中学习。智能体知道的内容会在相关时进入它的上下文。在它的 <b>记忆</b> 标签页中，可以编辑、置顶或归档错误或过时的内容。</p>
+<h2 id="permissions"><a href="#permissions">记忆不授予任何权限</a></h2>
+<p>记忆中的任何内容都不会让智能体能做更多事。它能做什么，始终由 <b>工具和权限</b> 决定。</p>
+<h2 id="proposals"><a href="#proposals">改进建议</a></h2>
+<p>当同一条经验反复出现时，智能体可能会建议修改自己的指令或工作区的背景信息。在有人接受之前什么都不会改变，接受前还可以先调整文字。之前的版本会保留在历史记录中。被拒绝的建议会作为经验保留下来，不会再次提出。</p>
+<nav class="langs" aria-label="其他语言"><a href="/docs/memory" hreflang="en" lang="en">English</a><a href="/pt/docs/memory" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/memory" hreflang="es" lang="es">Español</a><a href="/fr/docs/memory" hreflang="fr" lang="fr">Français</a><a href="/de/docs/memory" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/memory" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/memory" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/memory" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/memory" hreflang="ko" lang="ko">한국어</a><a href="/id/docs/memory" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/memory" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/memory" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/memory" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

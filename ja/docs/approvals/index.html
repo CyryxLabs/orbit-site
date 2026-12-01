@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>承認 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/ja/docs/approvals"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/approvals"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/approvals"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/approvals"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/approvals"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/approvals"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/approvals"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/approvals"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/approvals"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/approvals"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/approvals"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/approvals"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/approvals"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/approvals"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/approvals">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/ja/docs">ドキュメント</a>
+  <a class="cta" href="/#invite">招待をリクエスト</a>
+</div></header>
+<main>
+<h1>承認</h1>
+<p class="summary">重要な操作は人を待ちます。1回だけでも、ずっとでも。</p>
+<h2 id="what"><a href="#what">先に確認を求める操作</a></h2>
+<p>エージェントがマージ、デプロイ、ロールバック、外部への送信、データの削除をしようとするときは、まず確認を求めます。これは、どのエージェントも最初に設定されているレベル <b>リスクのあるものだけ</b> です。エージェントのページの <b>承認</b> で <b>常に確認する</b> を選ぶと何かを変更する前に必ず確認し、<b>確認しない</b> を選ぶとマージ、デプロイ、支払い、ルーティンを含め一切確認しません。リクエストは <b>承認</b> と会話に、正確な操作内容と理由とともに表示されます。</p>
+<h2 id="always"><a href="#always">1回だけか、ずっとか</a></h2>
+<p>承認は、値も含めた1つの操作だけに有効です。エージェントが何かを変えたら、もう一度確認を求めます。</p>
+<p><b>常に承認</b> を選ぶと、エージェントはその種類の操作を今後どんな値でも確認なしで行えます。ルーティンのリクエストでは、<b>このルーティンでは常に承認</b> が同じことをそのルーティンだけで行います。<b>常に承認</b> は、エージェントが <b>リスクのあるものだけ</b> のレベルにある間、マージやデプロイを含むどの種類の操作にも表示されます。<b>このルーティンでは常に承認</b> は、マージ、デプロイ、ロールバックなどには表示されません。取り消すには、エージェントのページの <b>ツールとアクセス</b>、またはルーティンの設定を開きます。</p>
+<h2 id="tool-levels"><a href="#tool-levels">接続したアプリのツールごとの設定</a></h2>
+<p>アドレスで接続したアプリのツールには、それぞれレベルがあります。<b>設定 › コネクタ</b> で、その接続のツールから選びます。エージェントのページの <b>ツールとアクセス</b> には、使えるアプリとツールが表示されます。</p>
+<ul><li><b>閲覧のみ</b>: 読むだけで、何も変更しません。確認は求めません。</li><li><b>変更する</b>: 確認せずに作成や変更をします。<b>常に確認する</b> のエージェントは確認を求めます。</li><li><b>あなたの承認を求める</b>: 使うたびに会話で確認を求めます。</li><li><b>オフ</b>: エージェントには渡されません。</li></ul>
+<p>エージェントのページの <b>確認しない</b> はこれらすべてより優先されます。このレベルのエージェントは、<b>あなたの承認を求める</b> のツールでも確認を求めません。リクエストが待っている間にレベルが変わると、確認が不要になったものは取り消され、エージェントがカードなしでやり直します。</p>
+<h2 id="sensitive"><a href="#sensitive">注意が必要なツール</a></h2>
+<p>アプリのサーバーが削除、送信、支払いをするものとして示すツールは、<b>あなたの承認を求める</b> か <b>オフ</b> にしかできません。</p>
+<h2 id="order"><a href="#order">承認された操作が実行される順番</a></h2>
+<p>1回の応答の中では、承認した順番に関係なく、エージェントは確認を求めた順番で操作を行います。エージェントが待っている間に送ったメッセージは新しい応答を始め、その操作は、エージェントがすでに待っていると知っていたリクエストのあとに実行されます。別々の会話のリクエストがお互いを待つことはありません。</p>
+<p>人を30分以上待っているリクエストは、何も止めません。待っている承認済みの操作には、何を待っているかが表示され、そのリクエストへの <b>承認</b> と <b>却下</b>、それを待たずに進める <b>今すぐ実行</b> があります。</p>
+<h2 id="many"><a href="#many">まとめて決める</a></h2>
+<p>あなたを待っているリクエストの一覧では、ウェブでもスマートフォンでも、<b>すべて承認</b> と <b>すべて却下</b> で1つのエージェントのリクエストをまとめて決められます。</p>
+<h2 id="who"><a href="#who">承認する人</a></h2>
+<ul><li>エージェントのオーナーは、そのエージェントのリクエストを承認します。</li><li>ロールに <b>エージェントのアクションを承認</b> がある人は、すべてのエージェントのリクエストを承認します。</li><li>エージェントが確認を求めるときに指名した人は、オーナーの代わりに承認します。</li><li><b>代わりに承認する人</b> で誰かの代わりを務める人は、その人に求められたものを承認します。マージ、デプロイなどのリスクの高い操作は、それがオンのときだけです。</li></ul>
+<p>誰かのメールボックスでの操作は、その本人だけを待ちます。エージェントへの新しいアクセスは、エージェントを管理する人を待ちます。</p>
+<p>あなたの右腕の Kepler も、ほかのエージェントが提案する新しいエージェントや、エージェントのモデル、予算、チャンネルの変更を、あなたが頼んだときに限り、代わりに承認できます。誰があなたの代わりを務めるか、Kepler が何を承認するかは <b>設定 › あなた › 承認</b> で選べます。</p>
+<h2 id="refusing"><a href="#refusing">却下するとき</a></h2>
+<p>必要なら理由を伝えてください。エージェントはそれを読んで計画を調整し、教訓として残します。</p>
+<h2 id="meetings"><a href="#meetings">会議</a></h2>
+<p>エージェントは日時を提案するだけです。人への招待は、必ず依頼した人から送られます。</p>
+<nav class="langs" aria-label="ほかの言語"><a href="/docs/approvals" hreflang="en" lang="en">English</a><a href="/pt/docs/approvals" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/approvals" hreflang="es" lang="es">Español</a><a href="/fr/docs/approvals" hreflang="fr" lang="fr">Français</a><a href="/de/docs/approvals" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/approvals" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/approvals" hreflang="nl" lang="nl">Nederlands</a><a href="/ko/docs/approvals" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/approvals" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/approvals" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/approvals" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/approvals" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/approvals" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

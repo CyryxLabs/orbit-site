@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>谁来回复消息 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/zh/docs/who-answers"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/who-answers"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/who-answers"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/who-answers"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/who-answers"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/who-answers"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/who-answers"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/who-answers"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/who-answers"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/who-answers"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/who-answers"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/who-answers"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/who-answers"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/who-answers"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/who-answers">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/zh/docs">文档</a>
+  <a class="cta" href="/#invite">申请邀请</a>
+</div></header>
+<main>
+<h1>谁来回复消息</h1>
+<p class="summary">提及会指定智能体。没有提及时，Orbit 按以下顺序替你选择。</p>
+<h2 id="order"><a href="#order">消息如何找到它的智能体</a></h2>
+<p>@提及某个智能体的消息会交给那个智能体。没有提及任何人的消息，由工作区拥有的以下第一项来读取：</p>
+<ul><li><b>Gyro</b>，一个专为这类决定打造的小巧快速的模型。</li><li><b>工作区某个 API 密钥上的小模型</b>，比如 Claude Haiku 5.5 或 GPT-6 Luna。</li><li><b>你自己的 Claude 或 ChatGPT 套餐</b>，只用于你写的消息，在你自己运行的服务器上。它在登录了套餐的那台电脑上读取消息，需要几秒钟。</li><li><b>简单规则</b>：回复某个智能体的消息会交给它，紧接着和它对话后的追问也会交给它，在你和一个智能体单独所在的频道里发的消息也一样。</li></ul>
+<p>以上都不适用时，不会有智能体回复。提及一个智能体即可叫它。</p>
+<h2 id="gyro"><a href="#gyro">Gyro</a></h2>
+<p>由 Orbit 托管你的工作区时，Gyro 已包含在内。在你自己运行的服务器上，它使用所有者的 TypeSafe 或 OpenRouter 密钥，每条消息约 0.0001 美元：<a href="/zh/docs/gyro#setup">设置 Gyro</a>。</p>
+<h2 id="plans"><a href="#plans">为什么你的套餐只为你的消息做选择</a></h2>
+<p>Claude 和 ChatGPT 套餐是个人的，所以你的套餐只为你写的消息做选择。</p>
+<h2 id="see"><a href="#see">查看是谁做的选择</a></h2>
+<p>打开消息下方的对勾。最后一行会说明是谁选择了智能体。</p>
+<nav class="langs" aria-label="其他语言"><a href="/docs/who-answers" hreflang="en" lang="en">English</a><a href="/pt/docs/who-answers" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/who-answers" hreflang="es" lang="es">Español</a><a href="/fr/docs/who-answers" hreflang="fr" lang="fr">Français</a><a href="/de/docs/who-answers" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/who-answers" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/who-answers" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/who-answers" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/who-answers" hreflang="ko" lang="ko">한국어</a><a href="/id/docs/who-answers" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/who-answers" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/who-answers" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/who-answers" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

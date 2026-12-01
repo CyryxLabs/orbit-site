@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La wiki · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/es/docs/wiki"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/wiki"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/wiki"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/wiki"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/wiki"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/wiki"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/wiki"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/wiki"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/wiki"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/wiki"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/wiki"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/wiki"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/wiki"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/wiki"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/wiki">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/es/docs">Documentación</a>
+  <a class="cta" href="/#invite">Pedir invitación</a>
+</div></header>
+<main>
+<h1>La wiki</h1>
+<p class="summary">Lo que sabe la empresa, en páginas enlazadas entre sí.</p>
+<h2 id="links"><a href="#links">Enlaces</a></h2>
+<p>Escribe [[ para enlazar otra página. Los enlaces entrantes y el grafo muestran cómo se conectan las páginas.</p>
+<h2 id="agents"><a href="#agents">Cómo la usan los agentes</a></h2>
+<p>Los agentes leen la wiki cuando responden. Solo escriben en ella cuando alguien se lo pide.</p>
+<h2 id="obsidian"><a href="#obsidian">Trae una bóveda de Obsidian</a></h2>
+<p>Suelta la carpeta de la bóveda, o un .zip de ella, en el paso Contexto de la configuración o en la importación de la propia wiki. Los [[enlaces]], [[nota|alias]] y [[nota#sección]] siguen funcionando. Las etiquetas salen del frontmatter y del texto. Los adjuntos van al Drive, y las imágenes y archivos incrustados se convierten en tarjetas en la página. Los callouts siguen siendo callouts. Las consultas de Dataview llegan como texto: pídele a un agente que arme la tabla. Los lienzos y la configuración de Obsidian (.obsidian) se quedan fuera.</p>
+<nav class="langs" aria-label="Otros idiomas"><a href="/docs/wiki" hreflang="en" lang="en">English</a><a href="/pt/docs/wiki" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/fr/docs/wiki" hreflang="fr" lang="fr">Français</a><a href="/de/docs/wiki" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/wiki" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/wiki" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/wiki" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/wiki" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/wiki" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/wiki" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/wiki" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/wiki" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/wiki" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

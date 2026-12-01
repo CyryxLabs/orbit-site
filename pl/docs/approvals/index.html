@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zatwierdzenia · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/pl/docs/approvals"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/approvals"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/approvals"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/approvals"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/approvals"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/approvals"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/approvals"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/approvals"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/approvals"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/approvals"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/approvals"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/approvals"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/approvals"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/approvals"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/approvals">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/pl/docs">Dokumentacja</a>
+  <a class="cta" href="/#invite">Poproś o zaproszenie</a>
+</div></header>
+<main>
+<h1>Zatwierdzenia</h1>
+<p class="summary">Wrażliwe działania czekają na człowieka, raz albo na stałe.</p>
+<h2 id="what"><a href="#what">Co wymaga zatwierdzenia</a></h2>
+<p>Gdy agent chce scalić zmiany, wdrożyć, wycofać wdrożenie, wysłać coś na zewnątrz albo usunąć dane, najpierw pyta. To poziom <b>Tylko to, co ryzykowne</b>, od którego zaczyna każdy agent. Na stronie agenta, w sekcji <b>Zatwierdzenia</b>, <b>Zawsze pytaj</b> sprawia, że pyta przed każdą zmianą, a przy <b>Nigdy nie pytaj</b> nie pyta o nic, także przy scalaniu, wdrożeniach, płatnościach i rutynach. Prośba pojawia się w <b>Zatwierdzenia</b> i w rozmowie, z dokładnym działaniem i powodem.</p>
+<h2 id="always"><a href="#always">Raz albo zawsze</a></h2>
+<p>Zatwierdzenie obejmuje jedno konkretne działanie, z jego wartościami. Jeśli agent cokolwiek zmieni, pyta ponownie.</p>
+<p><b>Zawsze zatwierdzaj</b> pozwala agentowi od teraz robić ten rodzaj działań z dowolnymi wartościami, bez pytania. Przy prośbie z rutyny <b>Zawsze w tej rutynie</b> robi to samo tylko dla tej rutyny. <b>Zawsze zatwierdzaj</b> pojawia się przy każdym rodzaju działania, także przy scalaniu i wdrażaniu, dopóki agent jest na poziomie <b>Tylko to, co ryzykowne</b>. <b>Zawsze w tej rutynie</b> nie pojawia się przy scalaniu, wdrażaniu, wycofywaniu i podobnych. Aby to cofnąć, przejdź do <b>Narzędzia i dostęp</b> na stronie agenta albo do ustawień rutyny.</p>
+<h2 id="tool-levels"><a href="#tool-levels">Każde narzędzie podłączonej aplikacji</a></h2>
+<p>Każde narzędzie aplikacji podłączonej przez adres ma własny poziom, który wybierasz w <b>Ustawienia › Konektory</b>, przy narzędziach tego połączenia. Na stronie agenta <b>Narzędzia i dostęp</b> pokazuje, z jakich aplikacji i narzędzi może korzystać.</p>
+<ul><li><b>Tylko patrzy</b>: czyta i niczego nie zmienia. Nigdy nie pyta.</li><li><b>Zmienia rzeczy</b>: tworzy i edytuje bez pytania. Agent na poziomie <b>Zawsze pytaj</b> i tak pyta.</li><li><b>Prosi o twoje zatwierdzenie</b>: pyta w rozmowie przed każdym użyciem.</li><li><b>Wyłączone</b>: agenci go nie dostają.</li></ul>
+<p><b>Nigdy nie pytaj</b> na stronie agenta stoi ponad tym wszystkim: agent na tym poziomie o nic nie prosi, także przy narzędziu na <b>Prosi o twoje zatwierdzenie</b>. Gdy poziom zmieni się, kiedy prośby czekają, te, które już by nie pytały, zostają anulowane, a agent wykonuje je ponownie bez karty.</p>
+<h2 id="sensitive"><a href="#sensitive">Narzędzia wrażliwe</a></h2>
+<p>Narzędzie, które serwer aplikacji oznacza jako usuwające, wysyłające lub płacące, może być tylko na <b>Prosi o twoje zatwierdzenie</b> albo <b>Wyłączone</b>.</p>
+<h2 id="order"><a href="#order">W jakiej kolejności działają zatwierdzone akcje</a></h2>
+<p>W jednej turze agent wykonuje akcje w kolejności, w jakiej o nie prosił, bez względu na to, w jakiej kolejności je zatwierdzasz. Wiadomość wysłana, gdy agent czeka, zaczyna nową turę, a jej akcje działają po prośbach, o których agent wiedział, że już czekają. Prośby z różnych rozmów nigdy nie czekają na siebie nawzajem.</p>
+<p>Prośba, która czeka na człowieka dłużej niż 30 minut, niczego nie wstrzymuje. Zatwierdzona akcja, która czeka, mówi, na co, z przyciskami <b>Zatwierdź</b> i <b>Odrzuć</b> dla tamtej prośby oraz <b>Uruchom teraz</b>, by pójść dalej bez niej.</p>
+<h2 id="many"><a href="#many">Wiele naraz</a></h2>
+<p>Tam, gdzie prośby czekają na ciebie, w przeglądarce i w telefonie, <b>Zatwierdź wszystkie</b> i <b>Odrzuć wszystkie</b> rozstrzygają naraz wszystkie prośby jednego agenta.</p>
+<h2 id="who"><a href="#who">Kto zatwierdza</a></h2>
+<ul><li>Właściciel agenta, w jego prośbach.</li><li>Każdy, czyja rola ma <b>Zatwierdzanie działań agentów</b>, we wszystkich agentach.</li><li>Osoby, które agent wskaże, prosząc, zamiast właściciela.</li><li>Ktoś, kto zastępuje inną osobę w <b>Kto zatwierdza za mnie</b>, w tym, o co ta osoba jest proszona. Scalanie, wdrażanie i inne ryzykowne działania tylko wtedy, gdy to jest włączone.</li></ul>
+<p>Działanie we własnej skrzynce pocztowej kogoś czeka tylko na tę osobę. Nowy dostęp dla agenta czeka na tych, którzy zarządzają agentami.</p>
+<p>Kepler, twoja prawa ręka, może też zatwierdzać za ciebie nowych agentów proponowanych przez innych agentów oraz zmiany modelu, budżetu i kanałów agenta, tylko gdy prośba wyszła od ciebie. Kto cię zastępuje i co zatwierdza Kepler, wybierasz w <b>Ustawienia › Ty › Zatwierdzenia</b>.</p>
+<h2 id="refusing"><a href="#refusing">Odrzucanie</a></h2>
+<p>Jeśli chcesz, napisz dlaczego: agent to przeczyta, dostosuje plan i zapamięta to jako lekcję.</p>
+<h2 id="meetings"><a href="#meetings">Spotkania</a></h2>
+<p>Agenci tylko proponują terminy. Zaproszenia dla ludzi zawsze wysyła osoba, która o nie poprosiła.</p>
+<nav class="langs" aria-label="Inne języki"><a href="/docs/approvals" hreflang="en" lang="en">English</a><a href="/pt/docs/approvals" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/approvals" hreflang="es" lang="es">Español</a><a href="/fr/docs/approvals" hreflang="fr" lang="fr">Français</a><a href="/de/docs/approvals" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/approvals" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/approvals" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/approvals" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/approvals" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/approvals" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/approvals" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/approvals" hreflang="tr" lang="tr">Türkçe</a><a href="/ru/docs/approvals" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

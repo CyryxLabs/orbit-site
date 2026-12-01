@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvazioni · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/it/docs/approvals"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/approvals"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/approvals"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/approvals"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/approvals"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/approvals"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/approvals"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/approvals"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/approvals"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/approvals"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/approvals"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/approvals"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/approvals"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/approvals"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/approvals">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/it/docs">Documentazione</a>
+  <a class="cta" href="/#invite">Chiedi un invito</a>
+</div></header>
+<main>
+<h1>Approvazioni</h1>
+<p class="summary">Le azioni delicate aspettano una persona, una volta o per sempre.</p>
+<h2 id="what"><a href="#what">Cosa chiede prima</a></h2>
+<p>Quando un agente vuole fare un merge, un deploy, un rollback, mandare qualcosa all’esterno o eliminare dati, chiede prima. È il livello <b>Solo ciò che è rischioso</b>, quello da cui parte ogni agente. Nella pagina dell’agente, in <b>Approvazioni</b>, <b>Chiedere sempre</b> gli fa chiedere prima di cambiare qualsiasi cosa, e con <b>Non chiedere mai</b> non chiede nulla, nemmeno per merge, deploy, pagamenti e routine. La richiesta compare in <b>Approvazioni</b> e nella conversazione, con l’azione esatta e il motivo.</p>
+<h2 id="always"><a href="#always">Una volta, o sempre</a></h2>
+<p>Approvare copre un’azione esatta, con i suoi valori. Se l’agente cambia qualcosa, chiede di nuovo.</p>
+<p><b>Approva sempre</b> lascia che l’agente faccia quel tipo di azione da ora in poi, con qualsiasi valore, senza chiedere. Nella richiesta di una routine, <b>Sempre in questa routine</b> fa lo stesso solo per quella routine. <b>Approva sempre</b> compare per qualsiasi tipo di azione, anche merge e deploy, finché l’agente è al livello <b>Solo ciò che è rischioso</b>. <b>Sempre in questa routine</b> non compare per merge, deploy, rollback e simili. Per annullare, vai in <b>Strumenti e accesso</b> nella pagina dell’agente, o nelle impostazioni della routine.</p>
+<h2 id="tool-levels"><a href="#tool-levels">Ogni strumento di un'app collegata</a></h2>
+<p>Ogni strumento di un'app collegata tramite il suo indirizzo ha un proprio livello, che scegli in <b>Impostazioni › Connettori</b>, tra gli strumenti di quella connessione. Nella pagina dell'agente, <b>Strumenti e accesso</b> mostra quali app e strumenti può usare.</p>
+<ul><li><b>Solo lettura</b>: legge e non cambia niente. Non chiede mai.</li><li><b>Fa modifiche</b>: crea e modifica senza chiedere. Un agente su <b>Chiedere sempre</b> chiede comunque.</li><li><b>Chiede la tua approvazione</b>: chiede nella conversazione prima di ogni uso.</li><li><b>Disattivato</b>: gli agenti non lo ricevono.</li></ul>
+<p><b>Non chiedere mai</b>, nella pagina dell'agente, viene prima di tutto questo: un agente a quel livello non chiede niente, neanche per uno strumento su <b>Chiede la tua approvazione</b>. Se un livello cambia mentre ci sono richieste in attesa, quelle che non chiederebbero più vengono annullate, e l'agente le rifà senza scheda.</p>
+<h2 id="sensitive"><a href="#sensitive">Strumenti sensibili</a></h2>
+<p>Uno strumento che il server dell'app segna come uno che elimina, invia o paga può stare solo su <b>Chiede la tua approvazione</b> o <b>Disattivato</b>.</p>
+<h2 id="order"><a href="#order">In che ordine vengono eseguite le azioni approvate</a></h2>
+<p>In uno stesso turno, l'agente fa le sue azioni nell'ordine in cui le ha chieste, qualunque sia l'ordine in cui le approvi. Un messaggio inviato mentre l'agente aspetta avvia un nuovo turno, e le sue azioni vengono eseguite dopo le richieste che l'agente sapeva già in attesa. Le richieste di conversazioni diverse non si aspettano mai a vicenda.</p>
+<p>Una richiesta che aspetta una persona da più di 30 minuti non trattiene niente. Un'azione approvata che aspetta dice che cosa aspetta, con <b>Approva</b> e <b>Rifiuta</b> per quella richiesta e <b>Esegui questa ora</b> per andare avanti senza.</p>
+<h2 id="many"><a href="#many">Più di una alla volta</a></h2>
+<p>Dove le richieste aspettano te, sul web e sul telefono, <b>Approva tutte</b> e <b>Rifiuta tutte</b> decidono insieme tutte le richieste di un agente.</p>
+<h2 id="who"><a href="#who">Chi approva</a></h2>
+<ul><li>Il proprietario dell’agente, per le sue richieste.</li><li>Chiunque abbia un ruolo con <b>Approvare le azioni degli agenti</b>, per tutti gli agenti.</li><li>Le persone che l’agente nomina quando chiede, al posto del proprietario.</li><li>Chi copre qualcuno in <b>Chi approva per me</b>, per ciò che viene chiesto a quella persona. Merge, deploy e altre azioni a rischio solo quando è attivo.</li></ul>
+<p>Un’azione nella casella di posta di qualcuno aspetta solo quella persona. Un nuovo accesso per un agente aspetta chi gestisce gli agenti.</p>
+<p>Kepler, il tuo braccio destro, può anche approvare per te i nuovi agenti proposti da altri agenti e le modifiche a modello, budget e canali di un agente, solo quando l’hai chiesto tu. Chi ti copre e cosa approva Kepler si scelgono in <b>Impostazioni › Tu › Approvazioni</b>.</p>
+<h2 id="refusing"><a href="#refusing">Rifiutare</a></h2>
+<p>Se vuoi, spiega il motivo: l’agente lo legge, cambia piano e lo tiene come lezione.</p>
+<h2 id="meetings"><a href="#meetings">Riunioni</a></h2>
+<p>Gli agenti suggeriscono solo gli orari. Gli inviti alle persone passano sempre da chi li ha chiesti.</p>
+<nav class="langs" aria-label="Altre lingue"><a href="/docs/approvals" hreflang="en" lang="en">English</a><a href="/pt/docs/approvals" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/approvals" hreflang="es" lang="es">Español</a><a href="/fr/docs/approvals" hreflang="fr" lang="fr">Français</a><a href="/de/docs/approvals" hreflang="de" lang="de">Deutsch</a><a href="/nl/docs/approvals" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/approvals" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/approvals" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/approvals" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/approvals" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/approvals" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/approvals" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/approvals" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

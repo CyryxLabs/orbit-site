@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit'i bir sunucuya kurun · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/tr/docs/install-on-a-server"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/install-on-a-server"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/install-on-a-server"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/install-on-a-server"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/install-on-a-server"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/install-on-a-server"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/install-on-a-server"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/install-on-a-server"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/install-on-a-server"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/install-on-a-server"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/install-on-a-server"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/install-on-a-server"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/install-on-a-server"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/install-on-a-server"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/install-on-a-server">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/tr/docs">Belgeler</a>
+  <a class="cta" href="/#invite">Davet iste</a>
+</div></header>
+<main>
+<h1>Orbit'i bir sunucuya kurun</h1>
+<p class="summary">Orbit'i kendi sunucunuzda, ücretsiz, tüm ekibiniz için çalıştırın. Tek bir komut her şeyi hazırlar.</p>
+<h2 id="choose"><a href="#choose">Hangi kurulumu seçmeli</a></h2>
+<ul><li><b>Orbit Cloud</b>: her ekip için, her yerden erişilebilir. Onu biz çalıştırır, günceller ve yedekleriz. Her çalışma alanına kendi bilgisayarı verilir ve orada her ajan ayrı bir kullanıcıdır.</li><li><b>Uygulamayla kendi bilgisayarınız</b>: sizin ya da küçük bir ekip için, o bilgisayar açıkken erişilebilir. Açık kalan bir Mac mini iyi iş görür. Tek tıkla güncellenir, yedeğini elle alırsınız. Ajanlar o bilgisayarda sizin adınıza çalışır.</li><li><b>Bir sunucu</b>: daha büyük bir ekip için, her zaman açık. Üç komutla güncellenir ve her gün kendiliğinden yedek alabilir. Debian 13'te her ajan ayrı bir kullanıcıdır.</li></ul>
+<p>Bilgisayarınızdan bir sunucuya: <a href="/tr/docs/run-on-your-computer#moving">Bir sunucuya taşıma</a>. Hepsi <a href="/tr/docs/import">Ajanlarınızı getirin</a> ile başka birinden ajan getirebilir.</p>
+<h2 id="need"><a href="#need">Gerekenler</a></h2>
+<ul><li>64 bit Linux'lu bir sunucu ya da VPS, x64 veya arm64. Küçük bir ekip için 2 CPU, 4 GB bellek ve 20 GB disk iyi bir başlangıçtır. Bir Mac'te ya da PC'de <a href="/tr/docs/run-on-your-computer">Orbit'i uygulama çalıştırır</a>, Docker gerekmez.</li><li>Compose ile Docker. Linux'ta eksikse kurulum programı önce sorar, sonra kurar.</li><li>Bir erişim yolu: ücretsiz bir Tailscale hesabı (varsayılan, özel, alan adı ve açık port gerekmez) ya da sunucuyu gösteren bir alan adı ve açık 80 ile 443 portları.</li></ul>
+<h2 id="install"><a href="#install">Kurun</a></h2>
+<p>Sunucuda şunu çalıştırın:</p>
+<pre><code>curl -fsSL https://orbitteam.io/install | sh</code></pre>
+<p>Eksikleri kurar, sonra birkaç soru sorar: insanların nasıl erişeceği, e-posta, bu sunucunun ajanlarınızın bilgisayarı da olup olmayacağı ve anonim kullanım istatistikleri gönderip göndermeyeceği. Önerilen cevap için Enter'a basın. <code>/opt/orbit</code> içine kurulur (Docker'ı zaten kullanabilen bir kullanıcı için <code>~/orbit</code>) ve ilk seferde yaklaşık 2 GB indirir.</p>
+<p>Sonunda sunucunuzun adresini ve telefonunuz için bir QR kodu gösterir. Tekrar çalıştırmak güvenlidir: ayarlarınızı korur ve yalnızca eksik olanı tamamlar.</p>
+<p>Node.js 18 veya daha yenisi varsa, boş bir klasörde <code>npx @cyryx-orbit/setup</code> aynı kurulumdur. Node yoksa uygulamanın imajından, geçerli klasörde çalışır ve gerisini başlatan komutlarla biter:</p>
+<pre><code>docker run --rm -it --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD&quot;:/work -w /work ghcr.io/cyryxlabs/orbit:latest setup</code></pre>
+<h2 id="reach"><a href="#reach">İnsanlar nasıl erişir</a></h2>
+<ul><li><b>Tailscale</b>, varsayılan: <code>https://orbit.&lt;tailnetiniz&gt;.ts.net</code> adresinde özel HTTPS, yalnızca Tailscale ağınızdaki cihazlar için. Kurmadan önce <a href="https://console.tailscale.com/admin/dns" rel="noopener">https://console.tailscale.com/admin/dns</a> sayfasında MagicDNS ve HTTPS'i açın, kurulumun soracağı erişim anahtarını (auth key) <a href="https://console.tailscale.com/admin/settings/keys" rel="noopener">https://console.tailscale.com/admin/settings/keys</a> sayfasında oluşturun.</li><li><b>Herkese açık bir alan adı</b>: internetteki herkes açabilir, örneğin <code>https://chat.example.com</code> adresinde. Alan adını sunucuya yönlendirin ve 80 ile 443 portlarını açın. Kurulum sertifikayı alır ve yeniler, alan adı yayına girmeden önce de hesabınızı oluşturmanızı ister.</li><li><b>Yalnızca bu makine</b>: <code>http://localhost:3000</code>, kendi bilgisayarınızda denemek için.</li></ul>
+<p>Tailscale'de sunucu, anahtarının süresi 180 gün sonra dolunca ağınızdan çıkar. Kalması için <a href="https://console.tailscale.com/admin/machines" rel="noopener">https://console.tailscale.com/admin/machines</a> sayfasında sunucunun <b>⋯</b> menüsünü açıp <b>Disable Key Expiry</b> seçin.</p>
+<p>Rutin başlatan webhook'lar ve kendi sunucularından çağrı yapan yapay zekâ uygulamaları herkese açık bir adrese ihtiyaç duyar. Tailscale'de Funnel aynı adresi internete açar: <a href="https://console.tailscale.com/admin/acls" rel="noopener">https://console.tailscale.com/admin/acls</a> sayfasında Funnel'ı tailnet politikanıza ekleyin ve <code>.env</code> içinde <code>TAILSCALE_FUNNEL=true</code> ayarlayın, sonra <code>docker compose up -d</code> çalıştırın.</p>
+<h2 id="owner"><a href="#owner">Hesabınız</a></h2>
+<p>Sunucunuzun adresini açın ve kaydolun: ilk hesap sahip olur. Ardından kayıt kapanır ve insanlar <b>Ayarlar › Üyeler ve davetler</b> üzerinden gönderilen davetle katılır.</p>
+<p>Tailscale'de davet ettiğiniz kişilerin de tailnet'inizde olması gerekir. Onları önce <a href="https://console.tailscale.com/admin/users" rel="noopener">https://console.tailscale.com/admin/users</a> sayfasında, sonra Orbit'te davet edin.</p>
+<h2 id="email"><a href="#email">E-posta</a></h2>
+<p>E-posta yoksa Orbit her e-postayı göndermek yerine günlüğüne yazar, böylece bir davet bağlantısını oradan kopyalayabilirsiniz. Parola sıfırlama kapalı kalır ve bir hesabın yeni e-postası kod ya da bağlantı olmadan hemen geçerli olur.</p>
+<pre><code>docker compose logs orbit | grep 'email (not sent'</code></pre>
+<p>Kurulum kendi posta sunucunuzu (SMTP) ya da MillionSend veya Resend gibi Resend uyumlu bir API anahtarını kabul eder. Başka bir gönderen seçmezseniz e-postalar sunucunuzun alan adındaki <code>ping@</code> adresinden gider ve bu alan adının e-posta sağlayıcınızda doğrulanmış olması gerekir. Sonra ayarlamak için kurulumu yeniden çalıştırın.</p>
+<h2 id="phone"><a href="#phone">Telefonunuz</a></h2>
+<ul><li>Tailscale'de telefonunuza Tailscale uygulamasını kurun ve aynı tailnet'e giriş yapın.</li><li>Orbit uygulamasını kurun.</li><li>Kurulumun gösterdiği QR kodunu ya da <b>Ayarlar › Hesabınız › Telefonunuzda açın</b> içindekini tarayın. İkincisi oturumunuzu da açar.</li></ul>
+<h2 id="computers"><a href="#computers">Ajanlarınızın bilgisayarları</a></h2>
+<p>Kurulum bu sunucuyu ajanlarınızın bilgisayarı da yapabilir: komutları orada çalıştırır, bir tarayıcı kullanır ve dosyalarını orada tutarlar. Kurulum sorar ve sunucu bunu iyi kaldırabiliyorsa evet önerir. Debian 13'te her ajanın ekranı olan kendi kullanıcısı olur. Ubuntu'da ajanlar tek bir kullanıcıyı, <code>orbit</code> kullanıcısını paylaşır. Hayır dediyseniz kurulumu <code>--computer yes</code> ile yeniden çalıştırın:</p>
+<pre><code>curl -fsSL https://orbitteam.io/install | sh -s -- --computer yes</code></pre>
+<p>Orbit uygulamalı bir Mac ya da başka bir sunucu gibi diğer bilgisayarlar <b>Ayarlar › Cihazlar</b> üzerinden bağlanır, <a href="/tr/docs/computers">Bilgisayarlarınız ve telefonlarınız</a> sayfasındaki gibi. Tailscale'de önce tailnet'inize katılırlar.</p>
+<h2 id="backups"><a href="#backups">Yedekler ve geri yükleme</a></h2>
+<p>Sunucunuz üç şeyden oluşur: veritabanı, yüklenen dosyalar ve <code>.env</code> içindeki <code>ORBIT_SECRET</code>. <code>.env</code> dosyasının bir kopyasını yedeklerden ayrı, güvenli bir yerde tutun: bu sır olmadan, geri yüklenen bir veritabanındaki anahtarlar okunamaz.</p>
+<p>Her gün yedek için Cloudflare R2'de ya da S3 uyumlu başka bir depolamada özel bir bucket ve orada okuyup yazabilen ve silebilen bir anahtar oluşturun. Bunları <code>.env</code> içine ekleyin, <code>COMPOSE_PROFILES</code> içine de <code>backup</code> ekleyin (herkese açık bir alan adıyla <code>https,backup</code>):</p>
+<pre><code>S3_ENDPOINT=https://&lt;account-id&gt;.r2.cloudflarestorage.com
+S3_ACCESS_KEY_ID=…
+S3_SECRET_ACCESS_KEY=…
+S3_BACKUP_BUCKET=orbit-backups
+COMPOSE_PROFILES=tailscale,backup</code></pre>
+<p>Ardından kurulum klasöründe <code>docker compose up -d</code> çalıştırın. Veritabanının dökümü 03:00 UTC'de alınır ve her döküm 14 gün tutulur. <code>docker compose run --rm backup now</code> hemen bir tane alır, <code>docker compose run --rm backup list</code> hepsini listeler. Dökümlerde yalnızca veritabanı vardır: <code>files</code> biriminde duran yüklenen dosyaların ayrı bir kopyası gerekir, komutları aşağıdaki tam kılavuzda.</p>
+<p>Geri yüklemek için bir dökümü <code>docker compose run --rm -T backup fetch &lt;ad&gt; &gt; orbit.dump</code> ile indirin, sonra uygulama durmuşken boş bir veritabanına yükleyin:</p>
+<pre><code>docker compose stop orbit
+docker compose exec -T postgres dropdb -U orbit --force orbit
+docker compose exec -T postgres createdb -U orbit orbit
+docker compose exec -T postgres pg_restore -U orbit -d orbit --exit-on-error &lt; orbit.dump
+docker compose start orbit</code></pre>
+<p>Dökümü alan sürüme ya da daha yeni bir sürüme geri yükleyin.</p>
+<h2 id="upgrades"><a href="#upgrades">Güncellemeler</a></h2>
+<p>Kurulum klasöründe şunu çalıştırın:</p>
+<pre><code>curl -fsSLO https://orbitteam.io/install/docker-compose.yml
+docker compose pull
+docker compose up -d</code></pre>
+<p>Yeni sürüm başlarken veritabanı kendini günceller. Ayarlarınızı <code>.env</code> içinde tutun ve <code>docker-compose.yml</code> dosyasını asla düzenlemeyin, çünkü her güncelleme onu değiştirir. Büyük bir sıçramadan önce yedek alın: daha yeni bir sürümün güncellediği bir veritabanı eski bir sürümde açılmaz.</p>
+<h2 id="data"><a href="#data">Ne gönderir</a></h2>
+<p>Sunucu günde bir kez Orbit'e anonim kullanım istatistikleri gönderir: kişi, ajan sayısı, makine boyutları, kullanılan yapay zekâ token'ları, ajanların tarayıcılarının ne kadar veri gönderip aldığı ve uygulamaların ne kadar hızlı açılıp çalıştığı gibi sayılar. Asla mesajlar, dosyalar, adlar ya da siteler. <code>docker compose run --rm orbit telemetry</code> tam olarak ne gönderileceğini gösterir. Sahip bunu <b>Ayarlar › Genel</b> içinden ya da <code>.env</code> içinde <code>TELEMETRY=off</code> ile kapatır.</p>
+<p>Hata raporları, <code>SENTRY_DSN</code> ile kendi seçtiğiniz Sentry uyumlu bir sunucu ayarlamadıkça hiçbir yere gitmez. Bir rapor hatayı ve nerede olduğunu içerir, asla mesajları, e-postaları, IP adreslerini, çerezleri ya da token'ları içermez.</p>
+<h2 id="reference"><a href="#reference">Tam kılavuz</a></h2>
+<p>Tüm ayarlar, nginx gibi kendi proxy'niz, Docker olmadan çalıştırma, kendi kendine kuran yapay zekâ ajanları için bir adım listesi ve bir şey ters gittiğinde ne yapılacağı, Orbit deposundaki <code>SELF_HOSTING.md</code> dosyasında.</p>
+<nav class="langs" aria-label="Diğer diller"><a href="/docs/install-on-a-server" hreflang="en" lang="en">English</a><a href="/pt/docs/install-on-a-server" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/install-on-a-server" hreflang="es" lang="es">Español</a><a href="/fr/docs/install-on-a-server" hreflang="fr" lang="fr">Français</a><a href="/de/docs/install-on-a-server" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/install-on-a-server" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/install-on-a-server" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/install-on-a-server" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/install-on-a-server" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/install-on-a-server" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/install-on-a-server" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/pl/docs/install-on-a-server" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/install-on-a-server" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

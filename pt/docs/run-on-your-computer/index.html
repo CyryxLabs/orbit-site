@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodar o Orbit no seu computador · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/pt/docs/run-on-your-computer"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/run-on-your-computer"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/run-on-your-computer"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/run-on-your-computer"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/run-on-your-computer"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/run-on-your-computer"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/run-on-your-computer"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/run-on-your-computer"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/run-on-your-computer"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/run-on-your-computer"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/run-on-your-computer"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/run-on-your-computer"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/run-on-your-computer"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/run-on-your-computer"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/run-on-your-computer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/pt/docs">Documentação</a>
+  <a class="cta" href="/#invite">Pedir convite</a>
+</div></header>
+<main>
+<h1>Rodar o Orbit no seu computador</h1>
+<p class="summary">O app do Orbit também roda o próprio Orbit, num Mac, num PC ou num computador com Linux, para você ou uma equipe pequena.</p>
+<h2 id="download"><a href="#download">Baixe o app</a></h2>
+<p><a href="/download">Baixe o app do Orbit</a> para o seu Mac, PC ou computador com Linux e abra. Escolha <b>No seu servidor</b>, aperte <b>Continuar no meu servidor</b> e depois <b>Rodar o Orbit neste computador</b>.</p>
+<h2 id="how"><a href="#how">Como ele roda</a></h2>
+<p>Ele roda dentro do app, com um banco de dados embutido, e guarda tudo numa pasta deste computador, a <code>.orbit</code> da sua pasta pessoal. Nada mais para instalar: sem Docker, sem banco para configurar.</p>
+<p>Ele liga junto com o app e para quando você fecha o app. Fechar pergunta antes, porque ninguém consegue usar o Orbit até o app abrir de novo. Para parar por um tempo sem fechar o app, clique no ícone do Orbit perto do relógio e escolha <b>Parar</b> no menu <b>⋯</b> do cartão dele.</p>
+<h2 id="who"><a href="#who">Para quem é</a></h2>
+<p>Você ou uma equipe pequena. Um Mac mini, um PC sobrando ou um notebook que fica ligado é um bom lugar: deixe tudo pronto como em <a href="#keep-on">Manter ligado</a>. Num Mac ou num PC, o app é o jeito de rodar o Orbit sem Docker.</p>
+<p>Para uma equipe maior, veja <a href="/pt/docs/install-on-a-server#choose">Qual configuração escolher</a>. Os dados podem ir para um servidor depois.</p>
+<h2 id="keep-on"><a href="#keep-on">Manter ligado</a></h2>
+<p>Num computador que outras pessoas usam, deixe tudo pronto uma vez. <b>Sempre pronto</b>, em <b>Configurações › Este computador › Visão geral</b>, mostra o que ainda falta, cada um com o botão que resolve:</p>
+<ul><li><b>Abrir ao iniciar a sessão</b> liga sozinho depois da configuração.</li><li>Num Mac, escolha a sua conta em <b>Iniciar sessão automaticamente como</b>, em <b>Ajustes do Sistema › Usuários e Grupos</b>, para o app abrir depois de reiniciar. O FileVault desliga o início de sessão automático.</li><li>Num Mac, ligue <b>Iniciar automaticamente após falta de energia</b> em <b>Ajustes do Sistema › Energia</b>.</li><li>Um Mac fica acordado enquanto o servidor roda e <b>Acessar pelo celular e pela equipe</b> está ligado. No Windows e no Linux, desligue o repouso nos ajustes de energia do sistema.</li></ul>
+<h2 id="agents"><a href="#agents">Os agentes também trabalham aqui</a></h2>
+<p>Os agentes também trabalham neste computador, em pastas só deles, com um navegador e com o Claude Code ou o Codex quando estão instalados aqui.</p>
+<p>Os agentes aqui rodam como você. Os <b>Comandos</b> já vêm ligados, e com eles os agentes de todo workspace que usa este computador alcançam tudo o que há nele, inclusive os dados do servidor. Desligue em <b>Configurações › Este computador › Pastas e ferramentas</b>. Veja <a href="/pt/docs/computers#reach">O que os agentes alcançam</a>.</p>
+<h2 id="another-workspace"><a href="#another-workspace">Emprestar para outro workspace também</a></h2>
+<p>Os workspaces do servidor que roda aqui já usam este computador, sem nada a fazer. Para um workspace de outro lugar usar também, como um no Orbit Cloud, aperte <b>Adicionar um workspace…</b> no fim de <b>Quem usa este computador</b>, em <b>Configurações › Este computador › Visão geral</b>, ou <b>Adicionar um servidor…</b> em <b>Configurações › Este computador › Ajustes do app</b>. Entre nesse workspace e aperte <b>Permitir</b> quando o app perguntar.</p>
+<p>Cada workspace tem aqui os próprios agentes e pastas. Os <b>Comandos</b> também já vêm ligados para ele. Desligue na pergunta do app antes de apertar <b>Permitir</b>, ou depois em <b>Configurações › Este computador › Pastas e ferramentas</b>, onde cada workspace tem a própria chave e o app pergunta antes de ligar de novo.</p>
+<h2 id="reach"><a href="#reach">Pelo celular e pela equipe</a></h2>
+<p><b>Acessar pelo celular e pela equipe</b> coloca o Orbit no Tailscale, uma rede particular dos seus aparelhos: o seu celular e quem você convidar entram nela, e mais ninguém chega ao Orbit. O Tailscale é grátis: <a href="https://tailscale.com/download" rel="noopener">https://tailscale.com/download</a>. Com isso desligado, o Orbit funciona só neste computador.</p>
+<p>Se este computador já compartilha outra coisa na porta 443 do Tailscale, o Orbit usa a 8443, e o endereço dele termina em <code>:8443</code>.</p>
+<h2 id="password"><a href="#password">Entrar de outros aparelhos</a></h2>
+<p>A conta dona começa sem senha: o app faz o seu login neste computador. Para entrar pelo navegador de outro computador, crie uma em <b>Configurações › Sua conta</b>. Enquanto não criar, <b>Configurações › Este computador › Servidor neste computador</b> avisa, e <b>Criar uma senha</b> abre essa página. O app do celular se conecta escaneando o QR code em <b>No celular</b>, em <b>Configurações › Este computador › Servidor neste computador</b>. Para isso, <b>Acessar pelo celular e pela equipe</b> precisa estar ligado.</p>
+<p>Quando o dono apaga a conta, em <b>Configurações › Sua conta</b>, ela some de vez 7 dias depois, e os workspaces em que só ele estava vão junto. Até lá, entre e aperte <b>Restaurar conta</b> para trazer a conta de volta. Depois que ela some, se não sobrar nenhuma conta, o app abre a janela de boas-vindas para criar um novo dono. Se outras pessoas ainda têm conta, cada uma entra com o próprio e-mail.</p>
+<h2 id="updates"><a href="#updates">Atualizações</a></h2>
+<p>O app procura atualizações sozinho. Com <b>Instalar atualizações sozinho, de madrugada</b> ligado, em <b>Configurações › Este computador › Ajustes do app</b>, ele instala entre 3:00 e 5:00, com o app aberto. Vem ligado quando o servidor roda aqui. Se estiver desligado, aperte <b>Atualizar e reabrir</b>. O servidor e todos os agentes reiniciam junto. O banco de dados é copiado antes e, se a versão nova não responder em 3 minutos, o app volta sozinho para a versão anterior e os dados dela.</p>
+<h2 id="backups"><a href="#backups">Backup</a></h2>
+<p>Com <b>Fazer backup toda noite</b> ligado (app 0.8.1 ou mais novo), em <b>Cópias de segurança</b>, em <b>Configurações › Este computador › Servidor neste computador</b>, o app guarda o banco de dados, os arquivos e o <code>.env</code> em <code>.orbit/backups</code>, na sua pasta pessoal, toda noite às 3:00. Um computador que estava dormindo faz o backup quando acorda. <b>Fazer backup agora</b> faz o mesmo na hora. Cada backup para o servidor por um instante, e os dois mais novos ficam.</p>
+<p><b>Copiar para</b> também põe cada backup novo numa pasta que você escolhe, como um pendrive ou o iCloud Drive, onde os dois mais novos ficam. Eles guardam as suas chaves: mantenha em sigilo. <b>Restaurar…</b> volta o Orbit para um backup: mensagens, arquivos e ajustes. Ele para por um minuto, e o que havia antes fica guardado na pasta de backups.</p>
+<h2 id="uninstall"><a href="#uninstall">Começar de novo ou desinstalar</a></h2>
+<p>Tudo o que o Orbit guarda neste computador fica em pastas da sua pasta pessoal, não dentro do app. Por isso, mandar o app para a Lixeira não apaga nada disso, e não para o Orbit se ele estiver rodando.</p>
+<p>Para começar de novo, aperte <b>Apagar e começar de novo…</b> em <b>Configurações › Este computador › Servidor neste computador</b>. Ele para o Orbit aqui e leva tudo o que ele guarda para uma pasta nova na sua pasta pessoal, chamada <code>Orbit erased</code> com a data do dia, onde fica até você apagar. O que os agentes dele guardavam neste computador, como os navegadores e logins deles, é apagado de <code>.orbit-runner</code>. Os workspaces dele somem para todos que os usam. Depois o app abre a configuração, e você configura de novo, com uma nova conta de dono. Os arquivos dos agentes, em <code>orbit</code> na sua pasta pessoal, ficam onde estão.</p>
+<p>Para trazer de volta depois, saia do app, tire do caminho uma pasta <code>.orbit</code> mais nova, se houver, renomeie a pasta <code>Orbit erased</code> para <code>.orbit</code>, abra o app e configure de novo neste computador. Ele volta com os workspaces e o dono como estavam. O que os agentes guardavam neste computador não volta, então eles precisam entrar de novo nas contas.</p>
+<p>Para tirar o Orbit deste computador por completo:</p>
+<ul><li>Desligue <b>Abrir ao iniciar a sessão</b> em <b>Configurações › Este computador › Ajustes do app</b>.</li><li>Saia do app. Fechar a janela não basta. Num Mac, clique no ícone dele no Dock e escolha <b>Sair do Orbit</b> no menu Orbit, no alto da tela, ou aperte ⌘Q. No Windows e no Linux, clique no ícone do Orbit perto do relógio e escolha <b>Sair do Orbit</b>. Se ele perguntar <b>Sair do Orbit?</b>, aperte <b>Sair</b>.</li><li>Apague o app. Num Mac, mande para a Lixeira. No Windows e no Linux, desinstale como qualquer outro app.</li><li>Apague estas pastas da sua pasta pessoal. Elas guardam os seus dados, e depois de apagados eles não voltam, então guarde um backup em outro lugar antes se puder querer de volta: <code>.orbit</code> (mensagens, arquivos, contas, ajustes e backups), toda pasta <code>Orbit erased</code>, <code>.orbit-runner</code> (o que os agentes guardam neste computador, como os navegadores e logins deles) e <code>orbit</code> (os arquivos dos agentes). Pastas cujo nome começa com ponto ficam ocultas. Num Mac, abra a sua pasta pessoal no Finder e aperte ⇧⌘. (Shift, Command e a tecla de ponto) para mostrá-las.</li><li>Apague as pastas do próprio app. Elas guardam só os ajustes dele, os logins da janela e os registros. Num Mac: tudo cujo nome começa com <code>com.cyryxlabs.orbit.desktop</code> nas pastas Application Support, Caches, HTTPStorages, Logs, Preferences e WebKit de <code>~/Library</code>, e <code>Orbit.plist</code> em <code>~/Library/LaunchAgents</code>. No Windows: <code>%APPDATA%\com.cyryxlabs.orbit.desktop</code> e <code>%LOCALAPPDATA%\com.cyryxlabs.orbit.desktop</code>. No Linux: <code>~/.config/com.cyryxlabs.orbit.desktop</code> e <code>~/.local/share/com.cyryxlabs.orbit.desktop</code>. Num Mac, para abrir uma dessas pastas, aperte ⇧⌘G no Finder e digite o caminho dela, como <code>~/Library/Caches</code>.</li></ul>
+<h2 id="ai-programs"><a href="#ai-programs">Claude Code e Codex</a></h2>
+<p>O app encontra o Claude Code e o Codex pelo <code>PATH</code> do seu shell de login, mais as pastas de costume, como <code>~/.local/bin</code>, <code>/opt/homebrew/bin</code> e <code>/usr/local/bin</code>. Se <b>Configurações › Este computador › Pastas e ferramentas</b> mostrar <b>Não encontrado</b>, ele mostra a linha que instala. Rode essa linha no Terminal e aperte <b>Verificar de novo</b>.</p>
+<h2 id="moving"><a href="#moving">Mudar para um servidor</a></h2>
+<ul><li>Feche o app e exporte o banco de dados com a cópia do servidor que vem no próprio app. Num Mac:</li></ul>
+<pre><code>BUN_BE_BUN=1 /Applications/Orbit.app/Contents/MacOS/orbit-runner \
+  ~/.orbit/app/current/server/native.js db dump --data ~/.orbit --out orbit.sql</code></pre>
+<ul><li><a href="/pt/docs/install-on-a-server">Instale o Orbit num servidor</a>, mas não inicie ainda. No <code>.env</code> dele, coloque o <code>ORBIT_SECRET</code> de <code>~/.orbit/.env</code> e depois suba só o banco de dados: <code>docker compose up -d postgres</code>.</li><li>Carregue a exportação: <code>docker compose exec -T postgres psql -U orbit -d orbit -v ON_ERROR_STOP=1 &lt; orbit.sql</code>.</li><li>Inicie com <code>docker compose up -d</code>, copie <code>~/.orbit/files</code> para ele como o guia completo mostra e entre como antes.</li></ul>
+<nav class="langs" aria-label="Outros idiomas"><a href="/docs/run-on-your-computer" hreflang="en" lang="en">English</a><a href="/es/docs/run-on-your-computer" hreflang="es" lang="es">Español</a><a href="/fr/docs/run-on-your-computer" hreflang="fr" lang="fr">Français</a><a href="/de/docs/run-on-your-computer" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/run-on-your-computer" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/run-on-your-computer" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/run-on-your-computer" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/run-on-your-computer" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/run-on-your-computer" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/run-on-your-computer" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/run-on-your-computer" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/run-on-your-computer" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/run-on-your-computer" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

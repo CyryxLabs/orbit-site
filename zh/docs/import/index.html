@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>带上你的智能体 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/zh/docs/import"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/import"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/import"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/import"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/import"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/import"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/import"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/import"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/import"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/import"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/import"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/import"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/import"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/import"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/import">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/zh/docs">文档</a>
+  <a class="cta" href="/#invite">申请邀请</a>
+</div></header>
+<main>
+<h1>带上你的智能体</h1>
+<p class="summary">从其他应用或另一个 Orbit 工作区带来智能体，连同它们的指令、技能、例行工作和记忆。</p>
+<h2 id="comes"><a href="#comes">会带过来的内容</a></h2>
+<ul><li>智能体，包括名称、角色、指令和形象。</li><li>技能，对原来拥有它们的智能体保持开启。</li><li>公开频道，以及其中的智能体。</li><li>例行工作，保持启用并按原计划运行。如有需要，可以在 <b>例行工作</b> 中暂停。</li><li>记忆：每个智能体记住的内容。</li><li>每个智能体自己的文件（OpenBot.run 的文件夹、OpenClaw 工作区），放在 <b>Drive</b> 中以它的名字命名的文件夹里。密钥、登录信息和系统文件不会带过来，已有的内容也不会被替换。</li></ul>
+<h2 id="never"><a href="#never">永远不会带过来的内容</a></h2>
+<p>密钥、密码、登录信息和聊天记录永远不会带过来：智能体用工作区的 AI 来思考。有些东西在这里还没有对应项，或者本来就不该放在文件里传递。你可以之后再重新创建。</p>
+<p>文件和文件夹在你的浏览器中读取。GitHub 链接会经过工作区的服务器。密钥和登录文件永远不会被打开，在你确认之前什么都不会改变。</p>
+<h2 id="mcp"><a href="#mcp">通过 MCP 连接</a></h2>
+<p>MCP 让你的 AI 应用能访问本工作区，它会自己在这里创建智能体，连同它们的指令、技能和例行工作。选择你的应用，选中 <b>通过 MCP 连接</b>，然后：</p>
+<ul><li>按该应用自己的步骤，连接这一步显示的地址。<a href="/zh/docs/apps-de-ia#connect">逐个应用的连接方法</a></li><li>在登录页面选择 <b>创建和编辑智能体、例行工作和技能</b>。</li><li>把请求粘贴到应用中。智能体到达后会显示在这一步中。</li></ul>
+<p>如果应用无法连接，请按步骤显示的选项选择 <b>从文件导入</b> 或 <b>仅请求</b>。请求的用法见 <a href="/zh/docs/import#other-apps">从其他应用导入</a>。</p>
+<h2 id="other-apps"><a href="#other-apps">从其他应用导入</a></h2>
+<p>选择 <b>Grok Bot</b>、<b>ChatGPT dots</b> 或 <b>其他应用</b>。复制请求，粘贴到那个应用中，再把它返回的内容带回来：拖入文件，或粘贴完整回复。各应用的位置：</p>
+<ul><li><b>Grok Bot</b>：在和你的 bot 的聊天中。它会回复 JSON：复制完整回复。</li><li><b>ChatGPT dots</b>：在新聊天中。下载它生成的文件。</li><li><b>Claude</b>：在新对话中，或在你的智能体所在的项目中。下载它生成的文件。</li><li><b>Manus</b>：在新任务中。文件在任务的结果里。</li><li><b>Rakazo</b>：发送给你的智能体。它会回复 JSON：复制完整回复。</li><li><b>OpenBot</b>：无需请求。拖入租户文件夹（agents.yaml、agents/、model.yaml、skills.yaml），或粘贴它的 GitHub 链接。</li></ul>
+<h2 id="export"><a href="#export">导出工作区</a></h2>
+<p><b>设置 › 导入和导出 › 导出</b> 会下载一个 .json 文件，用来把智能体带到另一个工作区，或留一份备份。文件中包括：</p>
+<ul><li>智能体，包括指令、模型和形象</li><li>技能，包括完整的 SKILL.md</li><li>公开频道，以及其中的智能体</li><li>定时的例行工作（到了另一边会保持启用）</li><li>工作区所有人都能看到的记忆</li></ul>
+<p>永远不包括：</p>
+<ul><li>API 密钥和密码</li><li>连接器和登录信息</li><li>电脑</li><li>对话、消息和私有频道</li><li>用量、费用和活动记录</li></ul>
+<p>要使用这个文件，请在另一个工作区打开 <b>设置 › 导入和导出</b>，然后拖入 .json 文件。</p>
+<nav class="langs" aria-label="其他语言"><a href="/docs/import" hreflang="en" lang="en">English</a><a href="/pt/docs/import" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/import" hreflang="es" lang="es">Español</a><a href="/fr/docs/import" hreflang="fr" lang="fr">Français</a><a href="/de/docs/import" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/import" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/import" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/import" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/import" hreflang="ko" lang="ko">한국어</a><a href="/id/docs/import" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/import" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/import" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/import" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

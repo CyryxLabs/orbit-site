@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>誰がメッセージに答えるか · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/ja/docs/who-answers"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/who-answers"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/who-answers"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/who-answers"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/who-answers"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/who-answers"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/who-answers"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/who-answers"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/who-answers"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/who-answers"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/who-answers"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/who-answers"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/who-answers"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/who-answers"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/who-answers">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/ja/docs">ドキュメント</a>
+  <a class="cta" href="/#invite">招待をリクエスト</a>
+</div></header>
+<main>
+<h1>誰がメッセージに答えるか</h1>
+<p class="summary">メンションがあれば、そのエージェントが答えます。なければ、Orbit が次の順番で選びます。</p>
+<h2 id="order"><a href="#order">メッセージがエージェントに届くしくみ</a></h2>
+<p>エージェントを @メンションしたメッセージは、そのエージェントに届きます。誰もメンションしていないメッセージは、ワークスペースにある次のうち最初のものが読みます:</p>
+<ul><li><b>Gyro</b>: このような判断のために作られた、小さくて速いモデル。</li><li><b>ワークスペースの API キーを使う小さなモデル</b>: Claude Haiku 5.5 や GPT-6 Luna など。</li><li><b>あなた自身の Claude または ChatGPT のプラン</b>: 自分で運用するサーバーで、あなたが書いたメッセージに使われます。ログインしているコンピューター上で読むため、数秒かかります。</li><li><b>シンプルなルール</b>: エージェントへの返信はそのエージェントに届きます。エージェントと話した直後の続きのメッセージや、あなたとエージェント1体だけのチャンネルでのメッセージも同じです。</li></ul>
+<p>どれにも当てはまらない場合、どのエージェントも答えません。呼びたいエージェントをメンションしてください。</p>
+<h2 id="gyro"><a href="#gyro">Gyro</a></h2>
+<p>Orbit がワークスペースをホストしている場合、Gyro は含まれています。自分で運用するサーバーでは、オーナーの TypeSafe または OpenRouter のキーを使い、1メッセージあたり約 US$ 0.0001 かかります: <a href="/ja/docs/gyro#setup">Gyro を設定する</a></p>
+<h2 id="plans"><a href="#plans">プランがあなたのメッセージだけを担当する理由</a></h2>
+<p>Claude や ChatGPT のプランは個人用なので、あなたのプランが選ぶのはあなたが書いたメッセージだけです。</p>
+<h2 id="see"><a href="#see">誰が選んだかを確認する</a></h2>
+<p>メッセージの下のチェックを開いてください。最後の行に、誰がエージェントを選んだかが表示されます。</p>
+<nav class="langs" aria-label="ほかの言語"><a href="/docs/who-answers" hreflang="en" lang="en">English</a><a href="/pt/docs/who-answers" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/who-answers" hreflang="es" lang="es">Español</a><a href="/fr/docs/who-answers" hreflang="fr" lang="fr">Français</a><a href="/de/docs/who-answers" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/who-answers" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/who-answers" hreflang="nl" lang="nl">Nederlands</a><a href="/ko/docs/who-answers" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/who-answers" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/who-answers" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/who-answers" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/who-answers" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/who-answers" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

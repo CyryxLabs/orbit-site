@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 컴퓨터와 휴대폰 · Orbit</title>
+<link rel="canonical" href="https://orbitteam.io/ko/docs/computers"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/computers"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/computers"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/computers"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/computers"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/computers"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/computers"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/computers"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/computers"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/computers"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/computers"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/computers"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/computers"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/computers"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/computers">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root { color-scheme: dark; --space: #06070a; --surface: #0f1014; --line: rgba(255,255,255,.09); --ink: #f4f2ed; --muted: #a7a49c; --faint: #6f6d67; --argo: #2f6bff;
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(1200px 600px at 70% -10%, rgba(47,107,255,.16), transparent 60%), var(--space); color: var(--ink); font: 16px/1.65 var(--sans); }
+a { color: #9db6ff; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.top__in { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 1080px; margin: 0 auto; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; letter-spacing: -.04em; }
+.crumb { color: var(--muted); text-decoration: none; font-size: 14px; }
+.top .cta { margin-left: auto; display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; background: linear-gradient(180deg,#fff,#dedbd3); color: #0c0d10; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+h1 { margin: 0; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.035em; }
+.summary { margin: 14px 0 0; color: var(--muted); font-size: 18px; }
+h2 { margin: 48px 0 0; font-size: 22px; letter-spacing: -.02em; scroll-margin-top: 80px; }
+h2 a { color: inherit; text-decoration: none; }
+p, ul, pre { margin: 14px 0 0; }
+ul { padding-left: 22px; }
+li + li { margin-top: 6px; }
+code { font: .9em var(--mono); padding: .1em .35em; border-radius: 6px; background: rgba(255,255,255,.07); overflow-wrap: anywhere; }
+pre { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+pre code { padding: 0; background: none; overflow-wrap: normal; }
+.pages { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 10px; }
+.pages a { display: block; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(15,16,20,.7); color: var(--ink); text-decoration: none; }
+.pages a:hover { border-color: rgba(255,255,255,.22); }
+.pages b { display: block; font-weight: 600; }
+.pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
+.langs { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
+.langs a { color: var(--muted); margin-right: 12px; display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top"><div class="top__in">
+  <a class="brand" href="/">orbit</a>
+  <a class="crumb" href="/ko/docs">문서</a>
+  <a class="cta" href="/#invite">초대 요청</a>
+</div></header>
+<main>
+<h1>내 컴퓨터와 휴대폰</h1>
+<p class="summary">Mac, PC, Linux 컴퓨터, 서버, 휴대폰을 가져오면 에이전트가 거기서 일해요. Orbit Cloud에서도, 내 서버에서도 똑같아요.</p>
+<h2 id="app"><a href="#app">Orbit 앱에서</a></h2>
+<p>그 컴퓨터에 앱을 설치해서 열고 워크스페이스에 로그인하세요. <b>&lt;workspace&gt;의 에이전트가 이 Mac을 사용하게 할까요?</b>라고 물어봐요(Windows에서는 이 PC, Linux에서는 이 컴퓨터). 누가 쓸 수 있는지 고르고 <b>허용</b>을 누르면 끝이에요.</p>
+<p>이미 로그인했다면 <b>설정 › 이 컴퓨터 › 개요</b>을 열고 <b>이 컴퓨터를 쓰는 사람</b>에 있는 워크스페이스 줄에서 <b>허용</b>을 누르세요. 없다면 그 목록 맨 아래의 <b>워크스페이스 추가…</b>를 누르고 로그인하세요.</p>
+<h2 id="web"><a href="#web">웹사이트에서</a></h2>
+<p><b>설정 › 기기</b>에서 <b>기기 연결</b>을 누르세요.</p>
+<ul><li><b>이 Mac</b> 또는 <b>이 PC</b>: 앱이 열리고, 앱이 먼저 물어봐요.</li><li><b>다른 컴퓨터</b>: 그 컴퓨터에 앱을 설치하고 내 계정으로 로그인한 다음 <b>허용</b>을 누르세요. 여기에 저절로 나타나요.</li><li><b>서버 또는 VPS</b>: 그 서버의 터미널에서 한 줄을 실행하고 참여를 허락하세요. 이 줄은 10분 안에 한 번만 쓸 수 있어요.</li></ul>
+<p>앱이 클릭 한 번으로 연결하는 건 <code>.ts.net</code>으로 끝나는 Tailscale 주소처럼 https 주소뿐이에요. 일반 http 주소에서는 터미널 한 줄을 쓰세요.</p>
+<h2 id="phones"><a href="#phones">휴대폰</a></h2>
+<p>Android 휴대폰은 이미 연결된 컴퓨터를 통해 연결돼요. 케이블로 연결하거나, 2026년 5월 보안 업데이트가 적용된 Android 14 이상이라면 Wi-Fi로도 돼요. iPhone은 앱과 Xcode가 설치된 Mac을 통해 연결되고, 나머지는 앱이 준비해요. 둘 다 <b>기기 연결</b>에서 시작해요.</p>
+<h2 id="who"><a href="#who">누가 쓸 수 있나요</a></h2>
+<p>새 기기는 나만 쓸 수 있어요. <b>나만</b>은 나와 나를 위해 일하는 에이전트를 뜻해요. 허용할 때나 나중에 <b>설정 › 기기</b>의 그 기기 페이지에서 워크스페이스 전체나 일부 사람과 역할에게 열 수 있어요.</p>
+<h2 id="open"><a href="#open">앱이 열려 있는 동안</a></h2>
+<p>에이전트는 그 컴퓨터에서 앱이 실행 중이고 컴퓨터가 깨어 있을 때만 일해요. 앱이 물어볼 때 <b>준비해 두기: 로그인할 때 Orbit 열기</b>를 체크한 채로 두세요. 꺼져 있거나 잠자기 중인 컴퓨터는 <b>오프라인</b>으로 보이고, 에이전트는 돌아올 때까지 기다려요.</p>
+<h2 id="pausing"><a href="#pausing">일시 중지와 연결 해제</a></h2>
+<p>컴퓨터에서는 시계 옆의 Orbit 아이콘으로 모든 워크스페이스나 워크스페이스 하나의 에이전트를 일시 중지해요. <b>설정 › 이 컴퓨터 › 개요</b>에서는 워크스페이스마다 있는 스위치로 그 워크스페이스만 일시 중지하고, 그 <b>⋯</b> 메뉴의 <b>나가기</b>로 연결을 해제해요. 일시 중지 중에는 새 작업이 시작되지 않고, 실행 중이던 작업은 끝까지 마쳐요. 연결을 해제해도 에이전트 폴더는 디스크에 남아요.</p>
+<p>웹사이트에서는 기기 페이지의 <b>삭제</b>로 연결을 해제해요.</p>
+<h2 id="organizations"><a href="#organizations">컴퓨터 한 대, 여러 워크스페이스</a></h2>
+<p>같은 앱에서 워크스페이스마다 로그인하고 각각 <b>허용</b>을 누르세요. Orbit Cloud의 워크스페이스와 내 서버의 워크스페이스가 컴퓨터 한 대를 함께 쓸 수 있어요(앱 0.6.1 이상). 워크스페이스마다 거기에 자기 에이전트와 폴더가 있고, 하나를 연결 해제해도 나머지는 그대로예요.</p>
+<p>앱이 이 컴퓨터에서 실행하는 서버는 이미 연결되어 있어서 따로 할 일이 없어요. 그 컴퓨터를 다른 곳에 있는 워크스페이스에도 빌려주려면 <a href="/ko/docs/run-on-your-computer#another-workspace">다른 워크스페이스에도 빌려주기</a>를 보세요.</p>
+<p>노트북의 앱을 워크스페이스를 보는 창으로만 쓰나요? 에이전트가 노트북을 쓰게 할지 물어보면 <b>나중에</b>를 누르세요. 그냥 창으로 남아요.</p>
+<p>터미널 한 줄로 연결한 서버는 하나의 워크스페이스를 위해 일합니다. 다른 워크스페이스에서 연결하면 서버가 그쪽으로 옮겨 가고, 처음 워크스페이스는 더 이상 서버를 쓸 수 없습니다. 한 컴퓨터에서 여러 워크스페이스를 쓰려면 앱을 사용하세요.</p>
+<h2 id="line"><a href="#line">에이전트가 줄을 서서 기다릴 때</a></h2>
+<p>에이전트의 작업은 각각 컴퓨터의 메모리를 사용합니다. 남은 메모리가 부족해지면 다음 작업은 다른 작업이 끝날 때까지 줄에서 기다립니다. 사람이 먼저입니다. CPU 개수는 상관없습니다.</p>
+<p>메모리 4 GB인 컴퓨터는 한 번에 두세 개, 8 GB는 약 아홉 개, Mac이나 PC는 최대 여덟 개의 작업을 실행합니다. 에이전트가 열어 둔 브라우저와 데스크톱도 메모리를 사용합니다. 줄을 줄이려면 메모리가 더 많은 컴퓨터를 쓰거나, 한 대를 더 연결해 에이전트를 나누세요. 한 컴퓨터를 함께 쓰는 워크스페이스는 메모리도 함께 씁니다.</p>
+<h2 id="folders"><a href="#folders">폴더</a></h2>
+<p>에이전트마다 항상 <code>~/orbit/&lt;workspace&gt;</code>에 자기 폴더가 있어요. 다른 폴더는 웹사이트가 아니라 컴퓨터에서 직접만 허용할 수 있어요. 앱에서는 <b>설정 › 이 컴퓨터 › 폴더와 도구</b>, 서버에서는 <code>orbit-runner folders allow</code>로 허용하세요. 폴더 허용은 워크스페이스마다 따로예요. 한 워크스페이스에서 허용한 폴더는 그 워크스페이스의 에이전트에게만 적용돼요. 폴더를 제거해도 아무것도 삭제되지 않고 접근 권한만 없어져요.</p>
+<h2 id="reach"><a href="#reach">에이전트가 접근할 수 있는 것</a></h2>
+<p>에이전트는 그 컴퓨터의 사용자인 내 권한으로 실행돼요. 파일 도구는 자기 폴더 안에서만 쓰지만, 명령은 내가 읽을 수 있는 건 무엇이든 읽을 수 있어요.</p>
+<ul><li>내 파일과 로그인 정보</li><li>다른 워크스페이스의 것을 포함한 다른 에이전트의 폴더와, 그 브라우저에 남아 있는 로그인</li><li>이 컴퓨터를 연결하는 토큰</li><li>Orbit도 실행하는 컴퓨터라면 <code>.orbit</code>에 있는 그 데이터베이스와 키</li></ul>
+<p>Orbit은 키, 토큰, 로그인 정보를 가리키는 명령을 거부하지만, 그건 규칙일 뿐 벽은 아니에요. <b>명령</b>은 처음부터 켜져 있어요. 앱이 물어볼 때 <b>허용</b>을 누르기 전에, 또는 나중에 <b>설정 › 이 컴퓨터 › 폴더와 도구</b>에서 끌 수 있어요. 거기에는 워크스페이스마다 스위치가 있고(앱 0.8.1 이상), 다시 켜기 전에 앱이 먼저 물어봐요. Claude Code와 Codex는 명령이 꺼져 있어도 에이전트 폴더에서 자기 규칙에 따라 자기 명령을 실행해요.</p>
+<p>진짜 벽이 필요하면 Linux 서버를 쓰세요. Debian 13에 <code>--system</code>으로 설치하면 에이전트마다 자기 사용자가 생겨요. Ubuntu에서는 에이전트가 <code>orbit</code>라는 사용자 하나를 함께 써요. 서로의 폴더는 보이지만 내 것이나 서버의 것은 보이지 않아요. 아니면 에이전트에게 전용 컴퓨터를 주세요.</p>
+<nav class="langs" aria-label="다른 언어"><a href="/docs/computers" hreflang="en" lang="en">English</a><a href="/pt/docs/computers" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/computers" hreflang="es" lang="es">Español</a><a href="/fr/docs/computers" hreflang="fr" lang="fr">Français</a><a href="/de/docs/computers" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/computers" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/computers" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/computers" hreflang="ja" lang="ja">日本語</a><a href="/zh/docs/computers" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/computers" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/computers" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/computers" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/computers" hreflang="ru" lang="ru">Русский</a></nav>
+</main>
+</body>
+</html>

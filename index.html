@@ -1391,6 +1391,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
     <p class="invite__fine">Already have an invitation? <a href="https://app.orbitteam.io/login">Sign in</a>. We email you only about your access, and you can leave the list any time.</p>
   </form>
 </dialog>
+<script src="agent-engine.js"></script>
 <script>
 (function () {
   "use strict";
@@ -1419,198 +1420,56 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
   }
   function glowDot(c, x, y, r, core, halo) { c.fillStyle = halo; circ(c, x, y, r * 2.4); c.fill(); c.fillStyle = core; circ(c, x, y, r); c.fill(); }
 
-  /* ---------- the six agents: each its own world ---------- */
+  /* ---------- the six agents: each its own world, drawn by the app's own engine (agent-engine.js) ---------- */
+  var OE = window.OrbitEngine;
   var AG = {
-    /* Argo: an ocean world with continents and clouds, a double ring and a moon that rides it. */
-    argo: { c: "#2f6bff", seed: 1, eyes: "pill",
-      surface: function (c, r, t) {
-        var L = [[0, -0.25, 0.34, 0.22], [0.7, 0.18, 0.2, 0.3], [2.1, 0.32, 0.4, 0.2], [3.4, -0.42, 0.3, 0.18], [4.4, 0.12, 0.26, 0.28], [5.3, -0.12, 0.18, 0.14]], i;
-        for (i = 0; i < L.length; i++) feat(c, r, t * 0.25, L[i][0], L[i][1], L[i][2], L[i][3], "rgba(98,230,168,.62)");
-        var C = [[0.8, -0.58, 0.5, 0.06], [2.6, 0.52, 0.45, 0.05], [4.2, -0.08, 0.4, 0.05], [5.5, 0.64, 0.3, 0.05], [1.7, 0.22, 0.3, 0.04]];
-        for (i = 0; i < C.length; i++) feat(c, r, t * 0.42, C[i][0], C[i][1], C[i][2], C[i][3], "rgba(255,255,255,.5)");
-        c.save(); c.rotate(-0.38); c.beginPath(); c.ellipse(0, r * 0.12, r * 1.72, r * 0.46, 0, 0, Math.PI); c.strokeStyle = "rgba(2,6,34,.3)"; c.lineWidth = r * 0.17; c.stroke(); c.restore();
-      },
-      extras: function (c, r, t, o, front) {
-        ringHalf(c, r * 1.72, r * 0.46, -0.38, front, front ? "rgba(214,227,255,.92)" : "rgba(214,227,255,.32)", Math.max(1, r * 0.1));
-        ringHalf(c, r * 1.42, r * 0.36, -0.38, front, front ? "rgba(140,176,255,.8)" : "rgba(140,176,255,.25)", Math.max(1, r * 0.055));
-        if (r >= 14) ringHalf(c, r * 1.93, r * 0.517, -0.38, front, "rgba(190,210,255," + (front ? 0.42 : 0.15) + ")", Math.max(0.6, r * 0.022));
-        var p = onOrbit(r * 1.72, r * 0.46, -0.38, t * (o.busy ? 2.6 : 0.9) + 1);
-        if (p.front === front) glowDot(c, p.x, p.y, r * 0.12, "#ffffff", "rgba(190,210,255,.28)");
-      } },
-    /* Vega: a gas giant in violet bands, two crossed rings with sparks on them, an aurora over its pole. */
-    vega: { c: "#8b6cff", seed: 2, eyes: "round",
-      surface: function (c, r, t) {
-        for (var i = 0; i < 6; i++) {
-          var y = (-0.78 + i * 0.3) * r + Math.sin(t * 0.7 + i * 1.3) * r * 0.035, h = r * 0.15, b = r * 0.1;
-          c.fillStyle = i % 2 ? "rgba(214,200,255,.4)" : "rgba(44,20,120,.42)";
-          c.beginPath(); c.moveTo(-r, y + b); c.quadraticCurveTo(0, y - b, r, y + b); c.lineTo(r, y + h + b); c.quadraticCurveTo(0, y + h - b, -r, y + h + b); c.closePath(); c.fill();
-        }
-        feat(c, r, t * 0.5, 1, 0.34, 0.22, 0.1, "rgba(255,214,255,.6)"); feat(c, r, t * 0.5, 4, -0.3, 0.16, 0.07, "rgba(255,214,255,.5)");
-      },
-      extras: function (c, r, t, o, front) {
-        var sp = o.busy ? 2 : 1;
-        ringHalf(c, r * 1.58, r * 0.3, 0.62, front, front ? "rgba(220,210,255,.9)" : "rgba(220,210,255,.3)", Math.max(1, r * 0.05));
-        ringHalf(c, r * 1.58, r * 0.3, -0.62, front, front ? "rgba(220,210,255,.9)" : "rgba(220,210,255,.3)", Math.max(1, r * 0.05));
-        var a = onOrbit(r * 1.58, r * 0.3, 0.62, t * 1.6 * sp), b = onOrbit(r * 1.58, r * 0.3, -0.62, -t * 1.25 * sp + 2);
-        if (a.front === front) glowDot(c, a.x, a.y, r * 0.08, "#ffffff", "rgba(214,200,255,.4)");
-        if (b.front === front) glowDot(c, b.x, b.y, r * 0.08, "#ffe6ff", "rgba(255,170,255,.4)");
-        if (front) for (var i = 0; i < 3; i++) {
-          c.beginPath(); c.arc(0, 0, r * (1.13 + i * 0.11), -Math.PI * 0.8, -Math.PI * 0.2);
-          c.strokeStyle = "rgba(125,255,207," + ((0.2 + 0.2 * Math.sin(t * 2.2 + i * 1.3)) * (1 - i * 0.25)).toFixed(3) + ")"; c.lineWidth = Math.max(1, r * 0.06); c.lineCap = "round"; c.stroke(); c.lineCap = "butt";
-        }
-      } },
-    /* Lyra: an ice world with polar caps and a sheen that crosses it, a belt of ice around it, glints in the dark. */
-    lyra: { c: "#17b9a6", seed: 3, eyes: "arc",
-      surface: function (c, r, t) {
-        c.fillStyle = "rgba(255,255,255,.92)"; c.beginPath(); c.ellipse(0, -r * 0.98, r * 0.72, r * 0.36, 0, 0, TAU); c.fill();
-        c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.ellipse(0, r * 1.02, r * 0.5, r * 0.22, 0, 0, TAU); c.fill();
-        var L = [[0.3, 0.1, 0.34, 0.025], [1.5, -0.2, 0.28, 0.022], [2.8, 0.36, 0.3, 0.025], [4, -0.05, 0.36, 0.022], [5.2, 0.28, 0.24, 0.02], [0.9, 0.5, 0.2, 0.02]];
-        for (var i = 0; i < L.length; i++) feat(c, r, t * 0.22, L[i][0], L[i][1], L[i][2], L[i][3], "rgba(255,255,255,.55)");
-        var k = ((t * 0.22) % 1) * 3.4 - 1.2; c.save(); c.rotate(-0.5); c.fillStyle = "rgba(255,255,255,.2)"; c.fillRect(k * r, -r * 1.5, r * 0.22, r * 3); c.restore();
-      },
-      extras: function (c, r, t, o, front) {
-        var sp = o.busy ? 1.1 : 0.4;
-        for (var i = 0; i < 16; i++) {
-          var p = onOrbit(r * 1.62, r * 0.4, -0.2, i * TAU / 16 + t * sp);
-          if (p.front !== front) continue;
-          c.fillStyle = "rgba(226,255,250," + (front ? 0.95 : 0.4) + ")"; circ(c, p.x, p.y, r * (i % 3 === 0 ? 0.075 : 0.042)); c.fill();
-        }
-        if (!front) return;
-        var G = [[-1.3, -0.95], [1.32, -0.6], [1.08, 1.02]];
-        for (var j = 0; j < 3; j++) {
-          var s = r * 0.2 * Math.max(0, Math.sin(t * 1.7 + j * 2.1)), x = G[j][0] * r, y = G[j][1] * r; if (s < 0.4) continue;
-          c.fillStyle = "#ffffff"; c.beginPath(); c.moveTo(x, y - s); c.quadraticCurveTo(x, y, x + s, y); c.quadraticCurveTo(x, y, x, y + s); c.quadraticCurveTo(x, y, x - s, y); c.quadraticCurveTo(x, y, x, y - s); c.fill();
-        }
-      } },
-    /* Orion: a banded giant whose stripes slide at their own speeds, a storm that comes around, two moons. */
-    orion: { c: "#f0a23a", seed: 4, eyes: "brow",
-      surface: function (c, r, t) {
-        var B = ["#ffe2a8", "#f0a23a", "#c9772a", "#ffd28a", "#e38f2f", "#b8641f", "#f6c26e"], h = (2 * r) / 7;
-        for (var i = 0; i < 7; i++) {
-          var y = -r + i * h; c.fillStyle = al(B[i], 0.8); c.beginPath(); c.moveTo(-r, y + h + 1);
-          for (var x = -r; x <= r + 0.5; x += r / 5) c.lineTo(x, y + Math.sin((x / r) * 3 + t * (0.5 + i * 0.22) + i) * r * 0.04);
-          c.lineTo(r, y + h + 1); c.closePath(); c.fill();
-        }
-        feat(c, r, t * 0.3, 1, 0.34, 0.27, 0.15, "rgba(168,74,30,.92)"); feat(c, r, t * 0.3, 1, 0.34, 0.16, 0.08, "rgba(232,150,84,.95)");
-      },
-      extras: function (c, r, t, o, front) {
-        var sp = o.busy ? 2 : 1;
-        ringHalf(c, r * 1.5, r * 0.42, -0.25, front, "rgba(255,226,168," + (front ? 0.26 : 0.1) + ")", 1);
-        ringHalf(c, r * 1.86, r * 0.62, 0.32, front, "rgba(255,226,168," + (front ? 0.2 : 0.08) + ")", 1);
-        var a = onOrbit(r * 1.5, r * 0.42, -0.25, t * sp), b = onOrbit(r * 1.86, r * 0.62, 0.32, -t * 0.6 * sp + 1.5);
-        if (a.front === front) { c.fillStyle = "#ffe9c2"; circ(c, a.x, a.y, r * 0.16); c.fill(); c.fillStyle = "rgba(90,40,0,.3)"; circ(c, a.x + r * 0.05, a.y + r * 0.05, r * 0.11); c.fill(); }
-        if (b.front === front) { c.fillStyle = "#d98a3a"; circ(c, b.x, b.y, r * 0.11); c.fill(); }
-      } },
-    /* Cosmo: a quiet cratered moon, half asleep, with a little probe on a dashed orbit blinking as it goes. */
-    cosmo: { c: "#9a9892", seed: 5, eyes: "sleepy",
-      surface: function (c, r, t) {
-        var K = [[0.2, -0.4, 0.2], [1.1, 0.4, 0.26], [2.2, -0.1, 0.15], [3.1, 0.5, 0.2], [3.9, -0.5, 0.24], [4.9, 0.1, 0.17], [5.7, -0.2, 0.12], [0.8, 0.72, 0.12]];
-        for (var i = 0; i < K.length; i++) {
-          feat(c, r, t * 0.14, K[i][0], K[i][1], K[i][2], K[i][2] * 0.92, "rgba(40,40,44,.5)");
-          feat(c, r, t * 0.14, K[i][0] + 0.03, K[i][1] + 0.03, K[i][2] * 0.74, K[i][2] * 0.68, "rgba(120,119,115,.75)");
-        }
-      },
-      extras: function (c, r, t, o, front) {
-        c.setLineDash([r * 0.09, r * 0.13]); ringHalf(c, r * 1.62, r * 0.5, -0.42, front, "rgba(255,255,255," + (front ? 0.3 : 0.13) + ")", 1); c.setLineDash([]);
-        var p = onOrbit(r * 1.62, r * 0.5, -0.42, t * (o.busy ? 1.6 : 0.75) + 0.5); if (p.front !== front) return;
-        c.save(); c.translate(p.x, p.y); c.rotate(-0.2);
-        c.fillStyle = "#6f9dff"; c.fillRect(-r * 0.3, -r * 0.05, r * 0.17, r * 0.1); c.fillRect(r * 0.13, -r * 0.05, r * 0.17, r * 0.1);
-        c.fillStyle = "#e6e3dc"; rr(c, -r * 0.1, -r * 0.085, r * 0.2, r * 0.17, r * 0.04); c.fill();
-        if (Math.sin(t * 5) > 0) { c.fillStyle = "#9dffce"; circ(c, 0, -r * 0.13, Math.max(0.6, r * 0.035)); c.fill(); }
-        c.restore();
-      } },
-    /* Nova: a young star. Flares breathe around it, its surface boils, and sparks leave it. */
-    nova: { c: "#ff5e7e", seed: 6, eyes: "sparkle", star: true,
-      surface: function (c, r, t) {
-        var g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, "rgba(255,236,170," + (0.5 + 0.2 * Math.sin(t * 2.4)).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,236,170,0)");
-        c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r);
-        for (var i = 0; i < 9; i++) feat(c, r, t * 0.55, i * 0.7, Math.sin(i * 2.3) * 0.6, 0.12 + (i % 3) * 0.03, 0.08, "rgba(255,218,160,.5)");
-      },
-      extras: function (c, r, t, o, front) {
-        var i, a;
-        if (!front) {
-          for (i = 0; i < 12; i++) {
-            a = i * TAU / 12 + t * 0.12; var n = 0.5 + 0.5 * Math.sin(t * 2.1 + i * 1.7) * Math.sin(t * 1.3 + i * 0.6), len = r * (0.26 + 0.3 * n) * (o.busy ? 1.25 : 1);
-            c.fillStyle = "rgba(255,170,130," + (0.45 + 0.35 * n).toFixed(3) + ")"; c.beginPath();
-            c.moveTo(Math.cos(a - 0.17) * r * 0.94, Math.sin(a - 0.17) * r * 0.94); c.lineTo(Math.cos(a) * (r + len), Math.sin(a) * (r + len)); c.lineTo(Math.cos(a + 0.17) * r * 0.94, Math.sin(a + 0.17) * r * 0.94); c.closePath(); c.fill();
-          }
-          return;
-        }
-        for (i = 0; i < 5; i++) {
-          var p = (t * 0.4 + i * 0.2) % 1; a = i * 1.37 + 0.4;
-          c.fillStyle = "rgba(255,214,170," + (0.9 * (1 - p)).toFixed(3) + ")"; circ(c, Math.cos(a) * r * (1.1 + p * 0.85), Math.sin(a) * r * (1.1 + p * 0.85), Math.max(0.5, r * 0.055 * (1 - p * 0.5))); c.fill();
-        }
-      } }
+    argo: { color: "sky", world: "ring", eyes: "round", seed: 1 },
+    vega: { color: "violet", world: "bands", eyes: "dots", seed: 2 },
+    lyra: { color: "teal", world: "ice", eyes: "happy", seed: 3, thinks: true },
+    orion: { color: "amber", world: "giant", eyes: "wide", seed: 4 },
+    cosmo: { color: "graphite", world: "moon", eyes: "round", seed: 5 },
+    nova: { color: "rose", world: "twin", eyes: "happy", seed: 6 }
   };
-
-  function drawEyes(c, style, r, t, seed, look, detail) {
-    var ph = (t + seed * 1.37) % (3.4 + (seed % 3) * 0.8), blink = ph < 0.14 ? Math.max(0.1, Math.abs(ph - 0.07) / 0.07) : 1;
-    var lx = look[0] * r * 0.1, ly = look[1] * r * 0.08, ex = r * 0.3, ey = -r * 0.04 + ly, ink = "#0b0c12";
-    for (var side = -1; side <= 1; side += 2) {
-      var x = side * ex + lx; c.fillStyle = ink; c.strokeStyle = ink; c.lineCap = "round";
-      if (style === "pill") {
-        rr(c, x - r * 0.08, ey - r * 0.17 * blink, r * 0.16, r * 0.34 * blink, r * 0.08); c.fill();
-        if (detail && blink > 0.6) { c.fillStyle = "#fff"; circ(c, x + r * 0.02, ey - r * 0.08, r * 0.04); c.fill(); }
-      } else if (style === "round") {
-        c.beginPath(); c.ellipse(x, ey, r * 0.15, r * 0.15 * blink, 0, 0, TAU); c.fill();
-        if (detail && blink > 0.6) { c.fillStyle = "#fff"; circ(c, x + r * 0.05, ey - r * 0.06, r * 0.05); c.fill(); }
-      } else if (style === "arc") {
-        c.lineWidth = Math.max(1, r * 0.08); c.beginPath();
-        if (blink < 0.6) { c.moveTo(x - r * 0.12, ey + r * 0.02); c.lineTo(x + r * 0.12, ey + r * 0.02); } else c.arc(x, ey + r * 0.07, r * 0.13, Math.PI * 1.12, Math.PI * 1.88);
-        c.stroke();
-      } else if (style === "brow") {
-        rr(c, x - r * 0.075, ey - r * 0.13 * blink, r * 0.15, r * 0.28 * blink, r * 0.075); c.fill();
-        c.lineWidth = Math.max(1, r * 0.06); c.beginPath(); c.moveTo(x - side * r * 0.12, ey - r * 0.25); c.lineTo(x + side * r * 0.12, ey - r * 0.34); c.stroke();
-        if (detail && blink > 0.6) { c.fillStyle = "#fff"; circ(c, x + r * 0.02, ey - r * 0.06, r * 0.035); c.fill(); }
-      } else if (style === "sleepy") {
-        var open = 0.5 + 0.5 * Math.max(0, Math.sin(t * 0.5 + 1)); c.beginPath(); c.ellipse(x, ey + r * 0.02, r * 0.14, r * 0.14 * open * blink, 0, 0, Math.PI); c.closePath(); c.fill();
-        c.lineWidth = Math.max(1, r * 0.05); c.beginPath(); c.moveTo(x - r * 0.16, ey + r * 0.02); c.lineTo(x + r * 0.16, ey + r * 0.02); c.stroke();
-      } else {
-        c.beginPath(); c.ellipse(x, ey, r * 0.16, r * 0.18 * blink, 0, 0, TAU); c.fill();
-        if (blink > 0.6) { c.fillStyle = "#fff"; circ(c, x + r * 0.05, ey - r * 0.07, r * 0.055); c.fill(); if (detail) { circ(c, x - r * 0.05, ey + r * 0.07, r * 0.028); c.fill(); } }
-      }
-    }
-    c.lineCap = "butt";
-  }
+  Object.keys(AG).forEach(function (k) { AG[k].c = OE ? OE.gradientOf(AG[k].color)[0] : "#8899ff"; });
 
   function toward(hex, k) { var x = rgb(hex); return [Math.round(x[0] + (255 - x[0]) * k), Math.round(x[1] + (255 - x[1]) * k), Math.round(x[2] + (255 - x[2]) * k)]; }
   function ca(v, a) { return "rgba(" + v[0] + "," + v[1] + "," + v[2] + "," + Math.max(0, Math.min(1, a)).toFixed(3) + ")"; }
 
-  /* One agent at (x, y), body radius r. Options: look [dx, dy] in -1..1, busy, ping (it waits on a person), dim.
-     One light for all of them, from the upper left: air around the body, a lit limb, a soft and a sharp highlight. */
+  /* What the app's living avatars draw around the planet (its aura.ts and live.ts): a halo of the agent's own colours
+     while it works or waits, three small stars rising while it thinks, a slow bob and spin, and the satellite on its
+     orbit, fast at work and held in front, signal red, while it waits on a person. */
+  var HALO = { idle: 0, waiting: 0.9, thinking: 1.1, writing: 1.25 }, ORBIT_SPEED = { idle: 0.5, thinking: 1.1, writing: 3.2, waiting: 0 };
+  function star4(c, px, py, r) { c.beginPath(); for (var k = 0; k < 8; k++) { var q = k % 2 ? r * 0.38 : r, a = (k * Math.PI) / 4 - Math.PI / 2; c.lineTo(px + Math.cos(a) * q, py + Math.sin(a) * q); } c.closePath(); c.fill(); }
+  function halo(c, x, y, s, A, state) {
+    var k = HALO[state]; if (!k) return;
+    var pair = OE.gradientOf(A.color), R = OE.ACCESSORY_REACH, cx = x + s / 2, cy = y + s / 2, r = s * (0.5 + Math.min(R.left, R.right)) * 0.98;
+    var g = c.createRadialGradient(cx, cy, s * 0.36, cx, cy, r);
+    g.addColorStop(0, al(pair[0], 0.42 * k)); g.addColorStop(0.55, al(pair[1], 0.18 * k)); g.addColorStop(1, al(pair[1], 0));
+    c.fillStyle = g; circ(c, cx, cy, r); c.fill();
+  }
+  function twinkle(c, x, y, s, t) {
+    for (var i = 0; i < 3; i++) { var ph = (t * 1.1 + i / 3) % 1, a = Math.sin(ph * Math.PI); c.fillStyle = al("#dfe8ff", 0.95 * a); star4(c, x + s * (0.62 + 0.13 * i), y - s * (0.02 + 0.18 * ph), s * 0.045 * a); }
+  }
+
+  /* One agent centred on (x, y), body radius r. Options: look [dx, dy] in -1..1 (its head turns there), busy, ping (it
+     waits on a person), dim (on the far side of an orbit). */
   function drawAgent(c, name, x, y, r, t, o) {
-    o = o || {}; var A = AG[name] || AG.cosmo, col = A.c, L = toward(col, 0.62), detail = r >= 9, g;
-    c.save(); c.translate(x, y + (reduced ? 0 : Math.sin(t * 1.3 + A.seed * 1.9) * r * 0.045));
-    g = c.createRadialGradient(0, 0, r * 0.9, 0, 0, r * (A.star ? 2.2 : 1.85));
-    g.addColorStop(0, al(col, A.star ? 0.62 + 0.12 * Math.sin(t * 2.4) : 0.34)); g.addColorStop(0.5, al(col, A.star ? 0.2 : 0.1)); g.addColorStop(1, al(col, 0));
-    c.fillStyle = g; circ(c, 0, 0, r * 2.2); c.fill();
-    A.extras(c, r, t, o, false);
-    g = c.createRadialGradient(-r * 0.07, -r * 0.08, r * 0.93, -r * 0.07, -r * 0.08, r * 1.2);
-    g.addColorStop(0, ca(L, A.star ? 0.75 : 0.55)); g.addColorStop(1, ca(L, 0));
-    c.fillStyle = g; circ(c, 0, 0, r * 1.22); c.fill();
-    c.save(); circ(c, 0, 0, r); c.clip();
-    g = c.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.05, 0, 0, r * 1.08);
-    g.addColorStop(0, mix(col, "#ffffff", 0.55)); g.addColorStop(0.48, col); g.addColorStop(1, mix(col, "#05060a", A.star ? 0.25 : 0.62));
-    c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r);
-    A.surface(c, r, t);
-    if (!A.star) { g = c.createRadialGradient(-r * 0.3, -r * 0.35, r * 0.6, -r * 0.3, -r * 0.35, r * 1.8); g.addColorStop(0, "rgba(3,4,9,0)"); g.addColorStop(1, "rgba(3,4,9,.72)"); c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); }
-    g = c.createRadialGradient(0, 0, r * 0.7, 0, 0, r); g.addColorStop(0, ca(L, 0)); g.addColorStop(0.8, ca(L, 0.09)); g.addColorStop(1, ca(L, A.star ? 0.55 : 0.46));
-    c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r);
-    g = c.createRadialGradient(-r * 0.42, -r * 0.48, 0, -r * 0.42, -r * 0.48, r * 0.6); g.addColorStop(0, "rgba(255,255,255,.44)"); g.addColorStop(1, "rgba(255,255,255,0)");
-    c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r);
-    if (detail) { c.save(); c.translate(-r * 0.43, -r * 0.52); c.rotate(-0.72); c.fillStyle = "rgba(255,255,255,.78)"; c.beginPath(); c.ellipse(0, 0, r * 0.16, r * 0.065, 0, 0, TAU); c.fill(); c.restore(); }
-    c.restore();
-    c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = Math.max(0.75, r * 0.028); c.beginPath(); c.arc(0, 0, r - c.lineWidth / 2, Math.PI * 0.95, Math.PI * 1.65); c.stroke();
-    drawEyes(c, A.eyes, r, t, A.seed, o.look || [0, 0], detail);
-    A.extras(c, r, t, o, true);
-    if (o.ping) {
-      var px = r * 0.92, py = -r * 0.92, ph = (t * 0.55) % 1;
-      g = c.createRadialGradient(px, py, 0, px, py, r * 0.8); g.addColorStop(0, "rgba(229,50,45,.5)"); g.addColorStop(1, "rgba(229,50,45,0)"); c.fillStyle = g; circ(c, px, py, r * 0.8); c.fill();
-      c.strokeStyle = "rgba(229,50,45," + (0.9 * (1 - ph)).toFixed(3) + ")"; c.lineWidth = Math.max(1, r * 0.05); circ(c, px, py, r * (0.24 + ph * 0.6)); c.stroke();
-      g = c.createRadialGradient(px - r * 0.07, py - r * 0.08, 0, px, py, r * 0.24); g.addColorStop(0, "#ffb3ac"); g.addColorStop(0.5, "#f0372f"); g.addColorStop(1, "#b0201c"); c.fillStyle = g; circ(c, px, py, r * 0.22); c.fill();
-    }
-    if (o.dim) { c.fillStyle = "rgba(6,7,10," + o.dim + ")"; circ(c, 0, 0, r * 1.02); c.fill(); }
-    c.restore();
+    o = o || {}; var A = AG[name] || AG.cosmo;
+    if (!OE) { c.fillStyle = A.c; circ(c, x, y, r); c.fill(); return; }
+    var state = o.ping ? "waiting" : o.busy ? (A.thinks ? "thinking" : "writing") : "idle", still = reduced, s = 2 * r;
+    var pose;
+    if (state === "writing") pose = { writing: true, turn: [Math.sin(t * 1.3 + A.seed) * 0.15, 0.1] };
+    else if (state === "waiting") { var w = Math.sin(t * 0.35 + A.seed * 2); pose = OE.idlePose(still ? 0 : t, A.seed, { every: 99, expressions: [] }); pose.expression = undefined; pose.turn = [w > 0.85 ? 0.45 : w < -0.9 ? -0.4 : 0.05, -0.32]; pose.look = [0, -0.12]; }
+    else { pose = OE.idlePose(still ? 0 : t, A.seed, { active: state === "thinking", every: 18 }); if (state === "thinking") pose.expression = undefined; else if (o.look && (o.look[0] || o.look[1])) pose.turn = [o.look[0], o.look[1]]; }
+    var bob = still ? 0 : Math.sin(t * 1.25 + A.seed * 2) * 0.018, left = x - r, top = y - r - bob * s;
+    var sat = state === "waiting"
+      ? { angle: 0.35, color: OE.SATELLITE_COLORS.waiting, ping: still ? 0.5 : (t * 0.8) % 1 }
+      : { angle: still ? 2.3 : A.seed * 1.9 + t * ORBIT_SPEED[state], color: OE.SATELLITE_COLORS.idle, trail: still ? 0 : state === "writing" ? 1.4 : state === "thinking" ? 0.8 : 0 };
+    var big = s >= 24;
+    if (big) halo(c, left, top, s, A, state);
+    OE.drawAgent(c, left, top, s, { color: A.color, eyes: A.eyes, world: A.world, pose: pose, satellite: sat, spin: still ? 0 : Math.sin(t * 0.35 + A.seed) * 0.03 });
+    if (big && !still && state === "thinking") twinkle(c, left, top, s, t + A.seed);
+    if (o.dim) { c.fillStyle = "rgba(6,7,10," + o.dim + ")"; circ(c, x, y, r * 1.02); c.fill(); }
   }
 
   /* The mark: a pearl sphere under one light, a red ring that thickens as it comes forward and casts its shadow and its

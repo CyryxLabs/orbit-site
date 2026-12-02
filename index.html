@@ -408,6 +408,8 @@ thead th:last-child { color: var(--ink); }
 .close .hero__cta { margin-top: 28px; justify-content: center; }
 .close__crew { display: flex; justify-content: center; flex-wrap: wrap; gap: 34px; margin-bottom: 44px; }
 .close__crew .pl { width: 54px; height: 54px; }
+.close p.close__orbis { margin: -22px auto 22px; font-size: 12px; }
+@media (max-width: 540px) { .close p.close__orbis { margin: -12px auto 18px; } .close__orbis span { display: none; } }
 footer { border-top: 1px solid var(--line); padding-block: 44px 56px; color: var(--muted); font-size: 14px; background: rgba(6, 7, 10, 0.6); }
 .foot { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 28px; }
 .foot h4 { margin: 0 0 10px; font: 500 12px var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint); }
@@ -940,7 +942,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
         <span>Web</span><span>macOS</span><span>Windows</span><span>Linux</span><span>iPhone</span><span>Android</span>
       </div>
     </div>
-    <div class="hero__scene" role="img" aria-label="Six agents, each a different planet, in orbit around a workspace. One of them is waiting for a person's approval.">
+    <div class="hero__scene" role="img" aria-label="Six agents, the Orbis, each a different planet with a face, in orbit around a workspace. One of them is waiting for a person's approval.">
       <canvas id="system"></canvas>
     </div>
   </div>
@@ -1349,6 +1351,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
     <div class="close__rings" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap">
       <div class="close__crew" aria-hidden="true" data-rv><span class="pl" data-agent="argo"></span><span class="pl" data-agent="vega"></span><span class="pl" data-agent="lyra"></span><span class="pl" data-agent="orion"></span><span class="pl" data-agent="cosmo"></span><span class="pl" data-agent="nova"></span></div>
+      <p class="mono close__orbis" data-rv>Meet the Orbis<span>, the faces of your agents</span></p>
       <h2 data-rv>Put your team in orbit.</h2>
       <p data-rv>Open a workspace, connect an AI, and give your first agent a job. It takes a few minutes.</p>
       <div class="hero__cta" data-rv>

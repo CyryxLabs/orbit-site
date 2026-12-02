@@ -79,6 +79,11 @@ pre code { padding: 0; background: none; overflow-wrap: normal; }
 <ul><li>あなたのファイルとログイン情報</li><li>ほかのエージェントのフォルダ (ほかのワークスペースのものも含む) と、そのブラウザに残っているログイン</li><li>このコンピューターを接続しているトークン</li><li>Orbit も動かしているコンピューターでは、<code>.orbit</code> にあるそのデータベースとキー</li></ul>
 <p>Orbit はキー、トークン、サインイン情報を指定するコマンドを拒否しますが、それはルールであって壁ではありません。<b>コマンド</b> は最初からオンです。アプリの確認画面で <b>許可</b> を押す前に、またはあとから <b>設定 › このコンピューター › フォルダとツール</b> でオフにできます。そこにはワークスペースごとのスイッチがあり (アプリ 0.8.1 以降)、もう一度オンにする前にアプリが確認します。Claude Code と Codex は、コマンドがオフでも、エージェントのフォルダで、それぞれのルールに従って自分のコマンドを実行します。</p>
 <p>本当の壁が必要なら、Linux サーバーを使ってください。Debian 13 に <code>--system</code> でインストールすると、エージェントごとに専用のユーザーになります。Ubuntu では、エージェントは <code>orbit</code> という1つのユーザーを共有します。お互いのフォルダは見えますが、あなたやサーバーのものは見えません。または、エージェント専用のコンピューターを用意してください。</p>
+<h2 id="browser-services"><a href="#browser-services">ブラウザ経由のサービス</a></h2>
+<p>サービスをつなぐ方法は三つあります。サインインする、APIキーを貼り付ける、またはエージェントがあなたのコンピュータのブラウザでそのサービスのサイトそのものを使う方法です。三つ目は提供元でのアプリ登録もキーも要らないので、X、Instagram、TikTok、LinkedIn などで役立ちます。</p>
+<p><b>設定 › コネクタ</b>でサービスを開き、<b>ブラウザで使う</b>を選びます。ログインを保持するコンピュータと、それを使えるエージェントを選び、サイトに一度サインインします。ブラウザのログインを保持するコンピュータが必要で、該当するものがなければダイアログがそう伝えます。</p>
+<p>エージェントがそこで投稿、返信、送信、購入をする前に、正確なテキストとメディアが表示され、あなたが承認します。読むことや閲覧には何も求められません。</p>
+<p>サイトはアカウントの自動利用を制限することがあります。エージェントは人と同じペースで動き、キャプチャやコードはあなたのところに戻ってきます。</p>
 <nav class="langs" aria-label="ほかの言語"><a href="/docs/computers" hreflang="en" lang="en">English</a><a href="/pt/docs/computers" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/computers" hreflang="es" lang="es">Español</a><a href="/fr/docs/computers" hreflang="fr" lang="fr">Français</a><a href="/de/docs/computers" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/computers" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/computers" hreflang="nl" lang="nl">Nederlands</a><a href="/ko/docs/computers" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/computers" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/computers" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/computers" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/computers" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/computers" hreflang="ru" lang="ru">Русский</a></nav>
 </main>
 </body>

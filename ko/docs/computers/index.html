@@ -79,6 +79,11 @@ pre code { padding: 0; background: none; overflow-wrap: normal; }
 <ul><li>내 파일과 로그인 정보</li><li>다른 워크스페이스의 것을 포함한 다른 에이전트의 폴더와, 그 브라우저에 남아 있는 로그인</li><li>이 컴퓨터를 연결하는 토큰</li><li>Orbit도 실행하는 컴퓨터라면 <code>.orbit</code>에 있는 그 데이터베이스와 키</li></ul>
 <p>Orbit은 키, 토큰, 로그인 정보를 가리키는 명령을 거부하지만, 그건 규칙일 뿐 벽은 아니에요. <b>명령</b>은 처음부터 켜져 있어요. 앱이 물어볼 때 <b>허용</b>을 누르기 전에, 또는 나중에 <b>설정 › 이 컴퓨터 › 폴더와 도구</b>에서 끌 수 있어요. 거기에는 워크스페이스마다 스위치가 있고(앱 0.8.1 이상), 다시 켜기 전에 앱이 먼저 물어봐요. Claude Code와 Codex는 명령이 꺼져 있어도 에이전트 폴더에서 자기 규칙에 따라 자기 명령을 실행해요.</p>
 <p>진짜 벽이 필요하면 Linux 서버를 쓰세요. Debian 13에 <code>--system</code>으로 설치하면 에이전트마다 자기 사용자가 생겨요. Ubuntu에서는 에이전트가 <code>orbit</code>라는 사용자 하나를 함께 써요. 서로의 폴더는 보이지만 내 것이나 서버의 것은 보이지 않아요. 아니면 에이전트에게 전용 컴퓨터를 주세요.</p>
+<h2 id="browser-services"><a href="#browser-services">브라우저를 통한 서비스</a></h2>
+<p>서비스는 세 가지 방법으로 연결됩니다. 직접 로그인하거나, API 키를 붙여넣거나, 에이전트가 내 컴퓨터의 브라우저에서 그 서비스의 사이트를 직접 사용하는 방법입니다. 세 번째 방법은 제공업체의 앱도 키도 필요 없어서 X, Instagram, TikTok, LinkedIn 같은 서비스에 유용합니다.</p>
+<p><b>설정 › 커넥터</b>에서 서비스를 열고 <b>브라우저에서 사용</b>을 선택하세요. 로그인을 보관할 컴퓨터와 그것을 쓸 수 있는 에이전트를 고른 뒤, 사이트에 한 번 로그인하면 됩니다. 브라우저 로그인을 보관하는 컴퓨터가 필요하며, 그런 컴퓨터가 없으면 대화 상자가 알려 줍니다.</p>
+<p>에이전트가 그곳에 게시, 답글, 전송, 구매를 하기 전에 정확한 텍스트와 미디어를 보고 승인합니다. 읽기와 둘러보기는 아무것도 묻지 않습니다.</p>
+<p>사이트가 계정의 자동 사용을 제한할 수 있습니다. 에이전트는 사람의 속도로 움직이며, 캡차나 코드는 나에게 돌아옵니다.</p>
 <nav class="langs" aria-label="다른 언어"><a href="/docs/computers" hreflang="en" lang="en">English</a><a href="/pt/docs/computers" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/computers" hreflang="es" lang="es">Español</a><a href="/fr/docs/computers" hreflang="fr" lang="fr">Français</a><a href="/de/docs/computers" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/computers" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/computers" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/computers" hreflang="ja" lang="ja">日本語</a><a href="/zh/docs/computers" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/computers" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/computers" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/computers" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/computers" hreflang="ru" lang="ru">Русский</a></nav>
 </main>
 </body>

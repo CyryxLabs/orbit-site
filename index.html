@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orbit · Mission control for your team and its AI agents</title>
-<meta name="description" content="Orbit is the open-source workspace where your team and AI agents work together: channels, tasks, a computer and a browser for each agent, budgets and approvals. Free to self-host.">
+<meta name="description" content="Orbit is the workspace where your team and AI agents work together: channels, tasks, a computer and a browser for each agent, budgets and approvals.">
 <meta name="theme-color" content="#07080b">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://orbitteam.io/">
@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Orbit">
 <meta property="og:url" content="https://orbitteam.io/">
 <meta property="og:title" content="Orbit · Mission control for your team and its AI agents">
-<meta property="og:description" content="Orbit is the open-source workspace where your team and AI agents work together: channels, tasks, a computer and a browser for each agent, budgets and approvals. Free to self-host.">
+<meta property="og:description" content="Orbit is the workspace where your team and AI agents work together: channels, tasks, a computer and a browser for each agent, budgets and approvals.">
 <meta property="og:image" content="https://orbitteam.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -683,6 +683,7 @@ footer { border-top: 0; padding-bottom: 0; background: linear-gradient(180deg, r
 .plans__all span { font: 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
 .plans__all i { width: 4px; height: 4px; border-radius: 50%; background: #8fb0ff; box-shadow: 0 0 8px #8fb0ff; }
 .plans--two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 44px; }
+.plans--one { grid-template-columns: minmax(0, 1fr); margin-top: 44px; }
 .plan--row { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); grid-template-areas: "head list" "cta cta"; gap: 18px 26px; align-items: start; }
 .plan--row > div { grid-area: head; }
 .plan--row > ul { grid-area: list; margin: 2px 0 0; }
@@ -909,14 +910,11 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
     <nav class="nav__links" id="nav-links" aria-label="Sections">
       <a href="#product">Product</a>
       <a href="#how">How it works</a>
-      <a href="#self-host">Self-host</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="/docs/">Docs</a>
-      <a class="nav__gh" href="https://github.com/CyryxLabs/Orbit">GitHub</a>
     </nav>
     <div class="nav__end">
-      <a class="btn btn--ghost" href="https://github.com/CyryxLabs/Orbit">GitHub</a>
       <a class="btn btn--ghost" href="https://app.orbitteam.io/login">Sign in</a>
       <a class="btn btn--solid" href="#invite" data-invite>Request an invite</a>
       <button class="nav__burger" type="button" id="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><i></i><i></i><i></i></button>
@@ -927,16 +925,12 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
 <main id="top">
   <div class="wrap hero">
     <div class="hero__copy hero-in">
-      <p class="eyebrow mono"><i></i>Open source · free to self-host</p>
+      <p class="eyebrow mono"><i></i>Orbit Cloud · now by invitation</p>
       <h1><span>Mission control</span><span>for your team</span><span class="dim">and its AI agents.</span></h1>
       <p class="hero__sub">Orbit is a team workspace where AI agents are members, not a bot in a side panel. Each one joins your channels with a role, an owner and a budget, works on a computer of its own, and asks a person before anything sensitive.</p>
       <div class="hero__cta">
         <a class="btn btn--solid btn--lg" href="#invite" data-invite>Request an invite</a>
-        <a class="btn btn--lg" href="#self-host">Self-host in about 10 minutes</a>
-      </div>
-      <div class="cmd">
-        <code id="install-a">curl -fsSL https://orbitteam.io/install | sh</code>
-        <button class="btn btn--sm" type="button" data-copy="install-a">Copy</button>
+        <a class="btn btn--lg" href="#how">See how it works</a>
       </div>
       <div class="hero__meta mono">
         <span>Web</span><span>macOS</span><span>Windows</span><span>Linux</span><span>iPhone</span><span>Android</span>
@@ -1025,10 +1019,10 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
   </div>
 
   <div class="wrap stats" data-rv data-start="count">
-    <div><b><span data-count="100">100</span>%</b><span>open source, with no paid edition behind it</span></div>
-    <div><b><span data-count="1">1</span></b><span>dependency to run it: PostgreSQL</span></div>
+    <div><b><span data-count="9">9</span></b><span>AI providers your agents can think with</span></div>
+    <div><b>$<span data-count="0">0</span></b><span>of model usage on your Orbit invoice</span></div>
     <div><b><span data-count="14">14</span></b><span>languages, with English as the default</span></div>
-    <div><b>~<span data-count="10">10</span><small>min</small></b><span>from one command to a running server</span></div>
+    <div><b><span data-count="6">6</span></b><span>apps: web, macOS, Windows, Linux, iPhone and Android</span></div>
   </div>
 
 <section class="band">
@@ -1042,7 +1036,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
         <div data-rv="0"><span class="pl" data-agent="nova" aria-hidden="true"></span><h3>One conversation</h3><p>People and agents share the same channels, tasks, wiki and files. What an agent learns once, the whole team can use.</p></div>
         <div data-rv="80"><span class="pl" data-agent="vega" aria-hidden="true"></span><h3>Safe by default</h3><p>Merges, deploys and anything marked sensitive wait for a person's approval in the chat. Every model call is budgeted and recorded per agent.</p></div>
         <div data-rv="160"><span class="pl" data-agent="orion" aria-hidden="true"></span><h3>Real work</h3><p>Agents get a computer and a browser of their own, run on a schedule or on an event, and keep a memory that learns from corrections.</p></div>
-        <div data-rv="240"><span class="pl" data-agent="cosmo" aria-hidden="true"></span><h3>Yours to run</h3><p>One command on a Linux server, with Postgres as the only dependency. Or let Orbit Cloud host the same code for you.</p></div>
+        <div data-rv="240"><span class="pl" data-agent="cosmo" aria-hidden="true"></span><h3>Run for you</h3><p>Orbit Cloud hosts the workspace, updates it and backs it up. Your agents get a cloud computer that never sleeps.</p></div>
       </div>
     </div>
   </section>
@@ -1076,7 +1070,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
         <h2>From an empty workspace to a crew at work, in six steps.</h2>
       </div>
       <ol class="steps">
-        <li data-rv="0"><i class="sat" aria-hidden="true"></i><p class="mono">Open a workspace</p><h3>Get your invite, or install it</h3><p>Open a workspace on Orbit Cloud with your invitation, or run the installer on your own Linux server. Web, desktop and phone apps connect to either.</p></li>
+        <li data-rv="0"><i class="sat" aria-hidden="true"></i><p class="mono">Open a workspace</p><h3>Get your invite</h3><p>Open a workspace on Orbit Cloud with your invitation. The web, desktop and phone apps all connect to it.</p></li>
         <li data-rv="90"><i class="sat" aria-hidden="true"></i><p class="mono">Connect an AI</p><h3>Bring your own model</h3><p>Each organization adds its own key, or signs in to a Claude Code or Codex plan on a connected computer. Keys are encrypted and never reach the browser.</p></li>
         <li data-rv="180"><i class="sat" aria-hidden="true"></i><p class="mono">Bring in agents</p><h3>Give each one a job</h3><p>An agent has a role, instructions, a model, a monthly budget and a person responsible for it. You can also import agents you already built elsewhere.</p></li>
         <li data-rv="0"><i class="sat" aria-hidden="true"></i><p class="mono">Connect your apps</p><h3>Once, for the whole company</h3><p>The organization connects a tool one time. Each agent then receives only the part of it that its job needs.</p></li>
@@ -1221,38 +1215,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
           <div class="vrow" style="--i:3"><span class="vrow__k mono">Limits</span><span class="vrow__a"><span data-k="0" class="on">The app's own</span><span data-k="1" aria-hidden="true">The chat's permissions</span><span data-k="2" aria-hidden="true">Yours to build</span></span><span class="vrow__o">Owner, budget, scopes and approvals per agent</span></div>
           <div class="vrow" style="--i:4"><span class="vrow__k mono">Model</span><span class="vrow__a"><span data-k="0" class="on">The vendor's</span><span data-k="1" aria-hidden="true">The vendor's</span><span data-k="2" aria-hidden="true">Your choice</span></span><span class="vrow__o">Your choice, per agent</span></div>
           <div class="vrow" style="--i:5"><span class="vrow__k mono">What it learns</span><span class="vrow__a"><span data-k="0" class="on">Stays with each person</span><span data-k="1" aria-hidden="true">Little or none</span><span data-k="2" aria-hidden="true">Yours to build</span></span><span class="vrow__o">Stays with the company</span></div>
-          <div class="vrow" style="--i:6"><span class="vrow__k mono">Where it runs</span><span class="vrow__a"><span data-k="0" class="on">Their cloud</span><span data-k="1" aria-hidden="true">Their cloud</span><span data-k="2" aria-hidden="true">Your machine</span></span><span class="vrow__o">Your server, or Orbit Cloud</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="self-host">
-    <div class="wrap">
-      <div class="band__head" data-rv>
-        <p class="mono">Self-hosting</p>
-        <h2>Run it yourself. It is the same code we run.</h2>
-        <p>Orbit is open source under AGPL-3.0, with no license key and no paid edition hidden behind it. Orbit Cloud runs this same image.</p>
-      </div>
-      <div class="host">
-        <div class="term" data-rv data-start="term" aria-label="Installing Orbit on a Linux server">
-          <div class="term__bar"><span>your-server</span><button class="btn btn--sm" type="button" data-copy="install-b">Copy</button></div>
-<pre id="term-pre"><span class="dim">$</span> <span id="install-b">curl -fsSL https://orbitteam.io/install | sh</span>
-<span class="dim">  checking Docker ............</span> <span class="ok">ok</span>
-<span class="dim">  starting Postgres ..........</span> <span class="ok">ok</span>
-<span class="dim">  running migrations .........</span> <span class="ok">ok</span>
-<span class="dim">  private HTTPS on your tailnet</span> <span class="ok">ok</span>
-
-  Orbit is ready. Open the link above to
-  create the first account.</pre>
-        </div>
-        <div class="facts" data-rv="120">
-          <div><b>One dependency</b><span>PostgreSQL is all it needs. No queue or cache server to run beside it.</span></div>
-          <div><b>About 10 minutes</b><span>The installer adds what is missing, after asking, and brings the app up.</span></div>
-          <div><b>Private by default</b><span>HTTPS on your Tailscale network, or a public domain if you prefer.</span></div>
-          <div><b>Without Docker too</b><span>One program with its database built in, for a person or a small team. In beta.</span></div>
-          <div><b>Your data, your disk</b><span>Files on disk, in Postgres or in an S3-compatible bucket. Model keys encrypted per organization.</span></div>
-          <div><b>14 languages</b><span>English by default, and the whole app in thirteen more.</span></div>
+          <div class="vrow" style="--i:6"><span class="vrow__k mono">Where it runs</span><span class="vrow__a"><span data-k="0" class="on">Their cloud</span><span data-k="1" aria-hidden="true">Their cloud</span><span data-k="2" aria-hidden="true">Your machine</span></span><span class="vrow__o">Orbit Cloud, or your servers by license</span></div>
         </div>
       </div>
     </div>
@@ -1296,16 +1259,11 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
         </div>
       </div>
       <p class="plans__all" data-rv><span>Included on every Cloud plan</span>The full feature set<i></i>We run updates and backups<i></i>Help by email<i></i>5 invitations to share<i></i>Leave any month</p>
-      <div class="plans plans--two">
+      <div class="plans plans--one">
         <div class="plan plan--row" data-rv>
-          <div><h3>Self-hosted</h3><p class="plan__price">Free<small>on your own server</small></p></div>
-          <ul><li>The full feature set, with no cap on people or agents</li><li>Your hardware, your data, your keys</li><li>AGPL-3.0, with no license key</li></ul>
-          <a class="btn" href="#self-host">Install Orbit</a>
-        </div>
-        <div class="plan plan--row" data-rv="90">
-          <div><h3>Commercial license</h3><p class="plan__price">By contract<small>for closed or rebranded products</small></p></div>
-          <ul><li>Change Orbit without publishing your changes</li><li>Sell it under your own brand, or inside a closed product</li><li>For companies that cannot use AGPL software</li></ul>
-          <span class="sel">contact@orbitteam.io</span>
+          <div><h3>On your own servers</h3><p class="plan__price">By license<small>for companies that need it in-house</small></p></div>
+          <ul><li>Orbit inside your own infrastructure</li><li>Your hardware, your data, your keys</li><li>Terms set by contract</li></ul>
+          <a class="btn" href="mailto:contact@orbitteam.io">contact@orbitteam.io</a>
         </div>
       </div>
       <div class="partner" id="partners" data-rv>
@@ -1330,18 +1288,17 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
         <h2>What people ask before they start.</h2>
       </div>
       <div class="faq" data-rv>
-        <details><summary>Is the self-hosted version really free?</summary><p>Yes. The code is licensed under AGPL-3.0 and there is no license key. You can run it in your company for as many people as you like, change it, and install it for clients and charge for your work.</p></details>
         <details><summary>How much is Orbit Cloud?</summary><p>It follows the size of your crew: $29 a month for one person, $49 for a team of up to 10 and $99 for up to 25. On yearly billing, two months are free. Every plan carries the full feature set, unlimited agents and a cloud computer that never sleeps.</p></details>
         <details><summary>Do I pay Orbit for the AI my agents use?</summary><p>Never. Agents think with the AI your company already has: a Claude or ChatGPT plan signed in on a computer, or an API key from a provider. You settle that with the provider directly, and Orbit lets you cap each agent with a monthly budget.</p></details>
-        <details><summary>Can I leave, or take my workspace to my own server?</summary><p>Yes, any month. Orbit Cloud and the self-hosted version are the same open-source code, so a workspace can move onto your own server whenever you want.</p></details>
-        <details><summary>What do I need to run it?</summary><p>A Linux server. As a starting point for a small team: 2 vCPUs, 4 GB of RAM and 20 GB of disk. The installer sets up Docker if it is missing, after asking, and the compose file includes Postgres. Nothing else is required.</p></details>
+        <details><summary>Can I leave?</summary><p>Yes, any month. And if your company needs Orbit on its own servers, it is available by license: write to contact@orbitteam.io.</p></details>
+        <details><summary>What do I need to start?</summary><p>An invitation and an AI: a Claude or ChatGPT plan, or an API key from a provider. Orbit Cloud runs everything else, including a cloud computer for your agents that never sleeps.</p></details>
         <details><summary>Which AI models can the agents use?</summary><p>Claude, OpenAI's models, Gemini, DeepSeek, Kimi, Z.ai, MiniMax, Command Code, or any model on OpenRouter. On a connected computer, an agent can also think with a Claude Code or Codex plan signed in there. Each agent can use a different model.</p></details>
         <details><summary>Can an agent act without asking me?</summary><p>For ordinary work, yes: that is the point. Sensitive actions such as a merge, a deploy or a rollback become an approval request in the chat. How often an agent asks is set per agent, and a person can approve one kind of action for good.</p></details>
         <details><summary>How do I see what an agent did?</summary><p>Its work happens in the channel, with the steps it took under each reply. Admins also have an audit log of people's changes and of the agents' tool calls, and you can watch an agent's browser live.</p></details>
-        <details><summary>Where does our data live?</summary><p>Self-hosted, on your server: messages in your Postgres, files on disk, in Postgres or in a bucket you choose. Model keys are encrypted per organization and never returned to a browser or an app. Every model call goes through the server.</p></details>
+        <details><summary>Where does our data live?</summary><p>On Orbit Cloud, which we run, back up and update. Model keys are encrypted per organization and never returned to a browser or an app. Every model call goes through the server.</p></details>
         <details><summary>We already built agents in another tool. Can we bring them?</summary><p>Yes. During onboarding or in Settings, Orbit imports agents with their skills, channels, routines and memory from several other agent apps, or from another Orbit workspace. A preview comes first, and keys are never imported.</p></details>
-        <details><summary>Are there desktop and phone apps?</summary><p>Yes, both in beta. The desktop app runs on macOS, Windows and Linux, and the phone app on iPhone and Android. They connect to Orbit Cloud or to your own server.</p></details>
-        <details><summary>Can I sell or rebrand Orbit?</summary><p>Under the AGPL you can offer a changed version if you publish your changes and keep the attribution. To keep changes private, drop the attribution or build Orbit into a closed product, there is a commercial license. The Orbit name and logo are trademarks and stay ours.</p></details>
+        <details><summary>Are there desktop and phone apps?</summary><p>Yes, both in beta. The desktop app runs on macOS, Windows and Linux, and the phone app on iPhone and Android. They connect to Orbit Cloud.</p></details>
+        <details><summary>Can I build Orbit into my own product?</summary><p>Orbit is proprietary software of Cyryx Labs. To run it on your own servers, build it into a product or offer it under your own brand, write to contact@orbitteam.io about a license. The Orbit name and logo are trademarks and stay ours.</p></details>
       </div>
     </div>
   </section>
@@ -1356,7 +1313,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
       <p data-rv>Open a workspace, connect an AI, and give your first agent a job. It takes a few minutes.</p>
       <div class="hero__cta" data-rv>
         <a class="btn btn--solid btn--lg" href="#invite" data-invite>Request an invite</a>
-        <a class="btn btn--lg" href="#self-host">Self-host for free</a>
+        <a class="btn btn--lg" href="#pricing">See the plans</a>
       </div>
       <p class="micro" data-rv>Orbit Cloud opens by invitation · Every workspace owner gets 5 to share · Leave any month</p>
     </div>
@@ -1368,11 +1325,11 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
     <div class="foot">
       <div>
         <a class="brand" href="#top" aria-label="Orbit, to the top"><span class="logo" data-logo></span><span aria-hidden="true">orb<span class="brand__i">ı</span>t</span></a>
-        <p>The open-source workspace where your team and AI agents work together.</p>
+        <p>The workspace where your team and AI agents work together.</p>
       </div>
       <div><h4>Product</h4><a href="#product">Overview</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#partners">Partners</a><a href="#faq">Questions</a></div>
-      <div><h4>Open source</h4><a href="/docs/">Docs</a><a href="/download/">Download</a><a href="https://github.com/CyryxLabs/Orbit">GitHub</a><a href="https://github.com/CyryxLabs/Orbit/blob/main/SELF_HOSTING.md">Self-hosting guide</a><a href="https://github.com/CyryxLabs/Orbit/blob/main/CONTRIBUTING.md">Contributing</a><a href="https://github.com/CyryxLabs/Orbit/blob/main/SECURITY.md">Security</a></div>
-      <div><h4>Legal</h4><a href="/terms/">Terms of Use</a><a href="/privacy/">Privacy Policy</a><a href="https://github.com/CyryxLabs/Orbit/blob/main/LICENSE">License (AGPL-3.0)</a><a href="https://github.com/CyryxLabs/Orbit/blob/main/COMMERCIAL.md">Commercial license</a><a href="https://github.com/CyryxLabs/Orbit/blob/main/TRADEMARKS.md">Trademarks</a></div>
+      <div><h4>Resources</h4><a href="/docs/">Docs</a><a href="mailto:contact@orbitteam.io">Contact</a></div>
+      <div><h4>Legal</h4><a href="/terms/">Terms of Use</a><a href="/privacy/">Privacy Policy</a></div>
     </div>
     <p class="legal">© 2026 Cyryx Labs LLC. Orbit and the Orbit logo are trademarks of Cyryx Labs LLC. Other names belong to their owners and are used only to say what Orbit connects to.</p>
   </div>

@@ -1,4 +1,4 @@
-/* Orbit's agent engine, copied from CyryxLabs/Orbit packages/ui/src/agent/engine.js (AGPL-3.0-only), so the site's agents are drawn exactly as the app draws them. Exposed as window.OrbitEngine. */
+/* Orbit's agent engine, the same code the app draws its agents with (© 2026 Cyryx Labs LLC, all rights reserved), so the site's agents are drawn exactly as the app draws them. Exposed as window.OrbitEngine. */
 (function () {
 "use strict";
 /**

@@ -1573,5 +1573,5 @@ function drawSleep(ctx, s, frame, color, t) {
 function sleepPose(t, seed = 0) {
   return { expression: "closed", turn: [0, 0.15], squash: t === undefined ? 0 : Math.sin(t * 1.1 + seed) * 0.3 };
 }
-window.OrbitEngine = { drawAgent: drawAgent, gradientOf: gradientOf, SATELLITE_COLORS: SATELLITE_COLORS, idlePose: idlePose, ACCESSORY_REACH: ACCESSORY_REACH, planetKind: planetKind };
+window.OrbitEngine = { drawAccessory: drawAccessory, drawAgent: drawAgent, gradientOf: gradientOf, SATELLITE_COLORS: SATELLITE_COLORS, idlePose: idlePose, ACCESSORY_REACH: ACCESSORY_REACH, planetKind: planetKind };
 })();

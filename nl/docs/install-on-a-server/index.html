@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbit op een server installeren · Orbit</title>
-<link rel="canonical" href="https://orbitteam.io/nl/docs/install-on-a-server"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/install-on-a-server"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/install-on-a-server"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/install-on-a-server"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/install-on-a-server"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/install-on-a-server"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/install-on-a-server"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/install-on-a-server"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/install-on-a-server"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/install-on-a-server"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/install-on-a-server"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/install-on-a-server"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/install-on-a-server"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/install-on-a-server"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/install-on-a-server">
+<title>Orbit on your own servers · Orbit</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
@@ -46,65 +46,9 @@ pre code { padding: 0; background: none; overflow-wrap: normal; }
   <a class="cta" href="/#invite">Uitnodiging aanvragen</a>
 </div></header>
 <main>
-<h1>Orbit op een server installeren</h1>
-<p class="summary">Draai Orbit op je eigen server, gratis, voor je hele team. Eén opdracht zet alles klaar.</p>
-<h2 id="choose"><a href="#choose">Welke opzet je kiest</a></h2>
-<ul><li><b>Orbit Cloud</b>: voor elk team, overal bereikbaar. Wij draaien het, werken het bij en maken back-ups. Elke werkruimte krijgt een eigen computer, waarop elke agent een eigen gebruiker is.</li><li><b>Je computer, met de app</b>: voor jou of een klein team, bereikbaar zolang die computer aanstaat. Een Mac mini die aan blijft, werkt goed. Je werkt het bij met één klik en maakt zelf back-ups. Agents draaien als jij op die computer.</li><li><b>Een server</b>: voor een groter team, altijd bereikbaar. Je werkt het bij met drie opdrachten, en het kan elke dag vanzelf een back-up maken. Op Debian 13 is elke agent een eigen gebruiker.</li></ul>
-<p>Van je computer naar een server: <a href="/nl/docs/run-on-your-computer#moving">Verhuizen naar een server</a>. Elk van de drie kan agents uit een andere meenemen met <a href="/nl/docs/import">Je agents meenemen</a>.</p>
-<h2 id="need"><a href="#need">Wat je nodig hebt</a></h2>
-<ul><li>Een server of VPS met 64-bit Linux, op x64 of arm64. Voor een klein team zijn 2 CPU's, 4 GB geheugen en 20 GB schijf een goed begin. Op een Mac of een pc <a href="/nl/docs/run-on-your-computer">draait de app Orbit</a> zonder Docker.</li><li>Docker met Compose. Op Linux zet het installatieprogramma ze erop als ze ontbreken, nadat het heeft gevraagd.</li><li>Een manier om erbij te komen: een gratis Tailscale-account (de standaard, privé, zonder domein en zonder open poort), of een domein dat naar de server wijst, met poort 80 en 443 open.</li></ul>
-<h2 id="install"><a href="#install">Installeren</a></h2>
-<p>Voer op de server uit:</p>
-<pre><code>curl -fsSL https://orbitteam.io/install | sh</code></pre>
-<p>Het installeert wat ontbreekt en stelt dan een paar vragen: hoe mensen erbij komen, e-mail, of deze server ook de computer van je agents is en of het anonieme gebruiksstatistieken stuurt. Enter neemt het voorgestelde antwoord. Het komt in <code>/opt/orbit</code> (<code>~/orbit</code> voor een gebruiker die Docker al kan gebruiken), en de eerste keer downloadt het ongeveer 2 GB.</p>
-<p>Aan het eind toont het het adres van je server en een QR-code voor je telefoon. Het opnieuw uitvoeren kan geen kwaad: je instellingen blijven, en alleen wat ontbreekt wordt aangevuld.</p>
-<p>Met Node.js 18 of nieuwer is <code>npx @cyryx-orbit/setup</code> in een lege map dezelfde installatie. Zonder Node draait die vanuit de image van de app, in de huidige map, en eindigt met de opdrachten die de rest starten:</p>
-<pre><code>docker run --rm -it --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD&quot;:/work -w /work ghcr.io/cyryxlabs/orbit:latest setup</code></pre>
-<h2 id="reach"><a href="#reach">Hoe mensen erbij komen</a></h2>
-<ul><li><b>Tailscale</b>, de standaard: privé HTTPS op <code>https://orbit.&lt;jouw-tailnet&gt;.ts.net</code>, alleen voor apparaten in je Tailscale-netwerk. Zet vóór de installatie MagicDNS en HTTPS aan op <a href="https://console.tailscale.com/admin/dns" rel="noopener">https://console.tailscale.com/admin/dns</a> en maak een auth key op <a href="https://console.tailscale.com/admin/settings/keys" rel="noopener">https://console.tailscale.com/admin/settings/keys</a>, waar de installatie om vraagt.</li><li><b>Een openbaar domein</b>: iedereen op internet kan het openen, bijvoorbeeld op <code>https://chat.example.com</code>. Laat het domein naar de server wijzen en open poort 80 en 443. De installatie haalt het certificaat op en vernieuwt het, en laat je je account maken voordat het domein online gaat.</li><li><b>Alleen deze machine</b>: <code>http://localhost:3000</code>, om het op je eigen computer te proberen.</li></ul>
-<p>Bij Tailscale verlaat de server je netwerk als zijn key verloopt, na 180 dagen. Om hem te houden, open je het menu <b>⋯</b> van de server op <a href="https://console.tailscale.com/admin/machines" rel="noopener">https://console.tailscale.com/admin/machines</a> en kies je <b>Disable Key Expiry</b>.</p>
-<p>Webhooks die routines starten, en AI-apps die vanaf hun eigen servers bellen, hebben een openbaar adres nodig. Bij Tailscale opent Funnel hetzelfde adres voor internet: voeg Funnel toe aan het beleid van je tailnet op <a href="https://console.tailscale.com/admin/acls" rel="noopener">https://console.tailscale.com/admin/acls</a> en zet <code>TAILSCALE_FUNNEL=true</code> in <code>.env</code>, voer daarna <code>docker compose up -d</code> uit.</p>
-<h2 id="owner"><a href="#owner">Je account</a></h2>
-<p>Open het adres van je server en meld je aan: het eerste account wordt de eigenaar. Daarna gaat aanmelden dicht, en mensen komen erbij via een uitnodiging, vanuit <b>Instellingen › Leden en uitnodigingen</b>.</p>
-<p>Bij Tailscale hebben de mensen die je uitnodigt ook je tailnet nodig. Nodig ze eerst uit op <a href="https://console.tailscale.com/admin/users" rel="noopener">https://console.tailscale.com/admin/users</a> en daarna in Orbit.</p>
-<h2 id="email"><a href="#email">E-mail</a></h2>
-<p>Zonder e-mail schrijft Orbit elke e-mail in zijn log in plaats van hem te versturen, dus een uitnodigingslink kun je daar nog kopiëren. Wachtwoord herstellen blijft uit, en een nieuw e-mailadres voor een account geldt meteen, zonder code of link.</p>
-<pre><code>docker compose logs orbit | grep 'email (not sent'</code></pre>
-<p>De installatie neemt je eigen mailserver (SMTP) of een key voor een Resend-compatibele API, zoals MillionSend of Resend. E-mails komen van <code>ping@&lt;domein van je server&gt;</code>, tenzij je een andere afzender kiest, en dat domein moet geverifieerd zijn bij je e-mailprovider. Om het later in te stellen, voer je de installatie opnieuw uit.</p>
-<h2 id="phone"><a href="#phone">Je telefoon</a></h2>
-<ul><li>Bij Tailscale installeer je de Tailscale-app op je telefoon en log je in op dezelfde tailnet.</li><li>Installeer de Orbit-app.</li><li>Scan de QR-code die de installatie toonde, of die in <b>Instellingen › Je account › Openen op je telefoon</b>, die je ook meteen inlogt.</li></ul>
-<h2 id="computers"><a href="#computers">De computers van je agents</a></h2>
-<p>De installatie kan van deze server ook de computer van je agents maken, waar ze opdrachten uitvoeren, een browser gebruiken en hun bestanden bewaren. Ze vraagt het, en stelt ja voor waar de server het goed kan. Op Debian 13 krijgt elke agent een eigen gebruiker, met een scherm. Op Ubuntu delen agents één gebruiker, <code>orbit</code>. Zei je nee, voer de installatie dan opnieuw uit met <code>--computer yes</code>:</p>
-<pre><code>curl -fsSL https://orbitteam.io/install | sh -s -- --computer yes</code></pre>
-<p>Meer computers, zoals een Mac met de Orbit-app of een andere server, koppel je via <b>Instellingen › Apparaten</b>, zoals in <a href="/nl/docs/computers">Je computers en telefoons</a>. Bij Tailscale komen ze eerst in je tailnet.</p>
-<h2 id="backups"><a href="#backups">Back-ups en herstellen</a></h2>
-<p>Je server bestaat uit drie dingen: de database, de geüploade bestanden en <code>ORBIT_SECRET</code> in <code>.env</code>. Bewaar een kopie van <code>.env</code> op een veilige plek, los van de back-ups: zonder het secret zijn de keys in een herstelde database niet te lezen.</p>
-<p>Voor elke dag een back-up maak je een privé bucket op Cloudflare R2 of een andere S3-compatibele opslag, en een key die erin kan lezen, schrijven en verwijderen. Zet ze in <code>.env</code>, met <code>backup</code> in <code>COMPOSE_PROFILES</code> (<code>https,backup</code> met een openbaar domein):</p>
-<pre><code>S3_ENDPOINT=https://&lt;account-id&gt;.r2.cloudflarestorage.com
-S3_ACCESS_KEY_ID=…
-S3_SECRET_ACCESS_KEY=…
-S3_BACKUP_BUCKET=orbit-backups
-COMPOSE_PROFILES=tailscale,backup</code></pre>
-<p>Voer daarna <code>docker compose up -d</code> uit in de installatiemap. De database wordt om 03:00 UTC gedumpt en elke dump blijft 14 dagen. <code>docker compose run --rm backup now</code> maakt er meteen een, en <code>docker compose run --rm backup list</code> toont ze. De dumps bevatten alleen de database: de geüploade bestanden, in het volume <code>files</code>, hebben een eigen kopie nodig, en de volledige handleiding hieronder heeft de opdrachten.</p>
-<p>Om te herstellen haal je een dump op met <code>docker compose run --rm -T backup fetch &lt;naam&gt; &gt; orbit.dump</code> en laad je die in een lege database, met de app gestopt:</p>
-<pre><code>docker compose stop orbit
-docker compose exec -T postgres dropdb -U orbit --force orbit
-docker compose exec -T postgres createdb -U orbit orbit
-docker compose exec -T postgres pg_restore -U orbit -d orbit --exit-on-error &lt; orbit.dump
-docker compose start orbit</code></pre>
-<p>Herstel in de versie die de dump maakte, of in een nieuwere.</p>
-<h2 id="upgrades"><a href="#upgrades">Updates</a></h2>
-<p>Voer in de installatiemap uit:</p>
-<pre><code>curl -fsSLO https://orbitteam.io/install/docker-compose.yml
-docker compose pull
-docker compose up -d</code></pre>
-<p>De database werkt zichzelf bij als de nieuwe versie start. Houd je instellingen in <code>.env</code> en bewerk <code>docker-compose.yml</code> nooit, want elke update vervangt het. Maak een back-up vóór een grote sprong: een database die een nieuwere versie heeft bijgewerkt, opent niet in een oudere.</p>
-<h2 id="data"><a href="#data">Wat het verstuurt</a></h2>
-<p>Eén keer per dag stuurt de server Orbit anonieme gebruiksstatistieken: aantallen zoals mensen, agents, grootte van de machines, gebruikte AI-tokens, hoeveel data de browsers van de agents versturen en ontvangen en hoe snel de apps openen en reageren. Nooit berichten, bestanden, namen of sites. <code>docker compose run --rm orbit telemetry</code> toont precies wat er verstuurd zou worden. De eigenaar zet het uit in <b>Instellingen › Algemeen</b>, of met <code>TELEMETRY=off</code> in <code>.env</code>.</p>
-<p>Foutrapporten gaan nergens heen, tenzij je <code>SENTRY_DSN</code> instelt op een Sentry-compatibele server die je zelf kiest. Een rapport bevat de fout en waar die gebeurde, nooit berichten, e-mails, IP-adressen, cookies of tokens.</p>
-<h2 id="reference"><a href="#reference">De volledige handleiding</a></h2>
-<p>Alle instellingen, een eigen proxy zoals nginx, draaien zonder Docker, een draaiboek voor AI-agents die het zelf installeren en wat je doet als iets misgaat staan in <code>SELF_HOSTING.md</code>, in de repository van Orbit.</p>
-<nav class="langs" aria-label="Andere talen"><a href="/docs/install-on-a-server" hreflang="en" lang="en">English</a><a href="/pt/docs/install-on-a-server" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/install-on-a-server" hreflang="es" lang="es">Español</a><a href="/fr/docs/install-on-a-server" hreflang="fr" lang="fr">Français</a><a href="/de/docs/install-on-a-server" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/install-on-a-server" hreflang="it" lang="it">Italiano</a><a href="/ja/docs/install-on-a-server" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/install-on-a-server" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/install-on-a-server" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/install-on-a-server" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/install-on-a-server" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/install-on-a-server" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/install-on-a-server" hreflang="ru" lang="ru">Русский</a></nav>
+<h1>Orbit on your own servers</h1>
+<p class="summary">This guide comes with a license to run Orbit on your own servers. To ask for one, write to <a href="mailto:contact@orbitteam.io">contact@orbitteam.io</a>.</p>
+
 </main>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pasang Orbit di server · Orbit</title>
-<link rel="canonical" href="https://orbitteam.io/id/docs/install-on-a-server"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/install-on-a-server"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/install-on-a-server"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/install-on-a-server"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/install-on-a-server"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/install-on-a-server"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/install-on-a-server"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/install-on-a-server"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/install-on-a-server"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/install-on-a-server"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/install-on-a-server"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/install-on-a-server"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/install-on-a-server"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/install-on-a-server"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/install-on-a-server">
+<title>Orbit on your own servers · Orbit</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
@@ -46,65 +46,9 @@ pre code { padding: 0; background: none; overflow-wrap: normal; }
   <a class="cta" href="/#invite">Minta undangan</a>
 </div></header>
 <main>
-<h1>Pasang Orbit di server</h1>
-<p class="summary">Jalankan Orbit di servermu sendiri, gratis, untuk seluruh timmu. Satu perintah menyiapkan semuanya.</p>
-<h2 id="choose"><a href="#choose">Pilih cara penyiapan</a></h2>
-<ul><li><b>Orbit Cloud</b>: untuk tim mana pun, bisa diakses dari mana saja. Kami yang menjalankan, memperbarui, dan mencadangkannya. Tiap ruang kerja mendapat komputernya sendiri, dan di sana tiap agen jadi pengguna tersendiri.</li><li><b>Komputermu, dengan aplikasinya</b>: untukmu atau tim kecil, bisa diakses selama komputer itu menyala. Mac mini yang tetap menyala cocok sekali. Kamu memperbaruinya dengan satu klik dan mencadangkannya secara manual. Agen berjalan sebagai kamu di komputer itu.</li><li><b>Server</b>: untuk tim yang lebih besar, menyala terus. Kamu memperbaruinya dengan tiga perintah, dan server bisa mencadangkan dirinya sendiri setiap hari. Di Debian 13, tiap agen jadi pengguna tersendiri.</li></ul>
-<p>Dari komputermu ke server: <a href="/id/docs/run-on-your-computer#moving">Pindah ke server</a>. Semuanya bisa membawa agen dari yang lain dengan <a href="/id/docs/import">Bawa agen-agenmu</a>.</p>
-<h2 id="need"><a href="#need">Yang kamu perlukan</a></h2>
-<ul><li>Server atau VPS dengan Linux 64-bit, di x64 atau arm64. Untuk tim kecil, 2 CPU, memori 4 GB, dan disk 20 GB sudah cukup untuk mulai. Di Mac atau PC, <a href="/id/docs/run-on-your-computer">aplikasinya menjalankan Orbit</a> tanpa Docker.</li><li>Docker dengan Compose. Di Linux, pemasang menambahkannya kalau belum ada, setelah bertanya dulu.</li><li>Cara masuk: akun Tailscale gratis (bawaan, privat, tanpa domain dan tanpa port terbuka), atau domain yang mengarah ke server, dengan port 80 dan 443 terbuka.</li></ul>
-<h2 id="install"><a href="#install">Pasang</a></h2>
-<p>Di server, jalankan:</p>
-<pre><code>curl -fsSL https://orbitteam.io/install | sh</code></pre>
-<p>Pemasang memasang yang belum ada, lalu menanyakan beberapa hal: cara orang masuk, email, apakah server ini juga jadi komputer agenmu, dan apakah mengirim statistik pemakaian anonim. Tekan Enter untuk jawaban yang disarankan. Semuanya dipasang di <code>/opt/orbit</code> (<code>~/orbit</code> untuk pengguna yang sudah bisa memakai Docker), dan pertama kali ia mengunduh sekitar 2 GB.</p>
-<p>Di akhir, ia menampilkan alamat servermu dan kode QR untuk ponselmu. Menjalankannya lagi aman: pengaturanmu tetap, dan hanya yang kurang yang dilengkapi.</p>
-<p>Dengan Node.js 18 atau lebih baru, <code>npx @cyryx-orbit/setup</code> di folder kosong adalah penyiapan yang sama. Tanpa Node, ia berjalan dari image aplikasi, di folder saat ini, dan diakhiri dengan perintah yang menyalakan sisanya:</p>
-<pre><code>docker run --rm -it --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD&quot;:/work -w /work ghcr.io/cyryxlabs/orbit:latest setup</code></pre>
-<h2 id="reach"><a href="#reach">Cara orang masuk</a></h2>
-<ul><li><b>Tailscale</b>, bawaan: HTTPS privat di <code>https://orbit.&lt;tailnet-mu&gt;.ts.net</code>, hanya untuk perangkat di jaringan Tailscale-mu. Sebelum memasang, nyalakan MagicDNS dan HTTPS di <a href="https://console.tailscale.com/admin/dns" rel="noopener">https://console.tailscale.com/admin/dns</a> dan buat kunci akses (auth key) di <a href="https://console.tailscale.com/admin/settings/keys" rel="noopener">https://console.tailscale.com/admin/settings/keys</a> untuk diminta saat penyiapan.</li><li><b>Domain publik</b>: siapa pun di internet bisa membukanya, misalnya di <code>https://chat.example.com</code>. Arahkan domain ke server dan buka port 80 dan 443. Penyiapan mengambil sertifikat dan memperbaruinya, dan memintamu membuat akun sebelum domain aktif.</li><li><b>Hanya mesin ini</b>: <code>http://localhost:3000</code>, untuk mencoba di komputermu sendiri.</li></ul>
-<p>Di Tailscale, server keluar dari jaringanmu saat kuncinya kedaluwarsa, setelah 180 hari. Agar tetap ada, buka menu <b>⋯</b> server di <a href="https://console.tailscale.com/admin/machines" rel="noopener">https://console.tailscale.com/admin/machines</a> dan pilih <b>Disable Key Expiry</b>.</p>
-<p>Webhook yang memulai rutinitas, dan aplikasi AI yang memanggil dari server mereka sendiri, butuh alamat publik. Di Tailscale, Funnel membuka alamat yang sama ke internet: tambahkan Funnel ke kebijakan tailnet-mu di <a href="https://console.tailscale.com/admin/acls" rel="noopener">https://console.tailscale.com/admin/acls</a> dan atur <code>TAILSCALE_FUNNEL=true</code> di <code>.env</code>, lalu jalankan <code>docker compose up -d</code>.</p>
-<h2 id="owner"><a href="#owner">Akunmu</a></h2>
-<p>Buka alamat servermu dan daftar: akun pertama menjadi pemilik. Setelah itu pendaftaran ditutup, dan orang masuk lewat undangan, dari <b>Pengaturan › Anggota dan undangan</b>.</p>
-<p>Di Tailscale, orang yang kamu undang juga perlu masuk ke tailnet-mu. Undang mereka dulu di <a href="https://console.tailscale.com/admin/users" rel="noopener">https://console.tailscale.com/admin/users</a> lalu di Orbit.</p>
-<h2 id="email"><a href="#email">Email</a></h2>
-<p>Tanpa email, Orbit menulis setiap email ke log-nya alih-alih mengirimnya, jadi tautan undangan tetap bisa disalin dari sana. Atur ulang kata sandi tetap mati, dan email baru untuk sebuah akun langsung berlaku, tanpa kode atau tautan.</p>
-<pre><code>docker compose logs orbit | grep 'email (not sent'</code></pre>
-<p>Penyiapan menerima server email milikmu sendiri (SMTP) atau kunci API yang kompatibel dengan Resend, seperti MillionSend atau Resend. Email dikirim dari <code>ping@</code> domain servermu kecuali kamu memilih pengirim lain, dan domain itu harus terverifikasi di penyedia emailmu. Untuk menyiapkannya nanti, jalankan pemasangan lagi.</p>
-<h2 id="phone"><a href="#phone">Ponselmu</a></h2>
-<ul><li>Di Tailscale, pasang aplikasi Tailscale di ponselmu dan masuk ke tailnet yang sama.</li><li>Pasang aplikasi Orbit.</li><li>Pindai kode QR yang ditampilkan penyiapan, atau yang ada di <b>Pengaturan › Akunmu › Buka di ponselmu</b>, yang juga langsung memasukkanmu.</li></ul>
-<h2 id="computers"><a href="#computers">Komputer agen-agenmu</a></h2>
-<p>Penyiapan bisa menjadikan server ini juga komputer agenmu, tempat mereka menjalankan perintah, memakai browser, dan menyimpan file. Ia bertanya, dan menyarankan ya kalau server sanggup. Di Debian 13, setiap agen mendapat pengguna sendiri, dengan layar. Di Ubuntu, agen berbagi satu pengguna, <code>orbit</code>. Kalau kamu menjawab tidak, jalankan pemasangan lagi dengan <code>--computer yes</code>:</p>
-<pre><code>curl -fsSL https://orbitteam.io/install | sh -s -- --computer yes</code></pre>
-<p>Komputer lain, seperti Mac dengan aplikasi Orbit atau server lain, terhubung dari <b>Pengaturan › Perangkat</b>, seperti di <a href="/id/docs/computers">Komputer dan ponselmu</a>. Di Tailscale, komputer itu masuk ke tailnet-mu lebih dulu.</p>
-<h2 id="backups"><a href="#backups">Cadangan dan pemulihan</a></h2>
-<p>Servermu terdiri dari tiga hal: database, file yang diunggah, dan <code>ORBIT_SECRET</code> di <code>.env</code>. Simpan salinan <code>.env</code> di tempat aman, terpisah dari cadangan: tanpa rahasia itu, kunci yang tersimpan di database yang dipulihkan tidak bisa dibaca.</p>
-<p>Untuk cadangan setiap hari, buat bucket privat di Cloudflare R2 atau penyimpanan lain yang kompatibel dengan S3, dan kunci yang bisa membaca, menulis, dan menghapus di sana. Tambahkan ke <code>.env</code>, dengan <code>backup</code> di <code>COMPOSE_PROFILES</code> (<code>https,backup</code> dengan domain publik):</p>
-<pre><code>S3_ENDPOINT=https://&lt;account-id&gt;.r2.cloudflarestorage.com
-S3_ACCESS_KEY_ID=…
-S3_SECRET_ACCESS_KEY=…
-S3_BACKUP_BUCKET=orbit-backups
-COMPOSE_PROFILES=tailscale,backup</code></pre>
-<p>Lalu jalankan <code>docker compose up -d</code> di folder pemasangan. Database dicadangkan pukul 03:00 UTC dan setiap cadangan disimpan 14 hari. <code>docker compose run --rm backup now</code> membuat satu saat itu juga, dan <code>docker compose run --rm backup list</code> menampilkan daftarnya. Cadangan hanya berisi database: file yang diunggah, di volume <code>files</code>, perlu salinan sendiri, dan panduan lengkap di bawah punya perintahnya.</p>
-<p>Untuk memulihkan, ambil cadangan dengan <code>docker compose run --rm -T backup fetch &lt;nama&gt; &gt; orbit.dump</code>, lalu muat ke database kosong saat aplikasi berhenti:</p>
-<pre><code>docker compose stop orbit
-docker compose exec -T postgres dropdb -U orbit --force orbit
-docker compose exec -T postgres createdb -U orbit orbit
-docker compose exec -T postgres pg_restore -U orbit -d orbit --exit-on-error &lt; orbit.dump
-docker compose start orbit</code></pre>
-<p>Pulihkan ke versi yang membuat cadangan itu, atau versi yang lebih baru.</p>
-<h2 id="upgrades"><a href="#upgrades">Pembaruan</a></h2>
-<p>Di folder pemasangan, jalankan:</p>
-<pre><code>curl -fsSLO https://orbitteam.io/install/docker-compose.yml
-docker compose pull
-docker compose up -d</code></pre>
-<p>Database memperbarui dirinya sendiri saat versi baru menyala. Simpan pengaturanmu di <code>.env</code> dan jangan pernah mengubah <code>docker-compose.yml</code>, karena setiap pembaruan menggantinya. Buat cadangan sebelum lompatan besar: database yang diperbarui versi lebih baru tidak bisa dibuka di versi lebih lama.</p>
-<h2 id="data"><a href="#data">Yang dikirim</a></h2>
-<p>Sekali sehari server mengirim statistik pemakaian anonim ke Orbit: hitungan seperti jumlah orang, agen, ukuran mesin, token AI yang dipakai, berapa banyak data yang dikirim dan diterima browser para agen, dan seberapa cepat aplikasi terbuka dan berjalan. Tidak pernah pesan, file, nama, atau situs. <code>docker compose run --rm orbit telemetry</code> menampilkan persis apa yang akan dikirim. Pemilik mematikannya di <b>Pengaturan › Umum</b>, atau dengan <code>TELEMETRY=off</code> di <code>.env</code>.</p>
-<p>Laporan galat tidak dikirim ke mana pun kecuali kamu mengatur <code>SENTRY_DSN</code> ke server yang kompatibel dengan Sentry pilihanmu. Laporan berisi galat dan tempat terjadinya, tidak pernah pesan, email, alamat IP, cookie, atau token.</p>
-<h2 id="reference"><a href="#reference">Panduan lengkap</a></h2>
-<p>Semua pengaturan, proxy milikmu sendiri seperti nginx, menjalankan tanpa Docker, langkah-langkah untuk agen AI yang memasangnya sendiri, dan apa yang dilakukan saat ada yang gagal ada di <code>SELF_HOSTING.md</code>, di repositori Orbit.</p>
-<nav class="langs" aria-label="Bahasa lain"><a href="/docs/install-on-a-server" hreflang="en" lang="en">English</a><a href="/pt/docs/install-on-a-server" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/install-on-a-server" hreflang="es" lang="es">Español</a><a href="/fr/docs/install-on-a-server" hreflang="fr" lang="fr">Français</a><a href="/de/docs/install-on-a-server" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/install-on-a-server" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/install-on-a-server" hreflang="nl" lang="nl">Nederlands</a><a href="/ja/docs/install-on-a-server" hreflang="ja" lang="ja">日本語</a><a href="/ko/docs/install-on-a-server" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/install-on-a-server" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/tr/docs/install-on-a-server" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/install-on-a-server" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/install-on-a-server" hreflang="ru" lang="ru">Русский</a></nav>
+<h1>Orbit on your own servers</h1>
+<p class="summary">This guide comes with a license to run Orbit on your own servers. To ask for one, write to <a href="mailto:contact@orbitteam.io">contact@orbitteam.io</a>.</p>
+
 </main>
 </body>
 </html>

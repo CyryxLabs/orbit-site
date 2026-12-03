@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>自分のコンピューターで Orbit を動かす · Orbit</title>
-<link rel="canonical" href="https://orbitteam.io/ja/docs/run-on-your-computer"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/run-on-your-computer"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/run-on-your-computer"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/run-on-your-computer"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/run-on-your-computer"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/run-on-your-computer"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/run-on-your-computer"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/run-on-your-computer"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/run-on-your-computer"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/run-on-your-computer"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/run-on-your-computer"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/run-on-your-computer"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/run-on-your-computer"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/run-on-your-computer"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/run-on-your-computer">
+<title>Orbit on your own servers · Orbit</title>
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
@@ -46,50 +46,9 @@ pre code { padding: 0; background: none; overflow-wrap: normal; }
   <a class="cta" href="/#invite">招待をリクエスト</a>
 </div></header>
 <main>
-<h1>自分のコンピューターで Orbit を動かす</h1>
-<p class="summary">Orbit アプリは、Orbit そのものを Mac、PC、Linux コンピューターで動かすこともできます。個人や小さなチーム向けです。</p>
-<h2 id="download"><a href="#download">アプリをダウンロード</a></h2>
-<p>Mac、PC、Linux のコンピューター向けに <a href="/download">Orbit アプリをダウンロード</a>して開きます。<b>自分のサーバーで</b> を選び、<b>自分のサーバーで続ける</b> を押してから、<b>このコンピューターでOrbitを動かす</b> を押します。</p>
-<h2 id="how"><a href="#how">動作のしくみ</a></h2>
-<p>アプリの中でデータベースごと動き、すべてをこのコンピューターの1つのフォルダ (ホームフォルダの <code>.orbit</code>) に保存します。ほかにインストールするものはありません。Docker も、データベースの設定も不要です。</p>
-<p>アプリと一緒に起動し、アプリを終了すると止まります。アプリをもう一度開くまで誰も Orbit を使えなくなるため、終了する前に確認が表示されます。アプリを終了せずにしばらく止めるには、時計の横にある Orbit のアイコンをクリックし、そのカードの <b>⋯</b> メニューで <b>停止</b> を選びます。</p>
-<h2 id="who"><a href="#who">向いている使い方</a></h2>
-<p>あなた自身や小さなチーム向けです。つけたままにしておける Mac mini、余っている PC、ノートパソコンが置き場所に向いています。<a href="#keep-on">つけたままにする</a> のとおりに設定してください。Mac や PC で、Docker なしで Orbit を動かせるのがこのアプリです。</p>
-<p>もっと大きなチームなら、<a href="/ja/docs/install-on-a-server#choose">どの方法を選ぶか</a> を見てください。データはあとからサーバーに移せます。</p>
-<h2 id="keep-on"><a href="#keep-on">つけたままにする</a></h2>
-<p>ほかの人も使うコンピューターでは、一度だけ次のように設定してください。<b>設定 › このコンピューター › 概要</b> の <b>いつでも準備OK</b> に、まだ足りないものが、それを直すボタンと一緒に表示されます。</p>
-<ul><li><b>ログイン時に開く</b> は、セットアップのあとに自動でオンになります。</li><li>Mac では <b>システム設定 › ユーザとグループ</b> で <b>自動ログイン</b> をオンにすると、再起動のあとにアプリが開きます。FileVault がオンだと自動ログインはオフになります。</li><li>Mac では <b>システム設定 › エネルギー</b> で <b>停電後に自動的に起動</b> をオンにします。</li><li>サーバーが動いていて <b>スマートフォンやチームメイトからアクセスする</b> がオンの間、Mac はスリープしません。Windows と Linux では、システムの電源設定でスリープをオフにしてください。</li></ul>
-<h2 id="agents"><a href="#agents">エージェントもここで働きます</a></h2>
-<p>エージェントもこのコンピューターで、それぞれ専用のフォルダで働きます。ブラウザを使い、Claude Code や Codex がインストールされていればそれも使えます。</p>
-<p>ここのエージェントはあなたとして動きます。<b>コマンド</b> は最初からオンで、オンのあいだは、このコンピューターを使うすべてのワークスペースのエージェントが、サーバーのデータも含め、このコンピューターのすべてにアクセスできます。<b>設定 › このコンピューター › フォルダとツール</b> でオフにできます。<a href="/ja/docs/computers#reach">エージェントがアクセスできるもの</a> を参照してください。</p>
-<h2 id="another-workspace"><a href="#another-workspace">ほかのワークスペースにも貸す</a></h2>
-<p>ここで動かしているサーバーのワークスペースは、何もしなくてもこのコンピューターを使えます。Orbit Cloud のワークスペースなど、ほかの場所にあるワークスペースにも使わせるには、<b>設定 › このコンピューター › 概要</b> の <b>このコンピューターを使う人</b> のいちばん下にある <b>ワークスペースを追加…</b> か、<b>設定 › このコンピューター › アプリの設定</b> の <b>サーバーを追加…</b> を押します。そのワークスペースにサインインして、アプリに聞かれたら <b>許可</b> を押します。</p>
-<p>ワークスペースごとに、ここに専用のエージェントとフォルダがあります。<b>コマンド</b> はそのワークスペースでも最初からオンです。アプリの確認画面で <b>許可</b> を押す前に、またはあとから <b>設定 › このコンピューター › フォルダとツール</b> でオフにできます。そこにはワークスペースごとのスイッチがあり、もう一度オンにする前にアプリが確認します。</p>
-<h2 id="reach"><a href="#reach">スマートフォンやチームから</a></h2>
-<p><b>スマートフォンやチームメイトからアクセスする</b> をオンにすると、Orbit がデバイス用のプライベートネットワーク Tailscale に参加します。あなたのスマートフォンと招待した人だけが参加でき、ほかの誰も Orbit にはアクセスできません。Tailscale は無料です: <a href="https://tailscale.com/download" rel="noopener">https://tailscale.com/download</a> 。オフのままなら、Orbit はこのコンピューターでしか使えません。</p>
-<p>このコンピューターが Tailscale のポート 443 ですでにほかのものを共有している場合、Orbit は 8443 を使い、アドレスの末尾が <code>:8443</code> になります。</p>
-<h2 id="password"><a href="#password">ほかのデバイスからのサインイン</a></h2>
-<p>オーナーには最初パスワードがありません。このコンピューターではアプリがサインインしてくれます。ほかのコンピューターのブラウザからサインインするには、<b>設定 › アカウント</b> でパスワードを追加してください。追加するまでは <b>設定 › このコンピューター › このコンピューターのサーバー</b> にそのことが表示され、<b>パスワードを追加</b> でそのページが開きます。スマートフォンアプリは、<b>設定 › このコンピューター › このコンピューターのサーバー</b> の <b>スマートフォンで</b> にある QR コードを読み取って接続します。それには <b>スマートフォンやチームメイトからアクセスする</b> をオンにしておく必要があります。</p>
-<p>オーナーが <b>設定 › アカウント</b> でアカウントを削除すると、7 日後に完全に削除され、オーナーしかいなかったワークスペースも一緒に削除されます。それまでは、サインインして <b>アカウントを復元</b> を押すと元に戻せます。削除されたあと、アカウントが 1 つも残っていなければ、アプリがウェルカムウィンドウを開いて新しいオーナーを作ります。ほかの人のアカウントが残っていれば、それぞれ自分のメールアドレスでサインインします。</p>
-<h2 id="updates"><a href="#updates">アップデート</a></h2>
-<p>アプリは自動でアップデートを探します。<b>設定 › このコンピューター › アプリの設定</b> で <b>夜間にアップデートを自動でインストール</b> がオンなら、アプリが開いている間の 3:00 から 5:00 にインストールします。サーバーがここで動いているときは最初からオンです。オフなら <b>更新して再起動</b> を押します。サーバーとすべてのエージェントも一緒に再起動します。先にデータベースがコピーされ、新しいバージョンが 3 分以内に応答しなければ、アプリは自動で前のバージョンとそのデータに戻ります。</p>
-<h2 id="backups"><a href="#backups">バックアップ</a></h2>
-<p><b>設定 › このコンピューター › このコンピューターのサーバー</b> の <b>バックアップ</b> にある <b>毎晩バックアップ</b> がオンなら (アプリ 0.8.1 以降)、アプリは毎晩 3:00 に、データベース、ファイル、<code>.env</code> をホームフォルダの <code>.orbit/backups</code> に保存します。その時間にスリープしていたコンピューターは、起きたときにバックアップします。<b>今すぐバックアップ</b> は同じことをすぐに行います。バックアップのたびにサーバーが少しの間止まり、新しいほうから 2 つが残ります。</p>
-<p><b>コピー先</b> を選ぶと、新しいバックアップを USB ドライブや iCloud Drive などのフォルダにもコピーし、そこにも新しいほうから 2 つが残ります。キーが入っているので、ほかの人には渡さないでください。<b>復元…</b> は Orbit をバックアップの時点に戻します。メッセージ、ファイル、設定もです。1 分ほど止まり、それまでの内容はバックアップフォルダに残ります。</p>
-<h2 id="uninstall"><a href="#uninstall">やり直す・アンインストールする</a></h2>
-<p>Orbit がこのコンピューターに保存するものは、すべてアプリの中ではなくホームフォルダ内のフォルダにあります。そのため、アプリをゴミ箱に入れても何も削除されず、動いている Orbit も止まりません。</p>
-<p>やり直すには、<b>設定 › このコンピューター › このコンピューターのサーバー</b> で <b>消去してやり直す…</b> を押します。このコンピューターの Orbit が止まり、保存されているものはすべてホームフォルダ内の新しいフォルダ (名前は <code>Orbit erased</code> とその日の日付) に移動して、削除するまでそこに残ります。エージェントがこのコンピューターに保存していたもの (ブラウザやサインイン情報など) は <code>.orbit-runner</code> から削除されます。そのワークスペースは、使っている全員が使えなくなります。そのあとアプリのセットアップが開き、新しいオーナーアカウントでセットアップし直します。ホームフォルダの <code>orbit</code> にあるエージェントのファイルは、そのままの場所に残ります。</p>
-<p>あとで元に戻すには、アプリを終了し、新しい <code>.orbit</code> フォルダがあれば別の場所に移してから、<code>Orbit erased</code> フォルダの名前を <code>.orbit</code> に変更し、アプリを開いてこのコンピューターでもう一度セットアップします。ワークスペースとオーナーは元のままで始まります。エージェントがこのコンピューターに保存していたものは戻らないため、エージェントはもう一度サインインする必要があります。</p>
-<p>Orbit をこのコンピューターから完全に取り除くには:</p>
-<ul><li><b>設定 › このコンピューター › アプリの設定</b> で <b>ログイン時に開く</b> をオフにします。</li><li>アプリを終了します。ウィンドウを閉じるだけでは終了しません。Mac では、Dock のアイコンをクリックしてから、画面上部の Orbit メニューで <b>Orbitを終了</b> を選ぶか、⌘Q を押します。Windows と Linux では、時計の横にある Orbit のアイコンをクリックし、<b>Orbitを終了</b> を選びます。<b>Orbitを終了しますか？</b> と聞かれたら、<b>終了</b> を押します。</li><li>アプリを削除します。Mac ではゴミ箱に入れます。Windows と Linux では、ほかのアプリと同じようにアンインストールします。</li><li>ホームフォルダにある次のフォルダを削除します。あなたのデータが入っていて、削除すると元に戻せないので、あとで必要になりそうなら先にほかの場所へバックアップを取っておいてください。<code>.orbit</code> (メッセージ、ファイル、アカウント、設定、バックアップ)、すべての <code>Orbit erased</code> フォルダ、<code>.orbit-runner</code> (エージェントがこのコンピューターに保存しているもの。ブラウザやサインイン情報など)、<code>orbit</code> (エージェントのファイル)。名前がドットで始まるフォルダは隠れています。Mac では、Finder でホームフォルダを開き、⇧⌘. (Shift、Command、ピリオドキー) を押すと表示されます。</li><li>アプリ自体のフォルダを削除します。入っているのはアプリの設定、ウィンドウのサインイン情報、ログだけです。Mac: <code>~/Library</code> の Application Support、Caches、HTTPStorages、Logs、Preferences、WebKit フォルダ内で名前が <code>com.cyryxlabs.orbit.desktop</code> で始まるものすべてと、<code>~/Library/LaunchAgents</code> の <code>Orbit.plist</code>。Windows: <code>%APPDATA%\com.cyryxlabs.orbit.desktop</code> と <code>%LOCALAPPDATA%\com.cyryxlabs.orbit.desktop</code>。Linux: <code>~/.config/com.cyryxlabs.orbit.desktop</code> と <code>~/.local/share/com.cyryxlabs.orbit.desktop</code>。Mac でこれらのフォルダを開くには、Finder で ⇧⌘G を押してパス (<code>~/Library/Caches</code> など) を入力します。</li></ul>
-<h2 id="ai-programs"><a href="#ai-programs">Claude Code と Codex</a></h2>
-<p>アプリは、ログインシェルの <code>PATH</code> と、<code>~/.local/bin</code>、<code>/opt/homebrew/bin</code>、<code>/usr/local/bin</code> などのよく使われるフォルダから Claude Code と Codex を探します。<b>設定 › このコンピューター › フォルダとツール</b> に <b>見つかりません</b> と出たら、インストールするためのコマンドが表示されます。それをターミナルで実行してから、<b>もう一度確認</b> を押してください。</p>
-<h2 id="moving"><a href="#moving">サーバーに移す</a></h2>
-<ul><li>アプリを終了してから、アプリに入っているサーバーでデータベースをダンプします。Mac の場合:</li></ul>
-<pre><code>BUN_BE_BUN=1 /Applications/Orbit.app/Contents/MacOS/orbit-runner \
-  ~/.orbit/app/current/server/native.js db dump --data ~/.orbit --out orbit.sql</code></pre>
-<ul><li><a href="/ja/docs/install-on-a-server">サーバーに Orbit をインストール</a>しますが、まだ起動しないでください。その <code>.env</code> に <code>~/.orbit/.env</code> の <code>ORBIT_SECRET</code> を入れ、データベースだけを起動します: <code>docker compose up -d postgres</code>。</li><li>ダンプを読み込みます: <code>docker compose exec -T postgres psql -U orbit -d orbit -v ON_ERROR_STOP=1 &lt; orbit.sql</code>。</li><li><code>docker compose up -d</code> で起動し、完全なガイドのとおりに <code>~/.orbit/files</code> をコピーして、これまでどおりサインインします。</li></ul>
-<nav class="langs" aria-label="ほかの言語"><a href="/docs/run-on-your-computer" hreflang="en" lang="en">English</a><a href="/pt/docs/run-on-your-computer" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/run-on-your-computer" hreflang="es" lang="es">Español</a><a href="/fr/docs/run-on-your-computer" hreflang="fr" lang="fr">Français</a><a href="/de/docs/run-on-your-computer" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/run-on-your-computer" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/run-on-your-computer" hreflang="nl" lang="nl">Nederlands</a><a href="/ko/docs/run-on-your-computer" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/run-on-your-computer" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/run-on-your-computer" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/run-on-your-computer" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/run-on-your-computer" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/run-on-your-computer" hreflang="ru" lang="ru">Русский</a></nav>
+<h1>Orbit on your own servers</h1>
+<p class="summary">This guide comes with a license to run Orbit on your own servers. To ask for one, write to <a href="mailto:contact@orbitteam.io">contact@orbitteam.io</a>.</p>
+
 </main>
 </body>
 </html>

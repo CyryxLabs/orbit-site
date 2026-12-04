@@ -30,16 +30,16 @@
   function layout() {
     var b = cv.getBoundingClientRect(); W = b.width; H = b.height; if (!W || !H) return;
     DPR = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    var small = W < 640, gap = small ? 64 : 86, r = rng(7), cx = W / 2, cy = H / 2, rows = Math.ceil(H / (gap * 0.86)) + 2, cols = Math.ceil(W / gap) + 2;
-    nodes = [{ x: cx, y: cy, r: small ? 32 : 46, kepler: true, color: "teal", seed: 7, a: 1, dim: 0, busy: 0, wait: 0 }];
+    var small = W < 640, gap = small ? 72 : 104, r = rng(7), cx = W / 2, cy = H / 2, rows = Math.ceil(H / (gap * 0.86)) + 2, cols = Math.ceil(W / gap) + 2;
+    nodes = [{ x: cx, y: cy, r: small ? 40 : 62, kepler: true, color: "teal", seed: 7, a: 1, dim: 0, busy: 0, wait: 0 }];
     for (var j = -1; j < rows; j++) for (var i = -1; i < cols; i++) {
       var x = i * gap + (j % 2 ? gap / 2 : 0) + (r() - 0.5) * gap * 0.5, y = j * gap * 0.86 + (r() - 0.5) * gap * 0.42;
       var dx = (x - cx) / (W / 2), dy = (y - cy) / (H / 2), e = Math.sqrt(dx * dx + dy * dy);
       if (Math.hypot(x - cx, y - cy) < gap * 1.15) continue;
-      var a = Math.max(0, Math.min(1, 1.32 - e * 0.95)); if (a < 0.05) continue;
-      var thing = r() < 0.14, n = { x: x, y: y, a: a, dim: r() < 0.22 ? 0.45 : 0, seed: Math.floor(r() * 1000), busy: 0, wait: 0, ph: r() * TAU };
-      if (thing) { n.thing = pick(r, THINGS); n.r = (small ? 7 : 9) + r() * 5; n.color = pick(r, COLORS); n.world = pick(r, WORLDS); }
-      else { n.r = (small ? 10 : 13) + r() * (small ? 5 : 7) - (n.dim ? 3 : 0); n.color = pick(r, COLORS); n.world = pick(r, WORLDS); n.eyes = pick(r, EYES); if (r() < 0.3) n.acc = pick(r, ACC); }
+      var a = Math.max(0, Math.min(1, 1.55 - e * 0.75)); if (a < 0.12) continue;
+      var thing = r() < 0.1, n = { x: x, y: y, a: a, dim: r() < 0.1 ? 0.45 : 0, seed: Math.floor(r() * 1000), busy: 0, wait: 0, ph: r() * TAU };
+      if (thing) { n.thing = pick(r, THINGS); n.r = (small ? 8 : 11) + r() * 6; n.color = pick(r, COLORS); n.world = pick(r, WORLDS); }
+      else { n.r = (small ? 13 : 18) + r() * (small ? 6 : 9) - (n.dim ? 4 : 0); n.color = pick(r, COLORS); n.world = pick(r, WORLDS); n.eyes = pick(r, EYES); if (r() < 0.3) n.acc = pick(r, ACC); }
       nodes.push(n);
     }
     /* Each one to its nearest neighbours, Kepler to the ring around it. */
@@ -68,7 +68,7 @@
   function send(t) {
     var from = Math.random() < 0.55 ? 0 : Math.floor(1 + Math.random() * (nodes.length - 1));
     if (nodes[from].thing || nodes[from].a < 0.5) from = 0;
-    if (msgs.length > (W < 640 ? 4 : 8)) return;
+    if (msgs.length > (W < 640 ? 6 : 12)) return;
     var p = route(from); if (!p) return;
     var pts = p.map(function (i) { return nodes[i]; }), len = 0, seg = [];
     for (var i = 1; i < pts.length; i++) { var d = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); seg.push(d); len += d; }
@@ -83,10 +83,10 @@
   function mixHex(a, b, k) { var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16); var r = Math.round(((x >> 16) & 255) * (1 - k) + ((y >> 16) & 255) * k), g = Math.round(((x >> 8) & 255) * (1 - k) + ((y >> 8) & 255) * k), bl = Math.round((x & 255) * (1 - k) + (y & 255) * k); return "#" + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1); }
 
   function say(t) {
-    if (bubbles.length >= (W < 640 ? 1 : 2)) return;
+    if (bubbles.length >= (W < 640 ? 2 : 4)) return;
     for (var tries = 0; tries < 20; tries++) {
       var i = Math.floor(1 + Math.random() * (nodes.length - 1)), n = nodes[i];
-      if (n.thing || n.a < 0.7 || n.dim || n.x < 150 || n.x > W - 150 || n.y < 50 || n.y > H - 60) continue;
+      if (n.thing || n.a < 0.7 || n.dim || n.x < 120 || n.x > W - 120 || n.y < 70 || n.y > H - 60) continue;
       if (bubbles.some(function (b) { return Math.abs(b.n.y - n.y) < 60 && Math.abs(b.n.x - n.x) < 260; })) continue;
       var words = SAYS[Math.floor(Math.random() * SAYS.length)];
       if (bubbles.some(function (b) { return b.words === words; })) continue;
@@ -147,7 +147,7 @@
     if (busy || wait) { var g = c.createRadialGradient(x, y, n.r * 0.6, x, y, n.r * 2.1); g.addColorStop(0, al(wait ? "#e5322d" : HUES[n.color], 0.32)); g.addColorStop(1, al(wait ? "#e5322d" : HUES[n.color], 0)); c.fillStyle = g; circ(x, y, n.r * 2.1); c.fill(); }
     OE.drawAgent(c, x - n.r, y - n.r - bob, s, { color: n.color, world: n.world, eyes: n.eyes, pose: pose, satellite: n.acc ? undefined : sat, spin: reduced ? 0 : Math.sin(t * 0.35 + n.ph) * 0.04,
       after: n.acc && OE.drawAccessory ? function (cx, ss, fr) { OE.drawAccessory(cx, ss, n.acc, fr, t, busy); } : undefined });
-    if (busy && !wait && n.r > 11) { /* typing dots */
+    if (busy && !wait && n.r > 14) { /* typing dots */
       for (var d = 0; d < 3; d++) { var on = Math.floor(t * 4) % 3 === d; c.fillStyle = on ? "rgba(244,242,237,.95)" : "rgba(244,242,237,.4)"; circ(x - n.r * 1.25 - 12 + d * 5, y - n.r * 0.95, 1.5); c.fill(); }
     }
   }
@@ -163,14 +163,14 @@
     var bob = reduced ? 0 : Math.sin(t * 1.1) * R * 0.05;
     OE.drawAgent(c, x - R, y - R - bob, R * 2, { color: "teal", eyes: "happy", pose: pose, spin: reduced ? 0 : Math.sin(t * 0.35) * 0.03,
       after: OE.drawAccessory ? function (cx, ss, fr) { OE.drawAccessory(cx, ss, "armilla", fr, t, true); } : undefined });
-    var label = "Kepler", fs = W < 640 ? 11 : 12; c.font = "600 " + fs + "px Geist, system-ui, sans-serif"; var w = c.measureText(label).width + 22, ly = y + R * 1.55;
+    var label = "Kepler", fs = W < 640 ? 12 : 13.5; c.font = "600 " + fs + "px Geist, system-ui, sans-serif"; var w = c.measureText(label).width + 22, ly = y + R * 1.55;
     c.fillStyle = "rgba(10,11,15,.86)"; c.strokeStyle = "rgba(76,208,192,.5)"; c.lineWidth = 1; c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, ly, w, fs + 12, (fs + 12) / 2) : c.rect(x - w / 2, ly, w, fs + 12); c.fill(); c.stroke();
     c.fillStyle = "#eafffb"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(label, x, ly + (fs + 12) / 2 + 0.5); c.textAlign = "left";
   }
 
   function drawBubble(b, t, ox, oy) {
     var k = (t - b.t0) / b.life, a = k < 0.12 ? k / 0.12 : k > 0.85 ? (1 - k) / 0.15 : 1; if (a <= 0) return;
-    var n = b.n, fs = W < 640 ? 12 : 13.5; c.font = "500 " + fs + "px Geist, system-ui, sans-serif";
+    var n = b.n, fs = W < 640 ? 13 : 15; c.font = "500 " + fs + "px Geist, system-ui, sans-serif";
     var w = c.measureText(b.words).width + 26, h = fs + 18, x = Math.max(10, Math.min(W - w - 10, n.x + ox - w / 2)), y = n.y + oy - n.r - h - 14 - (1 - a) * 6;
     c.globalAlpha = a;
     var g = c.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, "rgba(36,38,50,.96)"); g.addColorStop(1, "rgba(14,15,20,.96)"); c.fillStyle = g;
@@ -220,8 +220,8 @@
   function loop(ms) {
     var t = ms / 1000;
     if (vis && W) {
-      if (t > nextMsg) { send(t); nextMsg = t + 0.22 + Math.random() * 0.5; }
-      if (t > nextSay) { say(t); nextSay = t + 0.9 + Math.random() * 1.2; }
+      if (t > nextMsg) { send(t); nextMsg = t + 0.15 + Math.random() * 0.3; }
+      if (t > nextSay) { say(t); nextSay = t + 0.5 + Math.random() * 0.8; }
       draw(t);
     }
     last = t; requestAnimationFrame(loop);

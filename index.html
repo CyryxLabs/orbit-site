@@ -1024,11 +1024,11 @@ html.intro-on .hero-in > *, html.intro-on .hero h1 > span { animation-play-state
 section.band.field { padding-bottom: 0; overflow: hidden; }
 .field__head { margin-inline: auto; text-align: center; }
 .field__head p:last-child { margin-inline: auto; }
-.field__sky { position: relative; height: clamp(560px, 56vw, 780px); margin-top: 8px;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 84%, transparent); }
+.field__sky { position: relative; height: clamp(620px, 62vw, 900px); margin-top: 8px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent); }
 .field__sky::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(42% 46% at 50% 50%, rgba(76, 208, 192, 0.08), transparent 70%), radial-gradient(70% 60% at 50% 55%, rgba(47, 107, 255, 0.07), transparent 75%); }
 .field__sky canvas { position: relative; display: block; width: 100%; height: 100%; }
-@media (max-width: 640px) { .field__sky { height: 540px; } }
+@media (max-width: 640px) { .field__sky { height: 620px; } }
 
 /* ---------- compare: by the ways teams use AI, never by brand ---------- */
 .cmp > li { display: flex; }
@@ -1037,24 +1037,24 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), 0 20px 50px -30px rgba(0, 0, 0, 0.9); transition: transform 380ms var(--out), box-shadow 380ms var(--out); }
 .cmp__card:hover, .cmp__card:focus-visible { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 30px 60px -28px rgba(120, 150, 255, 0.45); }
 .cmp__card:focus-visible { outline: 2px solid #9db6ff; outline-offset: 3px; }
-.cmp__art { position: relative; display: grid; place-items: center; height: 112px; overflow: hidden;
+.cmp__art { position: relative; display: grid; place-items: center; height: 150px; overflow: hidden;
   background: radial-gradient(90% 130% at 12% 10%, var(--g1, transparent), transparent 62%), radial-gradient(90% 120% at 95% 100%, var(--g2, transparent), transparent 60%), var(--g3, #141519);
   background-size: 140% 140%; background-position: 0% 0%; transition: background-position 1.2s var(--out); }
 .cmp__card:hover .cmp__art { background-position: 100% 100%; }
 .cmp__art::after { content: ""; position: absolute; inset: 0; opacity: 0.22; mix-blend-mode: overlay; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E"); }
-.cmp__card--plain .cmp__art { background: radial-gradient(60% 90% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 70%), #121317; }
+.cmp__card--plain .cmp__art { background: radial-gradient(90% 130% at 12% 10%, #ae8cf7, transparent 62%), radial-gradient(90% 120% at 95% 100%, #f58aa6, transparent 60%), #2a1436; background-size: 140% 140%; }
 .cmp__pair { position: relative; z-index: 1; display: flex; align-items: center; }
-.cmp__me, .cmp__it { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #0b0c10; box-shadow: 0 0 0 3px rgba(11, 12, 16, 0.55), 0 10px 24px -8px rgba(0, 0, 0, 0.8); }
-.cmp__me .logo { width: 44px; height: 44px; }
-.cmp__it { margin-left: -12px; color: #f4f2ed; transition: transform 500ms var(--out); }
-.cmp__it svg { width: 24px; height: 24px; }
+.cmp__me, .cmp__it { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #0b0c10; box-shadow: 0 0 0 3px rgba(11, 12, 16, 0.55), 0 10px 24px -8px rgba(0, 0, 0, 0.8); }
+.cmp__me .logo { width: 58px; height: 58px; }
+.cmp__it { margin-left: -14px; color: #f4f2ed; transition: transform 500ms var(--out); }
+.cmp__it svg { width: 30px; height: 30px; }
 .cmp__card:hover .cmp__it { transform: translateX(6px) rotate(-6deg); }
-.cmp__name { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; padding: 14px 18px; font-weight: 600; font-size: 15px; line-height: 1.3; letter-spacing: -0.01em; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.cmp__name { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 68px; padding: 16px 20px; font-weight: 600; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; border-top: 1px solid rgba(255, 255, 255, 0.06); }
 .cmp__name svg { flex: none; width: 16px; height: 16px; color: var(--muted); transition: transform 300ms var(--out), color 300ms; }
 .cmp__card:hover .cmp__name svg { transform: translateX(4px); color: var(--ink); }
 @media (max-width: 1080px) { .cmp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 540px) { .cmp { grid-template-columns: 1fr; gap: 10px; } .cmp__art { height: 92px; } }
+@media (max-width: 540px) { .cmp { grid-template-columns: 1fr; gap: 12px; } .cmp__art { height: 120px; } }
 
 .cmpd { width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 0; border-radius: 22px; color: var(--ink); background: linear-gradient(180deg, rgba(26, 28, 38, 0.98), rgba(10, 11, 15, 0.98));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 120px -20px rgba(0, 0, 0, 0.9), 0 0 80px -30px rgba(120, 150, 255, 0.5); overflow: auto; }

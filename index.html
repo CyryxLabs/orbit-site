@@ -1270,23 +1270,10 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
 .mcsw__b { border: 0; cursor: pointer; padding: 7px 16px; border-radius: 999px; font: 500 13px var(--sans); color: var(--muted); background: transparent; transition: background 200ms, color 200ms; }
 .mcsw__b[aria-selected="true"] { color: #0b0c10; background: #e9ecf5; }
 .mcsw__b:focus-visible { outline: 2px solid #9db8ff; outline-offset: 2px; }
-/* The crew's orbit: one ring around the window, the Orbis riding it behind the glass, seen where they pass its edges. */
-.mcorb { position: absolute; z-index: 0; left: -5%; right: -5%; top: -44px; bottom: 30px; pointer-events: none; }
-.mcorb__ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.mcorb__ring ellipse { fill: none; stroke: rgba(157, 184, 255, 0.28); stroke-width: 1; stroke-dasharray: 3 6; vector-effect: non-scaling-stroke; }
-.mcorb__o { position: absolute; left: 0; top: 0; width: 100%; height: 100%; offset-path: ellipse(49.6% 49.2% at 50% 50%); offset-rotate: 0deg; offset-distance: 0%; animation: mc-orbit 60s linear infinite; animation-delay: var(--d); width: 52px; height: 52px; }
-.mcorb__o .pl { width: 52px; height: 52px; display: block; }
-.mcorb__o--k, .mcorb__o--k .pl { width: 64px; height: 64px; }
-@keyframes mc-orbit { to { offset-distance: 100%; } }
-@supports not (offset-path: ellipse(50% 50% at 50% 50%)) { .mcorb__o { display: none; } }
 @media (max-width: 900px) {
   .mcx { padding-top: 64px; padding-bottom: 40px; }
   .mc--real { aspect-ratio: 780 / 1688; width: min(360px, 86%); margin-inline: auto; border-radius: 34px; box-shadow: 0 0 0 7px #16171d, 0 0 0 8px rgba(255, 255, 255, 0.14), 0 60px 120px -40px rgba(47, 107, 255, 0.6); }
-  .mcorb { left: 0; right: 0; top: -28px; bottom: 40px; }
-  .mcorb__o, .mcorb__o .pl { width: 40px; height: 40px; }
-  .mcorb__o--k, .mcorb__o--k .pl { width: 48px; height: 48px; }
 }
-@media (prefers-reduced-motion: reduce) { .mcorb__o { animation: none; } }
 /* Around the window, Orbit's own instruments: a goal's ring, a go signal, Kepler's word, a fuel gauge, Autopilot's countdown and a fly-by. Round shapes on the crew's orbit, never cards in the corners. */
 .sat { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .sat > div { position: absolute; opacity: 0; transform: scale(0.85); transition: opacity 800ms var(--out), transform 1000ms var(--out); }
@@ -1403,14 +1390,6 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
   <div class="wrap stage" id="product">
     <p class="stage__cap mono" data-rv>The real app, today · a new workspace</p>
     <div class="mcx" id="mcx">
-      <div class="mcorb" aria-hidden="true">
-        <svg class="mcorb__ring" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="50" rx="49.6" ry="49.2"/></svg>
-        <span class="mcorb__o" style="--d: 0s"><span class="pl" data-agent="argo" data-busy></span></span>
-        <span class="mcorb__o" style="--d: -12s"><span class="pl" data-agent="lyra" data-busy></span></span>
-        <span class="mcorb__o" style="--d: -24s"><span class="pl" data-agent="vega"></span></span>
-        <span class="mcorb__o" style="--d: -36s"><span class="pl" data-agent="nova"></span></span>
-        <span class="mcorb__o mcorb__o--k" style="--d: -48s"><span class="pl" data-agent="kepler"></span></span>
-      </div>
       <div class="sat" aria-hidden="true">
         <div class="sat__goal"><svg viewBox="0 0 120 120"><circle class="sat__track" cx="60" cy="60" r="50"/><circle class="sat__fill" cx="60" cy="60" r="50" pathLength="100"/></svg><span class="sat__rider"><span class="pl" data-agent="lyra" data-busy></span></span><b class="sat__num"><span data-count="7">7</span><small>/9</small></b><p class="sat__lbl">Goal<br><em>Launch on Thursday</em></p></div>
         <div class="sat__go"><span class="sat__beacon"><i></i><i></i><span class="pl" data-agent="vega" data-ping></span></span><p><b>Vega needs your go</b><span>Print deposit · $640</span></p></div>

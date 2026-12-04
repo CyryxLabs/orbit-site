@@ -1318,6 +1318,46 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
 }
 .close p.micro { font-size: 11px; max-width: 64ch; line-height: 1.7; color: var(--faint); }
 @media (prefers-reduced-motion: reduce) { .sa .mk, .sa__appr i { animation: none !important; } }
+
+/* The miniature is the real app now: screens of a new demo workspace, captured from today's build. */
+.mcx { max-width: 1200px; }
+.mc--real { position: relative; aspect-ratio: 1440 / 900; max-width: none; background: #05060a; border-radius: 16px; overflow: hidden; }
+.mc__shot { position: absolute; inset: 0; transition: opacity 420ms var(--out); }
+.mc__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.mc__shot--approved, .mc__shot--refused { opacity: 0; }
+.mc--real[data-state="approved"] .mc__shot--approved, .mc--real[data-state="refused"] .mc__shot--refused { opacity: 1; }
+.mc__hit { position: absolute; z-index: 2; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 10px; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.mc__hit:focus-visible { outline: 2px solid #9db8ff; outline-offset: 3px; }
+.mc__hit--go { left: 24.7%; top: 82%; width: 11.05%; height: 3.55%; box-shadow: 0 0 0 0 rgba(157, 184, 255, 0.6); animation: mc-call 2.4s ease-out infinite; }
+.mc__hit--no { left: 36.3%; top: 82%; width: 5.1%; height: 3.55%; }
+.mc__hit--go i { position: absolute; inset: 0; background: rgba(95, 207, 139, 0.45); transform: scaleX(0); transform-origin: left; }
+.mc__hit--go.holding i { transform: scaleX(1); transition: transform 700ms linear; }
+@keyframes mc-call { 0% { box-shadow: 0 0 0 0 rgba(157, 184, 255, 0.55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(157, 184, 255, 0); } }
+.mc--real:not([data-state="waiting"]) .mc__hit, .mc--real:not([data-state="waiting"]) .mc__try { display: none; }
+.mc__try { position: absolute; z-index: 2; left: 34.5%; top: 86.9%; margin: 0; padding: 4px 10px; border-radius: 999px; font: 500 11px/1.4 var(--mono); letter-spacing: 0.04em; color: #0b0c10; background: #c9d8ff; box-shadow: 0 8px 24px -8px rgba(157, 184, 255, 0.8); pointer-events: none; }
+.mc__replay { position: absolute; z-index: 2; right: 16px; bottom: 16px; }
+.mc__shot { z-index: 0; } .mc__hit { z-index: 3; }
+.mcx.refused .fl--t1 { opacity: 0 !important; }
+/* Floating notes sit on the screen's quiet places (the empty top of the chat, the free part of Waiting on you), never on what it shows. */
+@media (min-width: 901px) {
+  .mcx { max-width: 1160px; }
+  .mcx .fl--t2 { display: none; }
+  .mcx .fl--t1 { left: 31%; top: 14%; width: 300px; }
+  .mcx .fl--dm { left: auto; right: -56px; top: 34%; width: 290px; }
+  .mcx .fl--auto { right: -56px; bottom: 9%; }
+  .mcx .fl--tele { left: -64px; top: auto; bottom: -56px; width: 220px; }
+  .mcx .fl--task { left: auto; right: 30%; bottom: -58px; }
+}
+@media (min-width: 901px) and (max-width: 1260px) { .mcx .fl--tele, .mcx .fl--task { display: none; } .mcx .fl--dm, .mcx .fl--auto { right: -12px; } }
+@media (max-width: 900px) {
+  .mc--real { aspect-ratio: 780 / 1568; width: min(380px, 100%); margin-inline: auto; border-radius: 34px; box-shadow: 0 0 0 7px #16171d, 0 0 0 8px rgba(255, 255, 255, 0.14), 0 60px 120px -40px rgba(47, 107, 255, 0.6); }
+  .mc__hit--go { left: 17.9%; top: 77.6%; width: 40.6%; height: 4.1%; }
+  .mc__hit--no { left: 60.5%; top: 77.6%; width: 19%; height: 4.1%; }
+  .mc__try { left: auto; right: 3%; top: 87.6%; white-space: nowrap; font-size: 10px; }
+  .mcx { padding-bottom: 84px; }
+  .mcx .fl--dm { bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .mc__hit--go { animation: none; } }
 </style>
 </head>
 <body>
@@ -1367,74 +1407,16 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
 
   <!-- The product, as a working miniature: the conversation unfolds, then approve or refuse and the window follows. -->
   <div class="wrap stage" id="product">
-    <p class="stage__cap mono" data-rv>The product, in miniature · press Approve</p>
+    <p class="stage__cap mono" data-rv>The real workspace, today · hold to give the go</p>
     <div class="mcx" id="mcx">
-    <div class="mc" data-rv data-start="mc" aria-label="A miniature of Orbit: a channel where an agent asks for approval">
-      <div class="mc__top">
-        <span class="brand"><span class="logo" data-logo></span><span aria-hidden="true">orb<span class="brand__i">ı</span>t</span></span>
-        <span class="mc__org"><span class="mc__orgpl"></span><span><b>Northwind Labs</b><small>Orbit Cloud · 6 people · 5 agents</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-        <span class="mc__cmd"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20 20l-4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Go to, or ask an agent… <kbd>Ctrl K</kbd></span>
-        <span class="mc__me"><span class="face">MC</span><span><b>Maya Chen</b><small><i></i>Online</small></span></span>
-      </div>
-      <div class="mc__body">
-        <div class="mc__side">
-          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg>Overview</span>
-          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5 6.5 5h11L20 13.5V19H4z"/><path d="M4 13.5h4.5l1.2 2h4.6l1.2-2H20"/></svg>Inbox <small id="mc-inbox">1</small></span>
-          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14v9H9.5L6 18v-3H5z"/></svg>Threads</span>
-          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="15" rx="2.5"/><path d="M9 10h6M9 14h4"/></svg>Tasks</span>
-          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6H10l2 2h6.5A1.5 1.5 0 0 1 20 9.5v8A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/></svg>Files</span>
-          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="8.5" ry="3.6" transform="rotate(-20 12 12)"/></svg>Crew</span>
-          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="18" cy="12" r=".8"/></svg>More</span>
-          <span class="mc__label">Favorites</span>
-          <span class="mc__row mc__row--ag"><span class="pl" data-agent="argo" data-busy></span><span><b>Argo <em>Engineering</em></b><small id="mc-argo">working</small></span></span>
-          <span class="mc__row mc__row--ag"><span class="pl" data-agent="vega"></span><span><b>Vega <em>Finance</em></b><small>Closing November</small></span></span>
-          <span class="mc__row mc__row--ag"><span class="pl" data-agent="lyra" data-busy></span><span><b>Lyra <em>Research</em></b><small>Reading 14 reviews</small></span></span>
-          <span class="mc__label">Channels</span>
-          <span class="mc__row" data-on><svg class="mc__ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-24 12 12)"/></svg>engineering</span>
-          <span class="mc__row"><svg class="mc__ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-24 12 12)"/></svg>growth</span>
-          <span class="mc__label">Direct messages</span>
-          <span class="mc__row mc__row--ag"><span class="pl" data-agent="kepler"></span><span><b>Kepler <em>your navigator</em></b><small>Your day's summary is ready</small></span></span>
-        </div>
-        <div class="mc__chat">
-          <div class="mc__chathead"><svg class="mc__ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-24 12 12)"/></svg>engineering <span>Code, errors and deploys</span><i class="mc__heads" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14v9H9.5L6 18v-3H5z"/></svg><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 6.5a3 3 0 0 1 0 5.6M18 14.8c1.4.6 2.3 1.9 2.6 4.2"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></i></div>
-          <div class="mc__msgs" id="mc-msgs">
-            <div class="mc__day" aria-hidden="true"><span>Today</span></div>
-            <div class="msg" id="mc-m1">
-              <span class="face">MC</span>
-              <div><b>Maya Chen</b><time>10:42</time>
-                <p><span class="at">@Argo</span> checkout errors jumped after the last deploy. Was it ours?</p></div>
-            </div>
-            <div class="msg" id="mc-typing" hidden>
-              <span class="pl" data-agent="argo" data-busy></span>
-              <div><b>Argo</b><div class="typing" aria-label="Argo is writing"><i></i><i></i><i></i></div></div>
-            </div>
-            <div class="msg" id="mc-m2">
-              <span class="pl" data-agent="argo"></span>
-              <div><b>Argo</b><span class="mc__tag">Engineering</span><time>10:43</time>
-                <p>Yes. The errors start two minutes after pull request #482 went out, in the payment retry path. Rolling back restores the previous build while we fix it. That touches production, so I need a yes from you.</p>
-                <p class="work" id="mc-work"><span>Flight log</span> read 3 error reports · compared 2 deploys · 41 s</p>
-                <div class="appr" id="appr" data-state="waiting">
-                  <p class="appr__kind">Waiting for your go</p>
-                  <div class="appr__head"><i></i><span id="appr-title">Roll back production to build 2291</span></div>
-                  <p class="appr__sub" id="appr-sub">Asked by Argo. It runs once, exactly as approved.</p>
-                  <div class="appr__act" id="appr-act">
-                    <button class="btn btn--solid btn--sm" type="button" id="approve">Approve</button>
-                    <button class="btn btn--sm" type="button" id="refuse">Refuse</button>
-                    <span class="appr__note">Try it</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="mc__compose" aria-hidden="true"><span>Message #engineering · use @ to call an agent</span><i><svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
-        </div>
-        <div class="mc__needs">
-          <div class="needs__head"><span class="needs__dot" id="needs-dot" data-on></span>Waiting on you<span class="needs__count" id="needs-count">1</span></div>
-          <div id="needs-body">
-            <div class="needs__item"><b>Roll back production</b><span>Argo is waiting in #engineering</span></div>
-          </div>
-        </div>
-      </div>
+    <div class="mc mc--real" data-rv data-start="mc" data-state="waiting" id="mc" role="group" aria-label="Orbit's workspace as it looks today: a channel where Argo asks for approval before rolling back production">
+      <picture class="mc__shot mc__shot--waiting"><source media="(max-width: 900px)" srcset="media/app/phone-waiting.webp" width="780" height="1568"><img src="media/app/desk-waiting.webp" width="2160" height="1350" alt="The engineering channel: Maya asks Argo about checkout errors, Argo answers with an approval card to roll back production, and the Waiting on you column lists it."></picture>
+      <picture class="mc__shot mc__shot--approved" aria-hidden="true"><source media="(max-width: 900px)" srcset="media/app/phone-after.webp" width="780" height="1568"><img src="media/app/desk-after.webp" width="2160" height="1350" alt="" loading="lazy"></picture>
+      <picture class="mc__shot mc__shot--refused" aria-hidden="true"><source media="(max-width: 900px)" srcset="media/app/phone-refused.webp" width="780" height="1568"><img src="media/app/desk-refused.webp" width="2160" height="1350" alt="" loading="lazy"></picture>
+      <button class="mc__hit mc__hit--go" type="button" id="approve" aria-label="Hold to give the go: approve the rollback"><i></i></button>
+      <button class="mc__hit mc__hit--no" type="button" id="refuse" aria-label="Not now: refuse the rollback"></button>
+      <button class="mc__replay btn btn--sm" type="button" id="replay" hidden>Replay</button>
+      <p class="mc__try" id="mc-try" aria-hidden="true">Try it · hold the go</p>
     </div>
     <div class="fl fl--t1" aria-hidden="true"><span class="pl fl__peek" data-agent="lyra"></span><span class="pl" data-agent="argo" data-ping></span><div><b class="fl__a">Argo needs your go <time>now</time></b><b class="fl__b">Argo rolled back production <time>now</time></b><p class="fl__a">Roll back production to build 2291. Open it to review calmly.</p><p class="fl__b">Build 2291 is live and errors are back to normal.</p></div></div>
     <div class="fl fl--t2" aria-hidden="true"><span class="pl" data-agent="vega"></span><div><b>Vega replied <time>2 min ago</time></b><p>November close is done: 4 rows need a look.</p></div></div>
@@ -2317,44 +2299,26 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, select); else select();
   });
 
-  /* ---------- the miniature: the conversation unfolds once, then approving or refusing moves the whole window ---------- */
-  var first = { act: $("appr-act").innerHTML, sub: $("appr-sub").textContent, needs: $("needs-body").innerHTML }, timers = [];
-  function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
-  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
-  function needs(on) {
-    if (on) { $("needs-dot").setAttribute("data-on", ""); $("needs-count").textContent = "1"; $("mc-inbox").textContent = "1"; $("needs-body").innerHTML = first.needs; $("needs-body").firstElementChild.classList.add("arrive"); }
-    else { $("needs-dot").removeAttribute("data-on"); $("needs-count").textContent = "0"; $("mc-inbox").textContent = ""; $("needs-body").innerHTML = '<p class="needs__calm arrive">Nothing waiting on you right now.</p>'; }
+  /* ---------- the workspace as it is today (screens of the real app): hold to give the go, or Not now ---------- */
+  var holdTimer = null;
+  function settle(state) {
+    clearTimeout(holdTimer); $("approve").classList.remove("holding");
+    $("mc").setAttribute("data-state", state); $("mcx").classList.toggle("done", state === "approved"); $("mcx").classList.toggle("refused", state === "refused");
+    $("replay").hidden = state === "waiting";
   }
-  function waiting() {
-    var after = $("mc-after"); if (after) after.remove();
-    $("appr").setAttribute("data-state", "waiting"); $("appr-sub").textContent = first.sub; $("appr-act").innerHTML = first.act; $("mc-argo").textContent = "working";
-  }
-  function settle(approved) {
-    clearTimers(); $("mcx").classList.toggle("done", approved); $("mc-typing").hidden = true; $("mc-m2").hidden = false; $("mc-work").hidden = false; $("appr").hidden = false;
-    $("appr").setAttribute("data-state", approved ? "approved" : "refused");
-    $("appr-sub").textContent = approved ? "Approved by you at 10:44. It ran once." : "Refused by you at 10:44. Nothing ran.";
-    $("appr-act").innerHTML = '<button class="btn btn--sm" type="button" id="replay">Replay</button>';
-    needs(false); $("mc-argo").textContent = approved ? "done" : "";
-    var m = document.createElement("div"); m.className = "msg arrive"; m.id = "mc-after";
-    m.innerHTML = '<span class="pl" data-agent="argo"></span><div><b>Argo</b><time>10:45</time><p>' +
-      (approved ? "Done. Production is back on build 2291 and the error rate is at its usual level. I opened a task for the fix on #482 and gave it to Maya."
-                : "Understood, production stays as it is. I opened a task for the fix on #482 and will keep watching the error rate.") + "</p></div>";
-    $("mc-msgs").appendChild(m); mount(m);
-  }
-  function play() {
-    clearTimers(); waiting(); $("mcx").classList.add("on"); $("mcx").classList.remove("done");
-    if (reduced) { needs(true); return; }
-    needs(false); $("mc-m2").hidden = true; $("mc-typing").hidden = true; $("mc-work").hidden = true; $("appr").hidden = true;
-    $("mc-m1").classList.remove("arrive"); void $("mc-m1").offsetWidth; $("mc-m1").classList.add("arrive");
-    later(900, function () { $("mc-typing").hidden = false; $("mc-typing").classList.add("arrive"); });
-    later(2500, function () { $("mc-typing").hidden = true; $("mc-m2").hidden = false; $("mc-m2").classList.add("arrive"); });
-    later(3300, function () { $("mc-work").hidden = false; $("mc-work").classList.add("arrive"); });
-    later(4200, function () { $("appr").hidden = false; $("appr").classList.add("arrive"); needs(true); });
-  }
-  $("mc-msgs").addEventListener("click", function (e) {
-    var id = e.target.id;
-    if (id === "approve") settle(true); else if (id === "refuse") settle(false); else if (id === "replay") play();
+  function play() { $("mcx").classList.add("on"); settle("waiting"); }
+  var go = $("approve");
+  var heldFrom = 0;
+  go.addEventListener("pointerdown", function (e) {
+    if (e.button) return; heldFrom = e.timeStamp; go.classList.add("holding");
+    holdTimer = setTimeout(function () { settle("approved"); }, 700);
   });
+  /* A busy page can run the timer late: the hold counts by the time between press and release too. */
+  go.addEventListener("pointerup", function (e) { if (heldFrom && e.timeStamp - heldFrom >= 650) settle("approved"); heldFrom = 0; clearTimeout(holdTimer); go.classList.remove("holding"); });
+  ["pointerleave", "pointercancel"].forEach(function (k) { go.addEventListener(k, function () { heldFrom = 0; clearTimeout(holdTimer); go.classList.remove("holding"); }); });
+  go.addEventListener("click", function (e) { if (e.detail === 0) settle("approved"); });
+  $("refuse").addEventListener("click", function () { settle("refused"); });
+  $("replay").addEventListener("click", function () { settle("waiting"); });
 
   /* ---------- reveal on scroll, and what starts when a block comes into view ---------- */
   var starts = { mc: play };

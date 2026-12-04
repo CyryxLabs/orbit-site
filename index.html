@@ -1753,20 +1753,25 @@ html.intro-on .hero-in > *, html.intro-on .hero h1 > span { animation-play-state
      the planet on the far side. The drawn mark below stands in until they load. */
   var MK = {}, MK_R = 204.8, MK_S = 860;
   ["back", "planet", "front", "sat", "flare"].forEach(function (n) { var im = new Image(); im.decoding = "async"; im.src = "media/mark/" + n + ".webp"; MK[n] = im; });
+  /* Larger layers for the hero's planet on wide screens, fetched only there. */
+  var HI = null;
+  if (window.matchMedia && matchMedia("(min-width: 981px)").matches) { HI = {}; ["back", "planet", "front"].forEach(function (n) { var im = new Image(); im.decoding = "async"; im.src = "media/mark/hi-" + n + ".webp"; HI[n] = im; }); }
+  function hiReady() { if (!HI) return false; for (var n in HI) if (!HI[n].complete || !HI[n].naturalWidth) return false; return true; }
   function mkReady() { for (var n in MK) if (!MK[n].complete || !MK[n].naturalWidth) return false; return true; }
   function drawMark(c, x, y, R, t, o) {
     if (!mkReady()) return drawMarkDrawn(c, x, y, R, t, o);
     o = o || {}; var k = R / MK_R, S = MK_S * k, tilt = -0.38, sa = (reduced ? -0.32 : t * 0.55 - 0.32), ex = 1.8 * R * Math.cos(sa), ey = 0.47 * R * Math.sin(sa);
     var sx = x + ex * Math.cos(tilt) - ey * Math.sin(tilt), sy = y + ex * Math.sin(tilt) + ey * Math.cos(tilt), front = Math.sin(sa) > 0, ss = 380 * R / 256;
     if (o.glow) {
-      var g = c.createRadialGradient(x, y, R * 0.8, x, y, R * 3.6); g.addColorStop(0, "rgba(255,214,196,.16)"); g.addColorStop(0.4, "rgba(255,110,90,.06)"); g.addColorStop(1, "rgba(255,110,90,0)");
-      c.fillStyle = g; circ(c, x, y, R * 3.6); c.fill();
+      var gr = Math.min(R * 3.2, o.glowMax || 1e9), g = c.createRadialGradient(x, y, R * 0.8, x, y, gr); g.addColorStop(0, "rgba(255,214,196,.16)"); g.addColorStop(0.4, "rgba(255,110,90,.06)"); g.addColorStop(1, "rgba(255,110,90,0)");
+      c.fillStyle = g; circ(c, x, y, gr); c.fill();
     }
-    var al0 = c.globalAlpha;
-    c.drawImage(MK.back, x - S / 2, y - S / 2, S, S);
+    var al0 = c.globalAlpha, L = MK;
+    if (o.hi && R * DPR > 200 && hiReady()) { L = HI; S = 1764 * R / 420; }
+    c.drawImage(L.back, x - S / 2, y - S / 2, S, S);
     if (!front) c.drawImage(MK.sat, sx - ss / 2, sy - ss / 2, ss, ss);
-    c.drawImage(MK.planet, x - S / 2, y - S / 2, S, S);
-    c.drawImage(MK.front, x - S / 2, y - S / 2, S, S);
+    c.drawImage(L.planet, x - S / 2, y - S / 2, S, S);
+    c.drawImage(L.front, x - S / 2, y - S / 2, S, S);
     if (front) c.drawImage(MK.sat, sx - ss / 2, sy - ss / 2, ss, ss);
     if (o.glow || o.flare) { var fw = 870 * R / 256, fh = 282 * R / 256; c.globalAlpha = al0 * (0.55 + 0.45 * Math.sin(t * 1.7)) * (front ? 1 : 0.55); c.drawImage(MK.flare, sx - fw / 2, sy - fh / 2, fw, fh); c.globalAlpha = al0; }
     if (o.streak) {
@@ -1883,8 +1888,9 @@ html.intro-on .hero-in > *, html.intro-on .hero h1 > span { animation-play-state
     SW = b.width; SH = b.height; sys.width = Math.round(SW * DPR); sys.height = Math.round(SH * DPR); sysRect = b;
     var hx = h.left - b.left + h.width / 2, L = h.left - b.left - 14, R = SW - 30, rx;
     GY = h.top - b.top + h.height / 2; GSMALL = !wide && h.width < 560; GHI = SW - 8;
-    if (wide) { rx = Math.min((R - L) / 2, h.width * 0.72, h.height * 0.74); GX = Math.min(Math.max(hx, L + rx), R - rx); GS = rx / 0.49; GLO = L + 20; }
-    else { GX = hx; GS = Math.min(h.width * (GSMALL ? 0.9 : 0.98), h.height * 1.5); GLO = 8; }
+    /* Wide: framed like a film poster, a large planet low on the right and the outer orbit running off the edge. */
+    if (wide) { rx = Math.min(SW * 0.36, h.height * 0.84, (SW - L) * 0.6); GX = SW - rx * 0.86; GY += h.height * 0.04; GS = rx / 0.5; GLO = L + 20; }
+    else { GX = hx; GS = Math.min(h.width * (GSMALL ? 1.18 : 1.05), h.height * 1.8); GLO = 8; }
     sys.style.setProperty("--fade", (wide ? L : -600) + "px");
   }
   function label(c, m, x, y, r, alpha, small, cx, lo, hi) {
@@ -1915,7 +1921,7 @@ html.intro-on .hero-in > *, html.intro-on .hero h1 > span { animation-play-state
     if (!sceneIn) { sys.style.opacity = Math.min(1, e * 1.6).toFixed(3); sceneIn = e >= 1; }
     var S = GS, cx = GX, cy = GY, small = GSMALL, lo = GLO, hi = GHI;
     var px = pointer.on ? pointer.x / innerWidth - 0.5 : 0, py = pointer.on ? pointer.y / innerHeight - 0.5 : 0, zoom = 0.8 + 0.2 * e;
-    var drift = reduced ? 0 : t; var tilt = -0.2 + px * 0.07 + Math.sin(drift * 0.071) * 0.06, flat = 0.37 + py * 0.06 + Math.sin(drift * 0.053 + 1) * 0.045; zoom *= 1 + (reduced ? 0 : Math.sin(drift * 0.09) * 0.025); var RX = [S * 0.25 * zoom, S * 0.37 * zoom, S * 0.49 * zoom], base = Math.max(13, Math.min(34, S * 0.043));
+    var drift = reduced ? 0 : t; var tilt = -0.2 + px * 0.07 + Math.sin(drift * 0.071) * 0.06, flat = 0.37 + py * 0.06 + Math.sin(drift * 0.053 + 1) * 0.045; zoom *= 1 + (reduced ? 0 : Math.sin(drift * 0.09) * 0.025); var wideF = !small && SW > 980, RX = wideF ? [S * 0.3 * zoom, S * 0.4 * zoom, S * 0.5 * zoom] : [S * 0.25 * zoom, S * 0.37 * zoom, S * 0.49 * zoom], base = Math.max(13, Math.min(wideF ? 44 : 34, S * 0.043));
     var i, m, list = [], labels = []; placed.length = 0;
     for (i = 0; i < CREW.length; i++) { m = CREW[i]; m.ang = m.a + (t * TAU) / PERIOD[m.o] - (1 - e) * (1.1 + m.o * 0.5); m.p = onOrbit(RX[m.o], RX[m.o] * flat, tilt, m.ang); m.d = Math.sin(m.ang); list.push(m); }
     list.sort(function (a, b) { return a.d - b.d; });
@@ -1955,8 +1961,8 @@ html.intro-on .hero-in > *, html.intro-on .hero h1 > span { animation-play-state
       }
     }
     half(false);
-    var MR = Math.max(28, Math.min(84, S * 0.1)) * (0.8 + 0.2 * e);
-    drawMark(c, cx, cy, MR, t, { glow: true, streak: Math.min(SW * 0.6, MR * 9) * e });
+    var MR = (wideF ? S * 0.115 : Math.max(28, Math.min(96, S * 0.13))) * (0.8 + 0.2 * e);
+    drawMark(c, cx, cy, MR, t, { glow: true, hi: true, glowMax: Math.min(cy, SH - cy, SW - cx) * 0.98, streak: Math.min(SW * 0.7, MR * 7) * e });
     half(true);
     /* Dust drifting past the lens, close and out of focus, in front of everything. */
     if (!reduced) for (i = 0; i < BOKEH.length; i++) {

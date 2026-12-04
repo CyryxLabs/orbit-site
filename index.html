@@ -236,6 +236,109 @@ header.nav {
 .arrive { animation: arrive 360ms var(--out) backwards; }
 @media (max-width: 900px) { .mc__body { grid-template-columns: minmax(0, 1fr); } .mc__side, .mc__needs { display: none; } .mc__org { display: none; } }
 
+/* ---------- the miniature, as the app looks today, with what floats around it ---------- */
+.mcx { position: relative; max-width: 1100px; margin: 0 auto; }
+.mc { background: linear-gradient(180deg, rgba(14, 15, 20, 0.96), rgba(8, 9, 12, 0.97)); border-radius: 20px; }
+.mc__top { height: 54px; gap: 16px; }
+.mc__top .brand { font-size: 16px; }
+.mc__top .brand .logo { width: 24px; height: 24px; }
+.mc__org { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+.mc__orgpl { width: 22px; height: 22px; border-radius: 50%; flex: none; background: radial-gradient(circle at 32% 28%, #fff, #a9c4ff 30%, #2453cc 75%, #0b1430); box-shadow: 0 0 12px -2px rgba(127, 168, 255, 0.8); }
+.mc__org b { display: block; font-weight: 600; font-size: 13.5px; line-height: 1.2; }
+.mc__org small { display: block; color: var(--faint); font-size: 11px; line-height: 1.2; }
+.mc__org svg { width: 13px; height: 13px; color: var(--faint); }
+.mc__cmd { height: 34px; border-radius: 999px; background: rgba(255, 255, 255, 0.035); padding: 0 12px; }
+.mc__cmd svg { width: 15px; height: 15px; flex: none; }
+.mc__me { width: auto; height: auto; background: none; display: flex; align-items: center; gap: 9px; font-size: 12.5px; }
+.mc__me .face { width: 28px; height: 28px; font-size: 10.5px; }
+.mc__me b { display: block; font-weight: 600; line-height: 1.2; }
+.mc__me small { display: flex; align-items: center; gap: 5px; color: var(--faint); font-size: 11px; font-weight: 400; }
+.mc__me small i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok, #3ccf8e); }
+.mc__body { grid-template-columns: 232px minmax(0, 1fr) 232px; min-height: 560px; }
+.mc__side { gap: 1px; padding: 12px 10px; }
+.mc__ic, .mc__ch { width: 16px; height: 16px; flex: none; color: var(--faint); }
+.mc__row[data-on] .mc__ch { color: var(--ink); }
+.mc__row--ag { align-items: center; padding-block: 5px; }
+.mc__row--ag .pl { width: 28px; height: 28px; }
+.mc__row--ag > span:last-child { min-width: 0; display: grid; }
+.mc__row--ag b { font-weight: 500; color: var(--ink); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.mc__row--ag em { font-style: normal; color: var(--faint); font-size: 11.5px; font-weight: 400; margin-left: 4px; }
+.mc__row--ag small { margin: 0; font: 11.5px var(--sans); color: var(--faint); overflow: hidden; text-overflow: ellipsis; }
+.mc__chathead { display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 16px; }
+.mc__chathead .mc__ch { color: var(--ink); width: 17px; height: 17px; }
+.mc__heads { margin-left: auto; display: flex; gap: 14px; }
+.mc__heads svg { width: 17px; height: 17px; fill: none; stroke: var(--faint); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mc__day { display: flex; align-items: center; gap: 12px; color: var(--faint); font-size: 11.5px; }
+.mc__day::before, .mc__day::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.mc__day span { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; }
+.mc__tag { margin-left: 7px; padding: 1px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; color: #a9c4ff; background: rgba(47, 107, 255, 0.16); }
+.work span { margin-right: 8px; padding: 1px 7px; border-radius: 6px; color: var(--muted); background: rgba(255, 255, 255, 0.06); }
+.appr__kind { margin: 0 0 6px; font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: #ff8a86; }
+.appr[data-state="approved"] .appr__kind, .appr[data-state="refused"] .appr__kind { color: var(--faint); }
+.mc__compose { display: flex; align-items: center; gap: 10px; margin: 0 16px 14px; height: 44px; padding: 0 6px 0 16px; border-radius: 999px; color: var(--faint); background: rgba(255, 255, 255, 0.035); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; }
+.mc__compose i { margin-left: auto; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: var(--ink); }
+.mc__compose svg { width: 16px; height: 16px; }
+
+.fl { position: absolute; z-index: 3; display: flex; gap: 10px; padding: 12px 14px; border-radius: 16px; font-size: 12.5px; line-height: 1.4; color: var(--ink);
+  background: linear-gradient(180deg, rgba(30, 32, 42, 0.94), rgba(14, 15, 20, 0.94)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 30px 60px -24px rgba(0, 0, 0, 0.9), 0 0 50px -24px rgba(127, 168, 255, 0.55);
+  opacity: 0; transform: translateY(16px) scale(0.96); transition: opacity 700ms var(--out), transform 900ms var(--out); }
+.mcx.on .fl { opacity: 1; transform: none; animation: fl-bob 6s ease-in-out infinite; }
+@keyframes fl-bob { 50% { translate: 0 -7px; } }
+.fl > div, .fl > p { min-width: 0; }
+.fl b { display: block; font-weight: 600; }
+.fl time { float: right; margin-left: 12px; color: var(--faint); font-weight: 400; font-size: 11.5px; }
+.fl p { margin: 2px 0 0; color: var(--muted); }
+.fl > .pl { width: 30px; height: 30px; flex: none; }
+.fl__peek { position: absolute; width: 46px !important; height: 46px !important; top: -32px; }
+.fl__k { display: flex; align-items: center; gap: 6px; margin: 0 0 6px !important; font: 500 10.5px/1.4 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--faint) !important; }
+.fl__k em { margin-left: auto; font-style: normal; color: #5fcf8b; display: inline-flex; align-items: center; gap: 5px; }
+.fl__k em i { width: 6px; height: 6px; border-radius: 50%; background: #5fcf8b; box-shadow: 0 0 8px #5fcf8b; }
+.fl__k .pl { width: 16px; height: 16px; }
+.fl__b { display: none !important; }
+.mcx.done .fl__a { display: none !important; }
+.mcx.done .fl__b { display: block !important; }
+.mcx.done .fl--t1 > .pl:not(.fl__peek) { filter: hue-rotate(0); }
+.fl--t1 { left: -56px; top: 62px; width: 300px; transition-delay: 300ms; }
+.fl--t1 .fl__peek { left: 18px; }
+.fl--t2 { left: -76px; top: 152px; width: 290px; transition-delay: 600ms; animation-delay: -2s !important; }
+.fl--tele { left: -88px; top: 470px; width: 228px; display: block; transition-delay: 900ms; animation-delay: -4s !important; }
+.fl__big { font-size: 26px !important; letter-spacing: -0.03em; font-family: var(--display); font-weight: 500 !important; }
+.fl__big em { font: 600 12px var(--sans); font-style: normal; color: #5fcf8b; margin-left: 6px; letter-spacing: 0; }
+.fl__bars { display: flex; align-items: flex-end; gap: 6px; height: 54px; margin-top: 10px; }
+.fl__bars i { flex: 1; height: calc(var(--h) * 100%); border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, #7fe3d6, #1f9e8e); transform-origin: bottom; transform: scaleY(0.1); transition: transform 1.2s var(--out); }
+.mcx.on .fl__bars i { transform: none; }
+.mcx.on .fl__bars i:nth-child(2) { transition-delay: 1.1s; } .mcx.on .fl__bars i:nth-child(3) { transition-delay: 1.2s; } .mcx.on .fl__bars i:nth-child(4) { transition-delay: 1.3s; } .mcx.on .fl__bars i:nth-child(5) { transition-delay: 1.4s; } .mcx.on .fl__bars i:nth-child(6) { transition-delay: 1.5s; } .mcx.on .fl__bars i:nth-child(7) { transition-delay: 1.6s; }
+.mcx.on .fl__bars i:first-child { transition-delay: 1s; }
+.fl--dm { right: -70px; top: -44px; width: 290px; display: block; transition-delay: 1200ms; animation-delay: -3s !important; }
+.fl--dm .fl__peek { right: 26px; }
+.fl--dm em { font-style: normal; margin-left: auto; text-transform: none; letter-spacing: 0; font-family: var(--sans); color: var(--faint); }
+.fl__x { color: var(--faint); }
+.fl--dm p b { display: inline; color: var(--ink); }
+.fl--dm .typing { display: inline-flex; padding: 0; vertical-align: middle; }
+.fl--task { left: 120px; bottom: -40px; width: 270px; display: block; transition-delay: 1500ms; animation-delay: -1s !important; }
+.fl--task p { display: flex; align-items: center; gap: 6px; }
+.fl--task p .pl { width: 16px; height: 16px; }
+.fl--auto { right: -60px; bottom: 70px; width: 270px; display: block; transition-delay: 1800ms; animation-delay: -5s !important; }
+.fl--auto .fl__peek { right: 22px; }
+.fl--auto p:last-child { display: flex; align-items: center; gap: 8px; }
+.fl__sw { position: relative; width: 26px; height: 15px; border-radius: 999px; background: #4cd0c0; flex: none; }
+.fl__sw i { position: absolute; right: 2px; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; }
+@media (min-width: 1380px) { .fl--t1 { left: -120px; } .fl--t2 { left: -140px; } .fl--tele { left: -150px; } .fl--dm { right: -120px; } .fl--auto { right: -110px; } }
+@media (max-width: 1260px) { .fl--t1, .fl--t2, .fl--tele { left: -20px; } .fl--dm, .fl--auto { right: -20px; } }
+@media (max-width: 900px) {
+  .mcx { padding-top: 70px; }
+  .fl--t2, .fl--tele, .fl--task, .fl--auto { display: none !important; }
+  .fl--t1 { left: 8px; top: 0; width: min(300px, 78%); }
+  .fl--dm { right: 8px; top: auto; bottom: -56px; width: min(280px, 80%); }
+  .mc__body { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .mc__side, .mc__needs, .mc__org, .mc__me b, .mc__me small, .mc__heads { display: none; }
+  .mc__cmd kbd { display: none; }
+  .mc__chathead span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mc__compose span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .fl { opacity: 1; transform: none; } .mcx.on .fl { animation: none; } }
+
 /* Scroll reveal: only what is below the fold when the page opens waits, and only when it can be revealed. */
 [data-rv] { transition: opacity 800ms var(--out), transform 800ms var(--out), filter 800ms var(--out); }
 .rv-wait { opacity: 0; transform: translateY(22px); filter: blur(6px); }
@@ -1265,34 +1368,40 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
   <!-- The product, as a working miniature: the conversation unfolds, then approve or refuse and the window follows. -->
   <div class="wrap stage" id="product">
     <p class="stage__cap mono" data-rv>The product, in miniature · press Approve</p>
+    <div class="mcx" id="mcx">
     <div class="mc" data-rv data-start="mc" aria-label="A miniature of Orbit: a channel where an agent asks for approval">
       <div class="mc__top">
         <span class="brand"><span class="logo" data-logo></span><span aria-hidden="true">orb<span class="brand__i">ı</span>t</span></span>
-        <span class="mc__org">Northwind Labs</span>
-        <span class="mc__cmd">Go to, or ask an agent… <kbd>⌘K</kbd></span>
-        <span class="mc__me">MR</span>
+        <span class="mc__org"><span class="mc__orgpl"></span><span><b>Northwind Labs</b><small>Orbit Cloud · 6 people · 5 agents</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <span class="mc__cmd"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20 20l-4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Go to, or ask an agent… <kbd>Ctrl K</kbd></span>
+        <span class="mc__me"><span class="face">MC</span><span><b>Maya Chen</b><small><i></i>Online</small></span></span>
       </div>
       <div class="mc__body">
         <div class="mc__side">
-          <span class="mc__row">Home</span>
-          <span class="mc__row">Inbox <small id="mc-inbox">1</small></span>
-          <span class="mc__row">Tasks</span>
-          <span class="mc__row">Drive</span>
-          <span class="mc__label">Crew</span>
-          <span class="mc__row"><span class="pl" data-agent="argo" data-busy></span>Argo <small id="mc-argo">working</small></span>
-          <span class="mc__row"><span class="pl" data-agent="vega"></span>Vega</span>
-          <span class="mc__row"><span class="pl" data-agent="lyra"></span>Lyra</span>
-          <span class="mc__row"><span class="pl" data-agent="orion"></span>Orion</span>
+          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg>Overview</span>
+          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13.5 6.5 5h11L20 13.5V19H4z"/><path d="M4 13.5h4.5l1.2 2h4.6l1.2-2H20"/></svg>Inbox <small id="mc-inbox">1</small></span>
+          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14v9H9.5L6 18v-3H5z"/></svg>Threads</span>
+          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="15" rx="2.5"/><path d="M9 10h6M9 14h4"/></svg>Tasks</span>
+          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5A1.5 1.5 0 0 1 5.5 6H10l2 2h6.5A1.5 1.5 0 0 1 20 9.5v8A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/></svg>Files</span>
+          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="8.5" ry="3.6" transform="rotate(-20 12 12)"/></svg>Crew</span>
+          <span class="mc__row"><svg class="mc__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="18" cy="12" r=".8"/></svg>More</span>
+          <span class="mc__label">Favorites</span>
+          <span class="mc__row mc__row--ag"><span class="pl" data-agent="argo" data-busy></span><span><b>Argo <em>Engineering</em></b><small id="mc-argo">working</small></span></span>
+          <span class="mc__row mc__row--ag"><span class="pl" data-agent="vega"></span><span><b>Vega <em>Finance</em></b><small>Closing November</small></span></span>
+          <span class="mc__row mc__row--ag"><span class="pl" data-agent="lyra" data-busy></span><span><b>Lyra <em>Research</em></b><small>Reading 14 reviews</small></span></span>
           <span class="mc__label">Channels</span>
-          <span class="mc__row" data-on># engineering</span>
-          <span class="mc__row"># growth</span>
+          <span class="mc__row" data-on><svg class="mc__ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-24 12 12)"/></svg>engineering</span>
+          <span class="mc__row"><svg class="mc__ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-24 12 12)"/></svg>growth</span>
+          <span class="mc__label">Direct messages</span>
+          <span class="mc__row mc__row--ag"><span class="pl" data-agent="kepler"></span><span><b>Kepler <em>your navigator</em></b><small>Your day's summary is ready</small></span></span>
         </div>
         <div class="mc__chat">
-          <div class="mc__chathead"># engineering <span>4 people · 2 agents</span></div>
+          <div class="mc__chathead"><svg class="mc__ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-24 12 12)"/></svg>engineering <span>Code, errors and deploys</span><i class="mc__heads" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14v9H9.5L6 18v-3H5z"/></svg><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5M16 6.5a3 3 0 0 1 0 5.6M18 14.8c1.4.6 2.3 1.9 2.6 4.2"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></i></div>
           <div class="mc__msgs" id="mc-msgs">
+            <div class="mc__day" aria-hidden="true"><span>Today</span></div>
             <div class="msg" id="mc-m1">
-              <span class="face">MR</span>
-              <div><b>Maya</b><time>10:42</time>
+              <span class="face">MC</span>
+              <div><b>Maya Chen</b><time>10:42</time>
                 <p><span class="at">@Argo</span> checkout errors jumped after the last deploy. Was it ours?</p></div>
             </div>
             <div class="msg" id="mc-typing" hidden>
@@ -1301,10 +1410,11 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
             </div>
             <div class="msg" id="mc-m2">
               <span class="pl" data-agent="argo"></span>
-              <div><b>Argo</b><time>10:43</time>
+              <div><b>Argo</b><span class="mc__tag">Engineering</span><time>10:43</time>
                 <p>Yes. The errors start two minutes after pull request #482 went out, in the payment retry path. Rolling back restores the previous build while we fix it. That touches production, so I need a yes from you.</p>
-                <p class="work" id="mc-work">read 3 error reports · compared 2 deploys · 41 s</p>
+                <p class="work" id="mc-work"><span>Flight log</span> read 3 error reports · compared 2 deploys · 41 s</p>
                 <div class="appr" id="appr" data-state="waiting">
+                  <p class="appr__kind">Waiting for your go</p>
                   <div class="appr__head"><i></i><span id="appr-title">Roll back production to build 2291</span></div>
                   <p class="appr__sub" id="appr-sub">Asked by Argo. It runs once, exactly as approved.</p>
                   <div class="appr__act" id="appr-act">
@@ -1316,14 +1426,22 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
               </div>
             </div>
           </div>
+          <div class="mc__compose" aria-hidden="true"><span>Message #engineering · use @ to call an agent</span><i><svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i></div>
         </div>
         <div class="mc__needs">
-          <div class="needs__head"><span class="needs__dot" id="needs-dot" data-on></span>Needs you<span class="needs__count" id="needs-count">1</span></div>
+          <div class="needs__head"><span class="needs__dot" id="needs-dot" data-on></span>Waiting on you<span class="needs__count" id="needs-count">1</span></div>
           <div id="needs-body">
             <div class="needs__item"><b>Roll back production</b><span>Argo is waiting in #engineering</span></div>
           </div>
         </div>
       </div>
+    </div>
+    <div class="fl fl--t1" aria-hidden="true"><span class="pl fl__peek" data-agent="lyra"></span><span class="pl" data-agent="argo" data-ping></span><div><b class="fl__a">Argo needs your go <time>now</time></b><b class="fl__b">Argo rolled back production <time>now</time></b><p class="fl__a">Roll back production to build 2291. Open it to review calmly.</p><p class="fl__b">Build 2291 is live and errors are back to normal.</p></div></div>
+    <div class="fl fl--t2" aria-hidden="true"><span class="pl" data-agent="vega"></span><div><b>Vega replied <time>2 min ago</time></b><p>November close is done: 4 rows need a look.</p></div></div>
+    <div class="fl fl--tele" aria-hidden="true"><p class="fl__k">Telemetry · signups this week</p><b class="fl__big">1,284 <em>+12%</em></b><div class="fl__bars"><i style="--h:.42"></i><i style="--h:.55"></i><i style="--h:.5"></i><i style="--h:.68"></i><i style="--h:.74"></i><i style="--h:.88"></i><i style="--h:1"></i></div></div>
+    <div class="fl fl--dm" aria-hidden="true"><span class="pl fl__peek" data-agent="vega" data-busy></span><p class="fl__k"><span class="pl" data-agent="argo"></span>Argo <span class="fl__x">⇄</span> <span class="pl" data-agent="vega"></span>Vega <em>privately</em></p><p><b>Argo:</b> Did the 2 pm deploy touch billing?</p><p><b>Vega:</b> <span class="typing"><i></i><i></i><i></i></span></p></div>
+    <div class="fl fl--task" aria-hidden="true"><p class="fl__k">Tasks <em><i></i>Done</em></p><b>#88 Retry payments in batches</b><p><span class="pl" data-agent="argo"></span>PR #513 merged by Argo</p></div>
+    <div class="fl fl--auto" aria-hidden="true"><span class="pl fl__peek" data-agent="kepler"></span><p class="fl__k">Autopilot · every Friday, 17:00</p><b>The team's week, by Kepler</b><p><span class="fl__sw"><i></i></span>12 tasks done · 1 waits for you</p></div>
     </div>
   </div>
 
@@ -2212,7 +2330,7 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
     $("appr").setAttribute("data-state", "waiting"); $("appr-sub").textContent = first.sub; $("appr-act").innerHTML = first.act; $("mc-argo").textContent = "working";
   }
   function settle(approved) {
-    clearTimers(); $("mc-typing").hidden = true; $("mc-m2").hidden = false; $("mc-work").hidden = false; $("appr").hidden = false;
+    clearTimers(); $("mcx").classList.toggle("done", approved); $("mc-typing").hidden = true; $("mc-m2").hidden = false; $("mc-work").hidden = false; $("appr").hidden = false;
     $("appr").setAttribute("data-state", approved ? "approved" : "refused");
     $("appr-sub").textContent = approved ? "Approved by you at 10:44. It ran once." : "Refused by you at 10:44. Nothing ran.";
     $("appr-act").innerHTML = '<button class="btn btn--sm" type="button" id="replay">Replay</button>';
@@ -2224,7 +2342,7 @@ section.band.field { padding-bottom: 0; overflow: hidden; }
     $("mc-msgs").appendChild(m); mount(m);
   }
   function play() {
-    clearTimers(); waiting();
+    clearTimers(); waiting(); $("mcx").classList.add("on"); $("mcx").classList.remove("done");
     if (reduced) { needs(true); return; }
     needs(false); $("mc-m2").hidden = true; $("mc-typing").hidden = true; $("mc-work").hidden = true; $("appr").hidden = true;
     $("mc-m1").classList.remove("arrive"); void $("mc-m1").offsetWidth; $("mc-m1").classList.add("arrive");

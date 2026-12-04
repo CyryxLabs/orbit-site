@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var d=document.documentElement,m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(!m&&!sessionStorage.getItem("orbit-intro")&&!location.hash&&!/[?&]confirm=/.test(location.search)){d.classList.add("intro-on");setTimeout(function(){d.classList.remove("intro-on")},6000)}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orbit · Mission control for your team and its AI agents</title>
 <meta name="description" content="Orbit is the workspace where your team and AI agents work together: channels, tasks, a computer and a browser for each agent, budgets and approvals.">
@@ -9,13 +10,14 @@
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://orbitteam.io/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Orbit">
 <meta property="og:url" content="https://orbitteam.io/">
 <meta property="og:title" content="Orbit · Mission control for your team and its AI agents">
 <meta property="og:description" content="Orbit is the workspace where your team and AI agents work together: channels, tasks, a computer and a browser for each agent, budgets and approvals.">
-<meta property="og:image" content="https://orbitteam.io/og.png">
+<meta property="og:image" content="https://orbitteam.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -107,9 +109,9 @@ header.nav {
 }
 .nav__in { display: flex; align-items: center; gap: 28px; height: 62px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 20px; letter-spacing: -0.045em; color: var(--ink); }
-.brand .logo { width: 26px; height: 26px; }
+.brand .logo { width: 30px; height: 30px; }
 .brand__i { position: relative; }
-.brand__i::after { content: ""; position: absolute; left: 50%; top: 0.2em; width: 0.19em; height: 0.19em; margin-left: -0.095em; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0.5em rgba(229, 50, 45, 0.9); }
+.brand__i::after { content: ""; position: absolute; left: 50%; top: 0.2em; width: 0.19em; height: 0.19em; margin-left: -0.095em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe0d4, #ff4a3a 40%, #8c1612); box-shadow: 0 0 0.4em rgba(255, 74, 58, 0.85); }
 .brand:hover .brand__i::after { animation: idot 900ms var(--out); }
 @keyframes idot { 25% { transform: translate(0.34em, 0.3em) scale(1.15); } 50% { transform: translate(0, 0.55em) scale(0.8); opacity: 0.5; } 75% { transform: translate(-0.34em, 0.3em) scale(0.9); opacity: 0.7; } }
 .nav__links { display: flex; gap: 22px; margin-left: 8px; }
@@ -961,6 +963,50 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
 }
 @media (prefers-reduced-motion: reduce) { .minds__ring, .moon__in, .minds__dot, .minds__core.swap { animation: none !important; } }
 
+/* ---------- the opening titles: once a visit, the mark arrives out of a jump to light speed, then the camera goes through ---------- */
+html.intro-on { overflow: hidden; }
+html.intro-on::before { content: ""; position: fixed; inset: 0; z-index: 999; background: #040406; }
+html.intro-on .hero-in > *, html.intro-on .hero h1 > span { animation-play-state: paused; }
+.intro { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; cursor: pointer; background: radial-gradient(120% 90% at 50% 45%, #1d1530, #0c0a14 50%, #040406); transition: background-color 0.8s, opacity 0.8s var(--out); }
+.intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro__lock { position: relative; display: flex; align-items: center; gap: clamp(8px, 2vw, 28px); transition: transform 1s cubic-bezier(0.6, 0, 0.2, 1), opacity 0.8s, filter 0.9s; }
+.intro__mk { width: var(--mk); height: calc(var(--mk) * 0.62); flex: none; }
+.intro__txt { display: flex; flex-direction: column; gap: 12px; }
+.intro__word { font-weight: 600; font-size: clamp(64px, 11vw, 150px); line-height: 0.9; letter-spacing: -0.05em; color: #f4f1ea; text-shadow: 0 0 60px rgba(255, 200, 170, 0.25); white-space: nowrap; }
+.intro__word .l { display: inline-block; animation: intro-l 900ms var(--out) backwards; animation-delay: calc(900ms + var(--i) * 70ms); }
+@keyframes intro-l { from { opacity: 0; transform: translateY(0.35em); filter: blur(12px); } }
+.intro__word .brand__i::after { animation: intro-dot 900ms cubic-bezier(0.3, 1.5, 0.5, 1) 1450ms backwards; }
+@keyframes intro-dot { 0% { opacity: 0; transform: translateY(-1.6em) scale(0.4); } 60% { opacity: 1; } 100% { transform: none; } }
+.intro__tag { font-size: clamp(14px, 1.5vw, 19px); color: rgba(236, 232, 226, 0.72); letter-spacing: 0.01em; padding-left: 0.3em; animation: intro-l 1s var(--out) 1.7s backwards; }
+.intro__skip { position: absolute; right: 22px; bottom: 20px; font: 500 12px/1 "Geist Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.4); animation: intro-l 1s var(--out) 0.6s backwards; }
+.intro.out { background-color: transparent; opacity: 0; pointer-events: none; }
+.intro.out .intro__lock { transform: scale(2.4); opacity: 0; filter: blur(14px); }
+@media (max-width: 640px) {
+  .intro__lock { flex-direction: column; gap: 6px; text-align: center; }
+  .intro__txt { align-items: center; }
+  .intro__word { font-size: clamp(64px, 22vw, 96px); }
+}
+
+/* ---------- headings that arrive a word at a time ---------- */
+.split .w { display: inline-block; background-image: inherit; -webkit-background-clip: text; background-clip: text; padding-bottom: 0.08em; margin-bottom: -0.08em;
+  transition: opacity 900ms var(--out), transform 1000ms var(--out), filter 900ms var(--out); transition-delay: calc(120ms + var(--i) * 55ms); }
+.rv-wait .split .w, .split.rv-wait .w { opacity: 0; transform: translateY(0.5em) rotate(2deg); filter: blur(10px); }
+
+/* ---------- the hero's lines, one after another ---------- */
+.hero h1 > span { animation: line-in 1100ms var(--out) backwards; }
+.hero h1 > span:nth-child(1) { animation-delay: 120ms; }
+.hero h1 > span:nth-child(2) { animation-delay: 260ms; }
+.hero h1 > span:nth-child(3) { animation-delay: 400ms; }
+@keyframes line-in { from { opacity: 0; transform: translateY(0.4em); filter: blur(14px); clip-path: inset(0 0 100% 0); } to { clip-path: inset(-0.2em -0.2em -0.3em -0.2em); } }
+
+/* ---------- a dolly in: big pictures come forward as they reach the middle of the screen ---------- */
+[data-depth] { translate: 0 calc((1 - var(--dp, 1)) * 56px); scale: calc(0.9 + 0.1 * var(--dp, 1)); will-change: translate, scale; }
+.hero__copy, .hero__scene { will-change: transform, opacity; }
+@media (prefers-reduced-motion: reduce) {
+  .split .w { transition: none; } .rv-wait .split .w { opacity: 1; transform: none; filter: none; }
+  .hero h1 > span { animation: none; } [data-depth] { translate: none; scale: none; }
+}
+
 /* ---------- the film: a cinema frame with chapters ---------- */
 .band__head--c { margin-inline: auto; text-align: center; }
 .band__head--c p { margin-inline: auto; }
@@ -1702,7 +1748,31 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
 
   /* The mark: a pearl sphere under one light, a red ring that thickens as it comes forward and casts its shadow and its
      colour on the sphere, and a satellite that leaves a wake along the ring. Large, it also carries fine second lines. */
+  /* The mark, as approved: a banded planet lit from the top left, a red ring with depth and its red satellite. Its
+     layers are rendered once (media/mark) and put together here, so the satellite can travel the ring, hidden behind
+     the planet on the far side. The drawn mark below stands in until they load. */
+  var MK = {}, MK_R = 204.8, MK_S = 860;
+  ["back", "planet", "front", "sat", "flare"].forEach(function (n) { var im = new Image(); im.decoding = "async"; im.src = "media/mark/" + n + ".webp"; MK[n] = im; });
+  function mkReady() { for (var n in MK) if (!MK[n].complete || !MK[n].naturalWidth) return false; return true; }
   function drawMark(c, x, y, R, t, o) {
+    if (!mkReady()) return drawMarkDrawn(c, x, y, R, t, o);
+    o = o || {}; var k = R / MK_R, S = MK_S * k, tilt = -0.38, sa = (reduced ? -0.32 : t * 0.55 - 0.32), ex = 1.8 * R * Math.cos(sa), ey = 0.47 * R * Math.sin(sa);
+    var sx = x + ex * Math.cos(tilt) - ey * Math.sin(tilt), sy = y + ex * Math.sin(tilt) + ey * Math.cos(tilt), front = Math.sin(sa) > 0, ss = 380 * R / 256;
+    if (o.glow) {
+      var g = c.createRadialGradient(x, y, R * 0.8, x, y, R * 3.6); g.addColorStop(0, "rgba(255,214,196,.16)"); g.addColorStop(0.4, "rgba(255,110,90,.06)"); g.addColorStop(1, "rgba(255,110,90,0)");
+      c.fillStyle = g; circ(c, x, y, R * 3.6); c.fill();
+      for (var q = 0; q < 3; q++) { var ph = (t * 0.2 + q / 3) % 1; c.strokeStyle = "rgba(255,225,215," + (0.16 * (1 - ph)).toFixed(3) + ")"; c.lineWidth = 1; circ(c, x, y, R * (1.3 + ph * 2.8)); c.stroke(); }
+    }
+    var al0 = c.globalAlpha;
+    c.drawImage(MK.back, x - S / 2, y - S / 2, S, S);
+    if (!front) c.drawImage(MK.sat, sx - ss / 2, sy - ss / 2, ss, ss);
+    c.drawImage(MK.planet, x - S / 2, y - S / 2, S, S);
+    c.drawImage(MK.front, x - S / 2, y - S / 2, S, S);
+    if (front) c.drawImage(MK.sat, sx - ss / 2, sy - ss / 2, ss, ss);
+    if (o.glow || o.flare) { var fw = 870 * R / 256, fh = 282 * R / 256; c.globalAlpha = al0 * (0.55 + 0.45 * Math.sin(t * 1.7)) * (front ? 1 : 0.55); c.drawImage(MK.flare, sx - fw / 2, sy - fh / 2, fw, fh); c.globalAlpha = al0; }
+  }
+  window.OrbitMark = { draw: function (c, x, y, R, t, o) { drawMark(c, x, y, R, t, o); }, ready: mkReady };
+  function drawMarkDrawn(c, x, y, R, t, o) {
     o = o || {}; var g, k, big = R > 16, rx = R * 1.8, ry = R * 0.5, tilt = -0.384, sa = t * 0.85 + 0.4, sat = { x: rx * Math.cos(sa), y: ry * Math.sin(sa), front: Math.sin(sa) > 0 };
     c.save(); c.translate(x, y);
     if (o.glow) {
@@ -1788,6 +1858,7 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
 
   /* ---------- the hero: an orbital system, the workspace at its centre and the crew around it ---------- */
   var sys = $("system"), sx = sys && sys.getContext && sys.getContext("2d"), SW = 0, SH = 0, sysRect = null, sysVis = true, sceneT0 = -1, sceneIn = false, DUST = [], placed = [];
+  window.OrbitScene = { restart: function () { sceneT0 = -1; sceneIn = false; } };
   var CREW = [
     { n: "argo", o: 0, a: 1.2, label: "Argo", doing: "needs your approval", ping: true },
     { n: "nova", o: 0, a: 4.4, label: "Nova", doing: "answering support" },
@@ -2295,6 +2366,94 @@ html[data-lite] .nebula i { filter: none; opacity: 0.34; animation: none; }
   moons.forEach(function (m, k) { m.addEventListener("mouseenter", function () { if (k !== i) { i = k; pick(i); if (timer) { clearInterval(timer); timer = setInterval(next, 2800); } } }); });
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { rootMargin: "60px" }).observe(stage);
   else start();
+})();
+</script>
+<script>
+/* The opening titles, the headings a word at a time, the hero left behind as the page moves, and the big pictures
+   coming forward. Nothing of it runs for anyone who asked for less motion. */
+(function () {
+  var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches), root = document.documentElement;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { v = clamp(v); return 1 - Math.pow(1 - v, 3); }
+
+  /* Headings: each word its own piece, the line's colour carried over. */
+  Array.prototype.forEach.call(document.querySelectorAll(".band__head h2, .feat h2, .minds__copy h2, .close h2"), function (h) {
+    if (h.children.length) return;
+    var words = h.textContent.trim().split(/\s+/); h.setAttribute("aria-label", h.textContent.trim()); h.textContent = "";
+    words.forEach(function (w, i) { var s = document.createElement("span"); s.className = "w"; s.setAttribute("aria-hidden", "true"); s.style.setProperty("--i", i); s.textContent = w; h.appendChild(s); if (i < words.length - 1) h.appendChild(document.createTextNode(" ")); });
+    h.classList.add("split");
+  });
+
+  /* The opening titles. */
+  function intro() {
+    if (!root.classList.contains("intro-on")) return;
+    var el = document.createElement("div"); el.className = "intro"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<canvas></canvas><div class="intro__lock"><span class="intro__mk"></span><div class="intro__txt"><span class="intro__word"><span class="l" style="--i:0">o</span><span class="l" style="--i:1">r</span><span class="l" style="--i:2">b</span><span class="l brand__i" style="--i:3">ı</span><span class="l" style="--i:4">t</span></span><span class="intro__tag">Your team and its AI agents, side by side</span></div></div><span class="intro__skip">Skip</span>';
+    document.body.appendChild(el);
+    var cv = el.querySelector("canvas"), c = cv.getContext("2d"), mk = el.querySelector(".intro__mk"), DPR = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, R = 0;
+    var stars = [], t0 = performance.now(), done = false, leaving = 0, i;
+    for (i = 0; i < 420; i++) stars.push({ x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: Math.random(), w: Math.random() > 0.9 ? 1.6 : 0.8, warm: Math.random() > 0.8 });
+    function size() {
+      W = innerWidth; H = innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      R = Math.round(Math.min(W < 640 ? W * 0.17 : W * 0.075, H * 0.16)); el.style.setProperty("--mk", Math.round(R * 4) + "px");
+    }
+    size(); window.addEventListener("resize", size);
+    function leave() {
+      if (leaving) return; leaving = performance.now();
+      try { sessionStorage.setItem("orbit-intro", "1"); } catch (e) {}
+      el.classList.add("out"); root.classList.remove("intro-on");
+      if (window.OrbitScene) window.OrbitScene.restart();
+      setTimeout(function () { done = true; el.remove(); }, 1000);
+    }
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (k) { el.addEventListener(k, leave, { passive: true }); });
+    window.addEventListener("keydown", leave, { once: true });
+    setTimeout(leave, 3300);
+    function frame(now) {
+      if (done) return; requestAnimationFrame(frame);
+      var t = (now - t0) / 1000, warp = 1 - ease(t / 1.3), out = leaving ? ease((now - leaving) / 900) : 0;
+      c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H);
+      var cx = W / 2, cy = H / 2, F = Math.max(W, H) * 0.5, sp = 0.012 + warp * 0.09 + out * 0.08;
+      for (var j = 0; j < stars.length; j++) {
+        var s = stars[j], z0 = s.z; s.z -= sp * (0.016 * 60) / 60 * 1.2; if (s.z <= 0.02) { s.z = 1; s.x = (Math.random() - 0.5) * 2; s.y = (Math.random() - 0.5) * 2; z0 = s.z; }
+        var x = cx + (s.x / s.z) * F, y = cy + (s.y / s.z) * F, x0 = cx + (s.x / Math.min(1, z0 + sp * 6 * (warp + out))) * F, y0 = cy + (s.y / Math.min(1, z0 + sp * 6 * (warp + out))) * F;
+        var a = clamp((1 - s.z) * 1.3) * clamp(t * 2);
+        c.strokeStyle = s.warm ? "rgba(255,214,190," + a.toFixed(3) + ")" : "rgba(255,255,255," + a.toFixed(3) + ")"; c.lineWidth = s.w * (1.2 - s.z);
+        c.beginPath(); c.moveTo(x0, y0); c.lineTo(x + 0.01, y); c.stroke();
+      }
+      var e = ease((t - 0.35) / 1.2);
+      if (window.OrbitMark && e > 0) {
+        var r = mk.getBoundingClientRect(), mx = r.left + r.width * 0.5, my = r.top + r.height * 0.5;
+        c.save(); c.globalAlpha = e * (1 - out);
+        var g = c.createRadialGradient(mx, my, 0, mx, my, R * 3.4); g.addColorStop(0, "rgba(255,190,170," + (0.22 * e).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,120,90,0)"); c.fillStyle = g; c.fillRect(mx - R * 3.4, my - R * 3.4, R * 6.8, R * 6.8);
+        c.translate(mx, my); var k = (0.55 + 0.45 * e) * (1 + out * 1.4); c.scale(k, k);
+        window.OrbitMark.draw(c, 0, 0, R, t * 0.9 + (1 - e) * -2.4, { flare: true });
+        c.restore();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  if (reduced) root.classList.remove("intro-on"); else intro();
+  if (reduced) return;
+
+  /* The hero left behind, the big pictures brought forward. */
+  var copy = document.querySelector(".hero__copy"), scene = document.querySelector(".hero__scene"), hero = document.querySelector(".hero");
+  var deep = Array.prototype.slice.call(document.querySelectorAll(".film__frame, .reel, .minds__stage, .stage .mc-wrap"));
+  deep.forEach(function (d) { d.setAttribute("data-depth", ""); });
+  var ticking = false;
+  function onScroll() {
+    ticking = false; var vh = innerHeight, y = scrollY;
+    if (hero) {
+      var h = hero.offsetHeight || vh, p = clamp(y / h);
+      if (copy) { copy.style.transform = p ? "translate3d(0," + (-p * 70).toFixed(1) + "px,0)" : ""; copy.style.opacity = p ? (1 - p * 0.85).toFixed(3) : ""; }
+      if (scene) { scene.style.transform = p ? "translate3d(0," + (p * 90).toFixed(1) + "px,0) scale(" + (1 + p * 0.18).toFixed(4) + ")" : ""; scene.style.opacity = p ? (1 - p * 0.7).toFixed(3) : ""; }
+    }
+    for (var i = 0; i < deep.length; i++) {
+      var r = deep[i].getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) continue;
+      deep[i].style.setProperty("--dp", ease((vh - r.top) / (vh * 0.75)).toFixed(3));
+    }
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener("resize", onScroll); onScroll();
 })();
 </script>
 </body>

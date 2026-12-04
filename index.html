@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Unbounded:wght@500;600&display=swap">
 <style>
 /* Layout: one living sky from top to bottom (nebula, three depths of stars, shooting stars). The hero is an orbital
    system whose planets are the agents, each its own world; below it the product in miniature, then quiet bands of
@@ -571,7 +571,7 @@ thead th:last-child { box-shadow: inset 1px 0 0 rgba(143, 176, 255, 0.35), inset
 footer { border-top: 0; padding-bottom: 0; background: linear-gradient(180deg, rgba(6, 7, 10, 0.85), rgba(6, 7, 10, 0.96)); overflow: hidden; }
 .bigmark { margin-top: 40px; height: 0.66em; overflow: hidden; text-align: center; font-weight: 700; font-size: clamp(120px, 27vw, 380px); line-height: 0.92; letter-spacing: -0.075em; user-select: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.03) 78%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.bigmark .brand__i::after { background: radial-gradient(circle at 36% 30%, #ff9c92, #e5322d 46%, #8f1a16); box-shadow: none; }
+.bigmark .brand__i::after { background: radial-gradient(circle at 35% 30%, #ffe0d4, #ff4a3a 40%, #8c1612); box-shadow: 0 0 0.4em rgba(255, 74, 58, 0.6); }
 
 @media (max-width: 900px) { .pillars > div:nth-child(n) { padding: 22px 20px 24px; } }
 @media (max-width: 540px) { section.band { padding-block: 76px; } .close { padding-block: 92px 210px; } .close__crew { gap: 28px; } .close__crew .pl { width: 42px; height: 42px; } .stats > div { padding-inline: 18px; } .stats > div:nth-child(odd) { padding-left: 0; } }
@@ -1006,6 +1006,17 @@ html.intro-on .hero-in > *, html.intro-on .hero h1 > span { animation-play-state
   .split .w { transition: none; } .rv-wait .split .w { opacity: 1; transform: none; filter: none; }
   .hero h1 > span { animation: none; } [data-depth] { translate: none; scale: none; }
 }
+
+/* ---------- the display face: Unbounded for the headings, Geist for everything read at length ---------- */
+:root { --display: "Unbounded", var(--sans); }
+.hero h1, .band__head h2, .feat h2, .close h2, .minds__copy h2, .invite h2 { font-family: var(--display); font-weight: 500; }
+.hero h1 { font-size: calc(clamp(42px, 5.6vw, 76px) * 0.74); letter-spacing: -0.035em; line-height: 1.06; }
+.band__head h2 { font-size: calc(clamp(28px, 3.6vw, 46px) * 0.8); letter-spacing: -0.03em; line-height: 1.14; }
+.feat h2 { font-size: calc(clamp(26px, 3.2vw, 40px) * 0.8); letter-spacing: -0.03em; line-height: 1.14; }
+.minds__copy h2 { font-size: calc(clamp(28px, 3.4vw, 44px) * 0.8); letter-spacing: -0.03em; line-height: 1.14; }
+.close h2 { font-size: calc(clamp(36px, 5.8vw, 76px) * 0.78); letter-spacing: -0.035em; line-height: 1.08; }
+.invite h2 { font-size: 20px; letter-spacing: -0.02em; }
+@media (max-width: 540px) { .hero h1 { font-size: calc(clamp(38px, 11.2vw, 46px) * 0.76); } }
 
 /* ---------- the film: a cinema frame with chapters ---------- */
 .band__head--c { margin-inline: auto; text-align: center; }
@@ -1888,9 +1899,16 @@ html.intro-on .hero-in > *, html.intro-on .hero h1 > span { animation-play-state
     SW = b.width; SH = b.height; sys.width = Math.round(SW * DPR); sys.height = Math.round(SH * DPR); sysRect = b;
     var hx = h.left - b.left + h.width / 2, L = h.left - b.left - 14, R = SW - 30, rx;
     GY = h.top - b.top + h.height / 2; GSMALL = !wide && h.width < 560; GHI = SW - 8;
-    /* Wide: framed like a film poster, a large planet low on the right and the outer orbit running off the edge. */
-    if (wide) { rx = Math.min(SW * 0.36, h.height * 0.84, (SW - L) * 0.6); GX = SW - rx * 0.86; GY += h.height * 0.04; GS = rx / 0.5; GLO = L + 20; }
-    else { GX = hx; GS = Math.min(h.width * (GSMALL ? 1.18 : 1.05), h.height * 1.8); GLO = 8; }
+    /* Wide: framed like a film poster, a large planet low on the right. The whole outer orbit stays inside the window
+       at every width: its widest reach (tilt, flattening and zoom at their peaks) is about 0.49 of the scale, plus the
+       room of a planet riding on it. The canvas runs past the window, so the visible part is what counts. */
+    var VW = document.documentElement.clientWidth, VL = Math.max(0, -b.left), VR = Math.min(SW, VW - b.left);
+    GHI = VR - 12; GLO = Math.max(GLO, VL + 8);
+    var REACH = 0.495, M = wide ? 28 : 10, pad = function (S) { return Math.max(13, Math.min(wide ? 44 : 34, S * 0.043)) * 1.5 + 6; };
+    if (wide) { rx = Math.min(SW * 0.3, h.height * 0.84, (SW - L) * 0.56); GS = rx / 0.5; GX = VR - M - GS * REACH - pad(GS); GY += h.height * 0.04; GLO = Math.max(L + 20, VL + 8); }
+    else { GX = hx; GS = Math.min(h.width * (GSMALL ? 1.18 : 1.05), h.height * 1.8); GLO = VL + 8; }
+    var room = Math.min(GX - VL, VR - GX) - M;
+    for (var k = 0; k < 4 && GS * REACH + pad(GS) > room; k++) GS = Math.max(40, (room - pad(GS)) / REACH);
     sys.style.setProperty("--fade", (wide ? L : -600) + "px");
   }
   function label(c, m, x, y, r, alpha, small, cx, lo, hi) {

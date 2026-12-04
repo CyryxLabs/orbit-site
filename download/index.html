@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en" data-docs="2">
+<html lang="en">
 <head>
 <script>/* A safety net for GitHub Pages' own redirect: a page reached over http, or at www, moves to https://orbitteam.io at once. */
 (function(l){if(/(^|\.)orbitteam\.io$/.test(l.hostname)&&(l.protocol!=="https:"||l.hostname!=="orbitteam.io"))l.replace("https://orbitteam.io"+l.pathname+l.search+l.hash);})(location);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06070a">
-<title>Download · Orbit</title>
+<title>Download Orbit</title>
+<meta name="description" content="Orbit for macOS, Windows and Linux: your team and its AI agents in one app on your desktop.">
 <link rel="canonical" href="https://orbitteam.io/download"><link rel="alternate" hreflang="en" href="https://orbitteam.io/download">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
@@ -53,186 +54,200 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 .top__cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.9) 50%, transparent 65%); transform: translateX(-120%); }
 .top__cta:hover::after { transform: translateX(120%); transition: transform .7s var(--out); }
 
-/* three columns: the guides, the page, what is on it */
-.shell { display: grid; grid-template-columns: 252px minmax(0, 1fr) 212px; gap: 48px; max-width: 1320px; margin: 0 auto; padding: 28px 26px 0; }
-.is-legal .shell { grid-template-columns: minmax(0, 1fr) 212px; max-width: 1060px; }
-.is-index .shell { grid-template-columns: 252px minmax(0, 1fr); }
-.side { position: sticky; top: 92px; align-self: start; max-height: calc(100vh - 110px); overflow: auto; scrollbar-width: none; }
-.side__menu summary { display: flex; align-items: center; justify-content: space-between; padding: 4px 12px 12px; font: 500 11.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); list-style: none; cursor: default; }
-.side__menu summary::-webkit-details-marker { display: none; }
-.side__menu summary svg { display: none; width: 16px; height: 16px; }
-.side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.side a { position: relative; display: flex; align-items: center; gap: 11px; padding: 8px 12px; border-radius: 11px; color: var(--muted); text-decoration: none; font-size: 14.5px; line-height: 1.35; transition: background .25s, color .25s; }
-.side a:hover { color: var(--ink); background: rgba(255,255,255,.04); }
-.side a[aria-current] { color: var(--ink); background: linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-.side a[aria-current]::before { content: ""; position: absolute; left: -2px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 8px var(--signal); }
 
-/* a guide's small world */
-.pl { flex: none; position: relative; display: inline-block; width: 14px; height: 14px; border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.85), var(--a) 34%, var(--b) 78%, #050608); box-shadow: 0 0 10px -2px var(--a); }
-.pl::after { content: ""; position: absolute; left: -32%; right: -32%; top: 44%; height: 2px; margin-top: -1px; border-radius: 2px; border: 1px solid color-mix(in srgb, var(--a) 70%, white); border-left-color: transparent; border-right-color: transparent; transform: rotate(-18deg); opacity: .0; }
-.pl--lg { width: 40px; height: 40px; }
-.pl--lg::after { opacity: .7; height: 12px; margin-top: -6px; border-radius: 50%; border-width: 1.5px; border-top-color: transparent; }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
-
-/* the page */
-.doc { min-width: 0; max-width: 760px; padding-bottom: 40px; animation: rise .8s var(--out) both; }
-.is-legal .doc { max-width: 780px; }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-.doc__eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 0; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.doc__h1 { margin: 18px 0 0; font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.4vw, 50px); line-height: 1.08; letter-spacing: -.04em; text-wrap: balance;
-  background: linear-gradient(180deg, #fff 30%, #c9c6bd); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.doc__lede { margin: 18px 0 0; max-width: 62ch; color: var(--muted); font-size: 18.5px; line-height: 1.6; text-wrap: pretty; }
-.doc__rule { height: 1px; margin: 34px 0 6px; background: linear-gradient(90deg, rgba(76,208,192,.55), rgba(47,107,255,.35) 30%, rgba(255,255,255,.06) 70%, transparent); }
-.doc__body > :first-child { margin-top: 26px; }
-.doc__body h2 { position: relative; margin: 52px 0 0; font-family: var(--display); font-weight: 500; font-size: 21px; line-height: 1.3; letter-spacing: -.03em; }
-.doc__body h2 a { color: inherit; text-decoration: none; }
-.doc__body h2 a::before { content: "#"; position: absolute; left: -24px; color: var(--teal); opacity: 0; transition: opacity .2s, transform .3s var(--out); transform: translateX(4px); font-family: var(--mono); font-weight: 400; }
-.doc__body h2:hover a::before { opacity: .9; transform: none; }
-.doc__body h2:target { animation: flash 1.6s var(--out); }
-@keyframes flash { 0% { text-shadow: 0 0 22px rgba(76,208,192,.9); } }
-.doc__body p, .doc__body ul, .doc__body ol, .doc__body pre { margin: 14px 0 0; color: #dedbd3; }
-.doc__body .summary { color: var(--faint); font: 500 12.5px/1.5 var(--mono); letter-spacing: .04em; }
-.doc__body ul { padding-left: 0; list-style: none; }
-.doc__body ul > li { position: relative; padding-left: 24px; }
-.doc__body ul > li + li { margin-top: 8px; }
-.doc__body ul > li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #e6fffb, var(--teal) 55%, #0d5e56); box-shadow: 0 0 8px rgba(76,208,192,.5); }
-.doc__body ol { padding-left: 22px; }
-.doc__body b, .doc__body strong { color: var(--ink); font-weight: 600; }
-.doc__body code { font: .88em var(--mono); padding: .14em .42em; border-radius: 7px; background: rgba(255,255,255,.065); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); color: #e9e6ff; overflow-wrap: anywhere; }
-.doc__body pre { position: relative; padding: 16px 18px; border-radius: 14px; overflow-x: auto; background: linear-gradient(180deg, rgba(20,21,28,.9), rgba(10,11,15,.9)); box-shadow: inset 0 0 0 1px var(--line-2), 0 20px 40px -30px rgba(0,0,0,.9); }
-.doc__body pre code { padding: 0; background: none; box-shadow: none; overflow-wrap: normal; }
-.doc__body .pages { list-style: none; padding: 0; display: grid; gap: 12px; margin-top: 30px; }
-.doc__body .pages > li { padding: 0; }
-.doc__body .pages > li::before { display: none; }
-.doc__body .pages a { display: block; padding: 18px 20px; border-radius: 16px; color: var(--ink); text-decoration: none; background: rgba(16,17,22,.75); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s, transform .3s var(--out); }
-.doc__body .pages a:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--line-2), 0 20px 40px -24px rgba(120,150,255,.5); }
-.doc__body .pages b { display: block; }
-.doc__body .pages span { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; }
-
-/* the guides' index */
-.gcards { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.gcard { position: relative; display: grid; grid-template-columns: 40px 1fr 16px; grid-template-rows: auto auto; column-gap: 16px; row-gap: 4px; align-items: start; height: 100%; padding: 20px 20px 22px; border-radius: 18px; overflow: hidden; color: var(--ink); text-decoration: none;
-  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--a) 14%, transparent), transparent 55%), rgba(14,15,19,.8); box-shadow: inset 0 0 0 1px var(--line); transition: transform .4s var(--out), box-shadow .4s var(--out); }
-.gcard:hover { color: var(--ink); transform: translateY(-3px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a) 40%, transparent), 0 26px 50px -28px color-mix(in srgb, var(--a) 70%, transparent); }
-.gcard .pl { grid-row: 1 / 3; margin-top: 2px; transition: transform .8s var(--out); }
-.gcard:hover .pl { transform: rotate(-20deg) scale(1.08); }
-.gcard b { font-weight: 600; font-size: 16px; letter-spacing: -.01em; }
-.gcard span { grid-column: 2; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
-.gcard svg { grid-column: 3; grid-row: 1; width: 16px; height: 16px; margin-top: 4px; color: var(--faint); transition: transform .3s var(--out), color .3s; }
-.gcard:hover svg { transform: translateX(3px); color: var(--ink); }
-
-/* previous and next */
-.pns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 64px; }
-.pn { display: grid; gap: 6px; padding: 16px 18px; border-radius: 16px; text-decoration: none; color: var(--ink); background: rgba(14,15,19,.7); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .3s, transform .3s var(--out); }
-.pn:hover { color: var(--ink); transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--line-2), 0 20px 40px -26px rgba(120,150,255,.55); }
-.pn--next { text-align: right; }
-.pn__k { font: 500 11.5px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
-.pn__t { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
-.pn--next .pn__t { justify-content: flex-end; }
-
-/* what is on this page */
-.toc { position: sticky; top: 100px; align-self: start; padding-top: 30px; }
-.toc__h { margin: 0 0 10px; font: 500 11.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
-.toc ul { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 1px solid var(--line); }
-.toc a { position: relative; display: block; padding: 5px 0; color: var(--faint); text-decoration: none; font-size: 13.5px; line-height: 1.4; transition: color .2s; }
-.toc a:hover { color: var(--ink); }
-.toc a.on { color: var(--ink); }
-.toc a.on::before { content: ""; position: absolute; left: -15px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
-
-/* languages and the foot */
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 72px; padding: 22px 0 40px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13.5px; }
-.foot__c { margin: 0; }
-.lang summary { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 11px; list-style: none; cursor: pointer; color: var(--muted); background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line); }
-.lang summary::-webkit-details-marker { display: none; }
-.lang summary:hover { color: var(--ink); }
-.lang summary svg { width: 15px; height: 15px; }
-.lang__k { color: var(--faint); }
-.lang .langs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-width: 560px; }
-.lang .langs a { padding: 5px 10px; border-radius: 9px; color: var(--muted); text-decoration: none; font-size: 13.5px; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 1px var(--line); }
-.lang .langs a:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
-.lang[open] summary { color: var(--ink); }
-
-@media (max-width: 1180px) {
-  .shell { grid-template-columns: 232px minmax(0, 1fr); gap: 40px; }
-  .is-legal .shell { grid-template-columns: minmax(0, 1fr); }
-  .toc { display: none; }
+/* The download page: one big button for the visitor's own computer, the other builds below, each on its own world. */
+.dl { max-width: 1120px; margin: 0 auto; padding: 40px 24px 40px; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center; min-height: 520px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; font: 500 11.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #a9c4ff; }
+.eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+h1 { margin: 0; font: 500 clamp(38px, 5.4vw, 66px)/1.04 var(--display); letter-spacing: -.035em; }
+h1 em { font-style: normal; background: linear-gradient(100deg, #a9c4ff, #4cd0c0 55%, #ffd2b0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { margin: 20px 0 30px; max-width: 520px; color: var(--muted); font-size: 18px; line-height: 1.6; }
+.go { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 14px; min-height: 62px; padding: 10px 26px 10px 14px; border-radius: 18px; color: #0b0c10; text-decoration: none; background: linear-gradient(180deg, #ffffff, #dfe6f7); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 24px 60px -20px rgba(140,170,255,.9); transition: transform .35s var(--out), box-shadow .35s var(--out); }
+.go:hover { color: #0b0c10; transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 30px 70px -18px rgba(140,170,255,1); }
+.go::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.95) 50%, transparent 65%); transform: translateX(-120%); animation: shine 4.5s var(--out) 1.2s infinite; }
+@keyframes shine { 0%, 60% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+.go__os { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #0b0c10; color: #fff; flex: none; }
+.go__os svg { width: 22px; height: 22px; }
+.go b { display: block; font: 600 17px/1.2 var(--sans); }
+.go small { display: block; font: 500 12px/1.3 var(--mono); color: #4a4f5c; letter-spacing: .02em; }
+.alts { margin: 14px 0 0; font-size: 14px; color: var(--faint); }
+.alts a { color: var(--muted); }
+.note { display: flex; gap: 10px; margin: 26px 0 0; max-width: 520px; padding: 12px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.55; color: var(--muted); background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px var(--line); }
+.note i { flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; display: grid; place-items: center; font: 600 11px/1 var(--mono); font-style: normal; color: #0b0c10; background: #ffd2b0; }
+.note b { color: var(--ink); font-weight: 600; }
+/* the scene: a desktop with the app in it, the crew circling */
+.scene { position: relative; aspect-ratio: 1 / 1; max-width: 520px; width: 100%; justify-self: center; }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene__win { position: absolute; left: 14%; right: 14%; top: 27%; bottom: 27%; border-radius: 14px; overflow: hidden; background: #05060a; box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 40px 90px -30px rgba(47,107,255,.75); transform: perspective(900px) rotateY(-12deg) rotateX(6deg); animation: float 7s ease-in-out infinite; }
+.scene__win img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.scene__bar { position: absolute; left: 0; right: 0; top: 0; height: 9%; display: flex; gap: 5px; align-items: center; padding-left: 9px; background: rgba(10,11,15,.9); }
+.scene__bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.22); }
+.scene__win img { position: absolute; top: 9%; height: 91%; }
+@keyframes float { 50% { transform: perspective(900px) rotateY(-9deg) rotateX(4deg) translateY(-8px); } }
+/* every build */
+.plats { margin: 60px 0 0; }
+.plats h2 { margin: 0 0 6px; font: 500 clamp(24px, 3vw, 34px)/1.15 var(--display); letter-spacing: -.03em; }
+.plats > p { margin: 0 0 26px; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 22px; border-radius: 22px; background: radial-gradient(130% 90% at 100% 0%, var(--g, rgba(47,107,255,.16)), rgba(12,13,18,.92) 58%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), 0 30px 70px -40px rgba(0,0,0,.9); transition: transform .4s var(--out), box-shadow .4s var(--out); }
+.card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 36px 80px -40px var(--gl, rgba(47,107,255,.7)); }
+.card[data-mine] { box-shadow: inset 0 0 0 1.5px rgba(169,196,255,.55), 0 30px 70px -36px rgba(47,107,255,.7); }
+.card__pl { position: absolute; right: -18px; top: -18px; width: 118px; height: 118px; pointer-events: none; }
+.card__os { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); color: #fff; }
+.card__os svg { width: 22px; height: 22px; }
+.card h3 { margin: 16px 0 2px; font: 600 20px/1.2 var(--sans); letter-spacing: -.02em; }
+.card h3 small { margin-left: 8px; font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #a9c4ff; vertical-align: 3px; }
+.card > p { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.files { display: grid; gap: 8px; margin-top: auto; }
+.file { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 13px; color: var(--ink); text-decoration: none; background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transition: background .2s, box-shadow .2s; }
+.file:hover { color: var(--ink); background: rgba(255,255,255,.09); box-shadow: inset 0 0 0 1px rgba(169,196,255,.4); }
+.file b { font-weight: 600; font-size: 14px; }
+.file span { margin-left: auto; font: 500 11.5px/1 var(--mono); color: var(--faint); }
+.file svg { width: 16px; height: 16px; color: #a9c4ff; flex: none; }
+.first { margin: 14px 0 0; padding: 0; list-style: none; font-size: 12.5px; line-height: 1.5; color: var(--faint); }
+.first code { font: 12px var(--mono); color: var(--muted); }
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.more a { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 20px; color: var(--ink); text-decoration: none; background: rgba(12,13,18,.85); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); transition: box-shadow .3s, transform .3s var(--out); }
+.more a:hover { color: var(--ink); transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(169,196,255,.4); }
+.more b { display: block; font-weight: 600; } .more span { display: block; color: var(--muted); font-size: 13.5px; }
+.more canvas { width: 46px; height: 46px; flex: none; }
+.ver { margin: 28px 0 0; text-align: center; font: 500 12px/1.6 var(--mono); color: var(--faint); letter-spacing: .04em; }
+.foot { max-width: 1120px; margin: 40px auto 0; padding: 26px 24px 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; color: var(--faint); font-size: 13px; }
+.foot a { color: var(--muted); text-decoration: none; } .foot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 10px; min-height: 0; }
+  .scene { order: -1; max-width: 360px; }
+  .grid, .more { grid-template-columns: 1fr; }
+  .go { width: 100%; }
 }
-@media (max-width: 860px) {
-  .shell, .is-index .shell { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 16px 0; }
-  .side { position: static; max-height: none; overflow: visible; margin-top: 6px; }
-  .side__menu { border-radius: 14px; background: rgba(14,15,19,.8); box-shadow: inset 0 0 0 1px var(--line); }
-  .side__menu summary { padding: 12px 14px; cursor: pointer; color: var(--muted); }
-  .side__menu summary svg { display: block; transition: transform .3s var(--out); }
-  .side__menu[open] summary svg { transform: rotate(180deg); }
-  .side__menu ul { padding: 0 6px 8px; }
-  .gcards { grid-template-columns: 1fr; }
-  .doc__body h2 a::before { display: none; }
-}
-@media (max-width: 540px) {
-  .top { padding: 8px 10px; }
-  .top__in { height: 52px; padding: 0 8px 0 12px; gap: 8px; }
-  .brand { font-size: 17px; } .brand img { width: 26px; height: 26px; }
-  .top__cta { height: 36px; padding: 0 12px; font-size: 13px; }
-  .top__sep, .top__crumb { font-size: 13.5px; }
-  .doc__lede { font-size: 17px; }
-  .pns { grid-template-columns: 1fr; }
-  .pn--next { text-align: left; } .pn--next .pn__t { justify-content: flex-start; }
-}
-@media (max-width: 380px) { .top__sep, .top__crumb { display: none; } }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .go::after, .scene__win { animation: none; } }
 </style>
-<!-- page-css --><!-- /page-css -->
 </head>
-<body class="is-legal">
+<body>
 <div class="space" aria-hidden="true"></div>
 <header class="top"><div class="top__in">
   <a class="brand" href="/" aria-label="Back to Orbit"><img src="/media/mark/mark-128.png" width="30" height="30" alt=""><span aria-hidden="true">orb<span class="brand__i">ı</span>t</span></a>
   <span class="top__sep" aria-hidden="true">/</span>
-  <a class="top__crumb" href="/docs">Docs</a>
+  <a class="top__crumb" href="/download">Download</a>
   <a class="top__cta" href="/#invite">Request an invite</a>
 </div></header>
-<div class="shell">
+<main class="dl" id="main">
+  <section class="hero">
+    <div>
+      <p class="eyebrow"><i aria-hidden="true"></i>Orbit for desktop · v<span data-ver>0.8.23</span></p>
+      <h1>Your crew, <em>one click away.</em></h1>
+      <p class="lede">The whole workspace in its own window: channels, your agents and what waits for you, with notifications, a menu bar companion and your computer ready for agents to use when you allow it.</p>
+      <a class="go" id="go" href="https://app.orbitteam.io/api/desktop/download/0.8.23/orbit_0.8.23_universal.dmg" data-target="darwin" download>
+        <span class="go__os" id="go-os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.7-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg></span>
+        <span><b id="go-t">Download for macOS</b><small id="go-s">Universal · Apple silicon and Intel · .dmg</small></span>
+      </a>
+      <p class="alts" id="alts">Also for <a href="#macos">macOS</a>, <a href="#windows">Windows</a> and <a href="#linux">Linux</a>. Or <a href="https://app.orbitteam.io/login">open Orbit in your browser</a>.</p>
+      <p class="note" id="note"><i aria-hidden="true">!</i><span id="note-t"><b>First open on a Mac:</b> macOS may say it can't check the app. Open System Settings › Privacy &amp; Security and choose <b>Open Anyway</b>. You only do this once.</span></p>
+    </div>
+    <div class="scene" aria-hidden="true"><canvas id="scene"></canvas><div class="scene__win"><div class="scene__bar"><i></i><i></i><i></i></div><img src="/media/app/desk-overview.webp" alt=""></div></div>
+  </section>
 
-<main class="doc" id="main">
-  <p class="doc__eyebrow"><i class="dot" aria-hidden="true"></i>Orbit</p>
-  <h1 class="doc__h1">Download Orbit</h1>
-  <p class="doc__lede">Orbit Cloud runs in any browser. The desktop and phone apps are in beta and are not available for download yet.</p>
-  <div class="doc__rule" aria-hidden="true"></div>
-  <article class="doc__body"><!-- body --><ul class="pages">
-<li><a href="https://app.orbitteam.io/login"><b>Open Orbit in the browser</b><span>Sign in to your workspace on Orbit Cloud</span></a></li>
-<li><a href="mailto:contact@orbitteam.io"><b>Your own servers</b><span>Orbit is available by license: write to contact@orbitteam.io</span></a></li>
-</ul>
-<!-- /body --></article>
-  
-  
-  <footer class="foot">
-    <details class="lang"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.4 5.3 3.4 8.5s-1 6-3.4 8.5c-2.4-2.5-3.4-5.3-3.4-8.5s1-6 3.4-8.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="lang__k">Language</span> English</summary><nav class="langs" aria-label="Language"><!-- langs --><!-- /langs --></nav></details>
-    <p class="foot__c">© 2026 Cyryx Labs LLC</p>
-  </footer>
+  <section class="plats" aria-labelledby="all-h">
+    <h2 id="all-h">Every computer your team uses</h2>
+    <p>The same app everywhere. It updates itself when a new version is out.</p>
+    <div class="grid">
+      <article class="card" id="macos" data-os="mac" style="--g: rgba(169,196,255,.18); --gl: rgba(169,196,255,.6)"><canvas class="card__pl" data-agent="argo"></canvas>
+        <span class="card__os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.7-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg></span><h3>macOS<small>Universal</small></h3><p>One build for Apple silicon and Intel Macs, macOS 11 or later.</p>
+        <div class="files"><a class="file" href="https://app.orbitteam.io/api/desktop/download/0.8.23/orbit_0.8.23_universal.dmg" data-target="darwin" data-kind="main" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><b>Orbit for Mac</b><span>dmg</span></a></div>
+        <p class="first">First open: System Settings › Privacy &amp; Security › <b>Open Anyway</b>.</p>
+      </article>
+      <article class="card" id="windows" data-os="win" style="--g: rgba(76,208,192,.16); --gl: rgba(76,208,192,.55)"><canvas class="card__pl" data-agent="lyra"></canvas>
+        <span class="card__os"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.3l7.4-1v7.1H3zm0 13.4l7.4 1v-7H3zm8.3 1.1L21 21v-8.4h-9.7zm0-15.6v7.2H21V3z"/></svg></span><h3>Windows<small>10 and 11</small></h3><p>Installer for most PCs (x64) and for ARM laptops.</p>
+        <div class="files"><a class="file" href="https://app.orbitteam.io/api/desktop/download/0.8.23/orbit_0.8.23_x64-setup.exe" data-target="windows" data-kind="main" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><b>Windows · x64</b><span>exe</span></a><a class="file" href="https://app.orbitteam.io/api/desktop/download/0.8.23/orbit_0.8.23_arm64-setup.exe" data-target="windows-arm64" data-kind="main" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><b>Windows · ARM64</b><span>exe</span></a></div>
+        <p class="first">If SmartScreen says "Windows protected your PC", choose <b>More info</b>, then <b>Run anyway</b>.</p>
+      </article>
+      <article class="card" id="linux" data-os="linux" style="--g: rgba(255,190,110,.15); --gl: rgba(255,190,110,.5)"><canvas class="card__pl" data-agent="orion"></canvas>
+        <span class="card__os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.2 0-3.4 1.8-3.4 4.2 0 1.6.2 2.6-.8 4.2-1.1 1.8-2.6 3.6-2.6 6 0 1.4.9 2.6 2.4 2.6h8.8c1.5 0 2.4-1.2 2.4-2.6 0-2.4-1.5-4.2-2.6-6-1-1.6-.8-2.6-.8-4.2C15.4 4.8 14.2 3 12 3z"/><circle cx="10.5" cy="8" r=".6" fill="currentColor"/><circle cx="13.5" cy="8" r=".6" fill="currentColor"/><path d="M10.8 10.2h2.4l-1.2 1.1z"/></svg></span><h3>Linux<small>x64</small></h3><p>A .deb for Debian and Ubuntu, and an AppImage for every other distribution.</p>
+        <div class="files"><a class="file" href="https://app.orbitteam.io/api/desktop/download/0.8.23/orbit_0.8.23_amd64.deb" data-target="linux" data-kind="main" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><b>Debian, Ubuntu</b><span>deb</span></a><a class="file" href="https://app.orbitteam.io/api/desktop/download/0.8.23/orbit_0.8.23_amd64.AppImage" data-target="linux" data-kind="appimage" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><b>AppImage</b><span>AppImage</span></a></div>
+        <p class="first"><code>sudo apt install ./orbit_0.8.23_amd64.deb</code>, or make the AppImage executable and open it.</p>
+      </article>
+    </div>
+    <div class="more">
+      <a href="https://app.orbitteam.io/login"><canvas data-agent="kepler"></canvas><span><b>In your browser</b><span>Nothing to install: sign in on Orbit Cloud from any computer.</span></span></a>
+      <a href="https://app.orbitteam.io/login"><canvas data-agent="nova"></canvas><span><b>On your phone</b><span>Use Orbit in your phone's browser today. The iPhone and Android apps are on their way.</span></span></a>
+    </div>
+    <p class="ver" id="ver">Version <span data-ver>0.8.23</span> · <span id="ver-d">from Cyryx Labs</span></p>
+  </section>
 </main>
-
-</div>
+<footer class="foot"><span>© 2026 Cyryx Labs LLC</span><nav><a href="/">Orbit</a><a href="/docs">Docs</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:contact@orbitteam.io">contact@orbitteam.io</a></nav></footer>
+<script src="/agent-engine.js"></script>
 <script>
 (function () {
   "use strict";
-  /* On a phone the guides fold into one menu, closed; on a wide screen they stay open beside the page. */
-  var menu = document.querySelector(".side__menu"), narrow = window.matchMedia && matchMedia("(max-width: 860px)");
-  function fold() { if (menu) menu.open = !(narrow && narrow.matches); }
-  fold(); if (narrow && narrow.addEventListener) narrow.addEventListener("change", fold);
-  /* What is on this page follows the reading. */
-  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
-  if (links.length && "IntersectionObserver" in window) {
-    var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean), cur = null;
-    function bottom() { return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4; }
-    function mark(id) { if (bottom()) id = heads[heads.length - 1].id; if (id === cur) return; cur = id; links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); }); }
-    var io = new IntersectionObserver(function () {
-      var best = null; heads.forEach(function (h) { if (h.getBoundingClientRect().top < window.innerHeight * 0.35) best = h; });
-      mark((best || heads[0]).id);
-    }, { rootMargin: "0px 0px -60% 0px", threshold: [0, 1] });
-    heads.forEach(function (h) { io.observe(h); });
-    addEventListener("scroll", function () { var best = null; heads.forEach(function (h) { if (h.getBoundingClientRect().top < window.innerHeight * 0.35) best = h; }); mark((best || heads[0]).id); }, { passive: true });
+  var $ = function (id) { return document.getElementById(id); }, API = "https://app.orbitteam.io/api/desktop/latest";
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ICON = { mac: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.7-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>', win: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.3l7.4-1v7.1H3zm0 13.4l7.4 1v-7H3zm8.3 1.1L21 21v-8.4h-9.7zm0-15.6v7.2H21V3z"/></svg>', linux: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.2 0-3.4 1.8-3.4 4.2 0 1.6.2 2.6-.8 4.2-1.1 1.8-2.6 3.6-2.6 6 0 1.4.9 2.6 2.4 2.6h8.8c1.5 0 2.4-1.2 2.4-2.6 0-2.4-1.5-4.2-2.6-6-1-1.6-.8-2.6-.8-4.2C15.4 4.8 14.2 3 12 3z"/><circle cx="10.5" cy="8" r=".6" fill="currentColor"/><circle cx="13.5" cy="8" r=".6" fill="currentColor"/><path d="M10.8 10.2h2.4l-1.2 1.1z"/></svg>' };
+  /* Which computer is this: the browser's own hints first, then its user agent. ARM Windows can't be told from x64 in most browsers, so x64 leads and ARM is one line below. */
+  var ua = navigator.userAgent || "", plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  var os = /Mac|iPhone|iPad/i.test(plat + ua) ? (/iPhone|iPad|Android/i.test(ua) ? "phone" : "mac") : /Win/i.test(plat + ua) ? "win" : /Android/i.test(ua) ? "phone" : /Linux|X11/i.test(plat + ua) ? "linux" : "mac";
+  var PICK = {
+    mac: { t: "Download for macOS", s: "Universal · Apple silicon and Intel · .dmg", target: "darwin", note: '<b>First open on a Mac:</b> macOS may say it can\'t check the app. Open System Settings › Privacy &amp; Security and choose <b>Open Anyway</b>. You only do this once.' },
+    win: { t: "Download for Windows", s: "Windows 10 and 11 · x64 · .exe", target: "windows", note: '<b>First open on Windows:</b> SmartScreen may say "Windows protected your PC". Choose <b>More info</b>, then <b>Run anyway</b>. On an ARM laptop, <a href="#windows">take the ARM64 installer</a>.' },
+    linux: { t: "Download for Linux", s: "Debian and Ubuntu · x64 · .deb", target: "linux", note: '<b>Other distributions:</b> <a href="#linux">take the AppImage</a>, make it executable and open it.' }
+  };
+  var card = document.querySelector('.card[data-os="' + os + '"]'); if (card) card.setAttribute("data-mine", "");
+  if (os === "phone") {
+    $("go").href = "https://app.orbitteam.io/login"; $("go").removeAttribute("download");
+    $("go-t").textContent = "Open Orbit on this phone"; $("go-s").textContent = "In the browser · the store apps are on their way";
+    $("note").hidden = true;
+  } else {
+    var p = PICK[os]; $("go-t").textContent = p.t; $("go-s").textContent = p.s; $("go-os").innerHTML = ICON[os]; $("note-t").innerHTML = p.note;
+    var mainFile = document.querySelector('.file[data-target="' + p.target + '"][data-kind="main"]'); if (mainFile) $("go").href = mainFile.href;
   }
+  /* The newest build, from the app's own server: links follow each release without touching this page. */
+  var TARGETS = [["darwin", "arm64"], ["windows", "x64"], ["windows", "arm64"], ["linux", "x64"]];
+  TARGETS.forEach(function (q) {
+    var key = q[0] === "windows" && q[1] === "arm64" ? "windows-arm64" : q[0];
+    fetch(API + "?target=" + q[0] + "&arch=" + q[1]).then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+      if (!rel || !rel.url) return;
+      Array.prototype.forEach.call(document.querySelectorAll('.file[data-target="' + key + '"]'), function (a) {
+        if (a.getAttribute("data-kind") === "appimage") { if (rel.appImage && rel.appImage.url) a.href = rel.appImage.url; } else a.href = rel.url;
+      });
+      if (os !== "phone" && PICK[os] && PICK[os].target === key) $("go").href = rel.url;
+      if (rel.version) Array.prototype.forEach.call(document.querySelectorAll("[data-ver]"), function (e) { e.textContent = rel.version; });
+    }).catch(function () {});
+  });
+  /* The Orbis on each card, drawn by the app's own engine. */
+  var OE = window.OrbitEngine, AG = { argo: ["sky", "ring", "round"], lyra: ["teal", "ice", "happy"], orion: ["amber", "giant", "wide"], nova: ["rose", "twin", "happy"], kepler: ["teal", null, "happy"] };
+  var cvs = Array.prototype.slice.call(document.querySelectorAll("canvas[data-agent]"));
+  function size(c) { var r = c.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1); c.width = r.width * d; c.height = r.height * d; return d; }
+  function frame(t) {
+    t = t / 1000;
+    cvs.forEach(function (c, i) {
+      var x = c.getContext("2d"), d = c._d || (c._d = size(c)), w = c.width / d, A = AG[c.getAttribute("data-agent")];
+      x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, w); if (!OE || !A) return;
+      var s = w * .78, bob = reduced ? 0 : Math.sin(t * 1.2 + i) * w * .02;
+      var o = { color: A[0], eyes: A[2], pose: OE.idlePose(reduced ? 0 : t, i + 1, { every: 14 }), satellite: { angle: reduced ? 2 : t * .9 + i, color: OE.SATELLITE_COLORS.idle } };
+      if (A[1]) o.world = A[1];
+      if (c.getAttribute("data-agent") === "kepler" && OE.drawAccessory) { o.satellite = undefined; o.after = function (cx, ss, fr) { OE.drawAccessory(cx, ss, "armilla", fr, t, false); }; }
+      OE.drawAgent(x, (w - s) / 2, (w - s) / 2 + bob, s, o);
+    });
+    scene(t);
+    if (!reduced) requestAnimationFrame(frame);
+  }
+  /* The scene: an orbit around the app's window with the crew on it, the front half over the window. */
+  var sc = $("scene"), crew = ["argo", "lyra", "orion", "nova"];
+  function scene(t) {
+    if (!sc) return; var x = sc.getContext("2d"), d = sc._d || (sc._d = size(sc)), w = sc.width / d, h = sc.height / d;
+    x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2, rx = w * .47, ry = h * .2, tilt = -.32;
+    x.save(); x.translate(cx, cy); x.rotate(tilt); x.strokeStyle = "rgba(169,196,255,.28)"; x.setLineDash([3, 6]); x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); x.stroke(); x.restore();
+    if (!OE) return;
+    crew.forEach(function (n, i) {
+      var a = (reduced ? 0 : t * .18) + i * Math.PI / 2, ex = rx * Math.cos(a), ey = ry * Math.sin(a);
+      if (Math.sin(a) < 0) return; /* the far half passes behind the window */
+      var px = cx + ex * Math.cos(tilt) - ey * Math.sin(tilt), py = cy + ex * Math.sin(tilt) + ey * Math.cos(tilt), s = w * .13, A = AG[n];
+      OE.drawAgent(x, px - s / 2, py - s / 2, s, { color: A[0], world: A[1], eyes: A[2], pose: OE.idlePose(reduced ? 0 : t, i + 3, { every: 12 }), satellite: { angle: t + i, color: OE.SATELLITE_COLORS.idle } });
+    });
+  }
+  addEventListener("resize", function () { cvs.concat(sc).forEach(function (c) { c._d = 0; }); });
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>

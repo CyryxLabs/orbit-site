@@ -1,0 +1,133 @@
+/* The hero: a painted horizon with Kepler large and four Orbis on its mirror floor, placed in the picture's own pixels;
+   the crew of the "Meet the Orbis" band; and the Orbis that sit on the footer's line. The sky lives too: stars twinkle,
+   a shooting star crosses now and then, the sun on the rim breathes and the floor ripples. */
+(function () {
+  "use strict";
+  var O = window.OrbiSprites;
+  var hero = document.querySelector(".hero");
+  var stage = hero.querySelector(".stage"), layer = hero.querySelector(".orbis"), copy = hero.querySelector(".hero__copy");
+  var PW = 1600, PH = 893, FLOOR = 733;
+  var CAST = [
+    { n: "kepler", cx: 1168, cy: 452, r: 200, z: 1, amp: 0.014, floor: FLOOR + 2 },
+    { n: "argo", cx: 940, cy: 722, r: 56, z: 2 },
+    { n: "nova", cx: 1230, cy: 720, r: 60, z: 2 },
+    { n: "vega", cx: 1080, cy: 750, r: 68, z: 3 },
+    { n: "cosmo", cx: 1372, cy: 748, r: 58, z: 4 }
+  ];
+  var SKY = { fx: 834, fy: 717, fl: FLOOR };
+  stage.style.setProperty("--fx", (SKY.fx / PW * 100) + "%");
+  stage.style.setProperty("--fy0", (SKY.fy / PH * 100) + "%");
+  stage.style.setProperty("--fl", (SKY.fl / PH * 100) + "%");
+  var s = 1;
+
+  function layout() {
+    var W = hero.clientWidth, H = hero.clientHeight, ox, oy;
+    if (W >= 900) {
+      s = Math.max(W / PW, H / PH);
+      s = Math.min(s, (W * 0.6) / (1430 - 760));
+      ox = Math.min(0, Math.max(W - PW * s, W * 0.985 - 1430 * s));
+      oy = H - PH * s + Math.max(0, PH * s - H) * 0.15;
+      if (PH * s < H) oy = H - PH * s;
+    } else {
+      s = W / 740;
+      ox = -760 * s;
+      var top = copy.offsetTop + copy.offsetHeight;
+      oy = top - 250 * s;
+      hero.style.height = Math.round(oy + (FLOOR + 110) * s) + "px";
+    }
+    hero.style.setProperty("--s", s);
+    hero.style.setProperty("--ox", ox + "px");
+    hero.style.setProperty("--oy", oy + "px");
+  }
+
+  /* ---- the sky ---- */
+  var sky = hero.querySelector(".sky"), sctx = sky.getContext("2d"), stars = [], shoot = null, nextShoot = 5;
+  function seedStars() {
+    var im = hero.querySelector(".plate"), c = document.createElement("canvas");
+    c.width = 400; c.height = Math.round(400 * PH / PW);
+    var x = c.getContext("2d"), d;
+    x.drawImage(im, 0, 0, c.width, c.height);
+    try { d = x.getImageData(0, 0, c.width, c.height).data; } catch (e) { return; }
+    stars = [];
+    for (var k = 0; stars.length < 150 && k < 5000; k++) {
+      var u = Math.random(), v = Math.random() * (SKY.fl / PH - 0.05);
+      var i = ((Math.floor(v * c.height) * c.width) + Math.floor(u * c.width)) * 4;
+      if (d[i] + d[i + 1] + d[i + 2] > 110) continue; // only dark sky, never on the planet
+      stars.push({ u: u, v: v, r: 0.35 + Math.pow(Math.random(), 3) * 1.2, ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 1.8, warm: Math.random() < 0.18 });
+    }
+  }
+  function drawSky(t, dt, resting) {
+    var dpr = Math.min(2, devicePixelRatio || 1), w = PW * s, h = PH * s;
+    if (sky.width !== Math.round(w * dpr)) { sky.width = Math.round(w * dpr); sky.height = Math.round(h * dpr); }
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sctx.clearRect(0, 0, w, h);
+    var k = Math.max(0.8, s);
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i], a = 0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.sin(t * st.sp + st.ph), 2);
+      sctx.globalAlpha = a; sctx.fillStyle = st.warm ? "#ffe9cf" : "#dfeaff";
+      sctx.beginPath(); sctx.arc(st.u * w, st.v * h, st.r * k, 0, 6.283); sctx.fill();
+      if (st.r > 1.15 && a > 0.8) {
+        sctx.globalAlpha = (a - 0.8) * 2.5;
+        sctx.fillRect(st.u * w - 4 * k, st.v * h - 0.25, 8 * k, 0.5); sctx.fillRect(st.u * w - 0.25, st.v * h - 4 * k, 0.5, 8 * k);
+      }
+    }
+    if (!resting) {
+      if (!shoot && t > nextShoot) shoot = { t: t, x: (0.05 + Math.random() * 0.35) * w, y: (0.06 + Math.random() * 0.22) * h };
+      if (shoot) {
+        var p = (t - shoot.t) / 0.9;
+        if (p >= 1) { shoot = null; nextShoot = t + 7 + Math.random() * 9; }
+        else {
+          var L = 150 * s, dx = Math.cos(0.42), dy = Math.sin(0.42);
+          var hx = shoot.x + p * 420 * s * dx, hy = shoot.y + p * 420 * s * dy;
+          var g = sctx.createLinearGradient(hx - L * dx, hy - L * dy, hx, hy);
+          g.addColorStop(0, "rgba(200,225,255,0)"); g.addColorStop(1, "rgba(235,245,255,.95)");
+          sctx.globalAlpha = Math.sin(p * Math.PI); sctx.strokeStyle = g; sctx.lineWidth = 1.3 * k; sctx.lineCap = "round";
+          sctx.beginPath(); sctx.moveTo(hx - L * dx, hy - L * dy); sctx.lineTo(hx, hy); sctx.stroke();
+        }
+      }
+    }
+    sctx.globalAlpha = 1;
+  }
+
+  /* ---- the crew band and the footer ---- */
+  var CREW = ["kepler", "argo", "vega", "lyra", "orion", "nova", "cosmo"];
+  var crewActors = [];
+
+  O.load().then(function (m) {
+    layout();
+    CAST.forEach(function (c, i) {
+      var sp = m[c.n], wd = c.r / sp.sphere.r, hd = wd * (sp.h / sp.w);
+      var x = c.cx - sp.sphere.x * wd, y = c.cy - sp.sphere.y * hd;
+      var floor = ((c.floor != null ? c.floor : c.cy + c.r) - y) / wd;
+      var a = O.make(c.n, { amp: c.amp || 0.022, delay: 0.25 + i * 0.22, floor: floor });
+      a.el.style.cssText += ";position:absolute;left:calc(" + x + "px * var(--s));top:calc(" + y + "px * var(--s));width:calc(" + wd + "px * var(--s));z-index:" + c.z;
+      layer.appendChild(a.el);
+    });
+    O.watch(hero);
+    var pl = hero.querySelector(".plate");
+    if (pl.complete && pl.naturalWidth) seedStars(); else pl.addEventListener("load", seedStars, { once: true });
+    O.onFrame(drawSky);
+
+    var cs = document.getElementById("crew-stage");
+    if (cs) {
+      CREW.forEach(function (n, i) {
+        var a = O.make(n, { amp: 0.02, delay: 0.1 + i * 0.12 });
+        a.el.classList.add("crew__o"); a.el.dataset.i = i;
+        a.el.addEventListener("click", function () { var b = document.querySelector('#crew-pick [data-i="' + i + '"]'); if (b) b.click(); });
+        cs.appendChild(a.el); crewActors.push(a);
+      });
+      O.watch(cs);
+      window.__crew = { focus: function (i) { crewActors.forEach(function (a, k) { a.focus = k === i; a.el.classList.toggle("is-on", k === i); }); if (O.still()) O.sync(); } };
+      window.__crew.focus(0);
+    }
+    var fp = document.getElementById("foot-peek");
+    if (fp) {
+      ["argo", "vega", "nova", "cosmo"].forEach(function (n, i) { var a = O.make(n, { amp: 0.012, delay: 0.2 + i * 0.15, reflection: false }); fp.appendChild(a.el); });
+      O.watch(fp);
+    }
+    requestAnimationFrame(function () { document.documentElement.classList.add("ready"); });
+    O.sync();
+  });
+  addEventListener("resize", layout);
+  layout();
+})();

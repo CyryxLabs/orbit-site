@@ -34,7 +34,7 @@ window.OrbiSprites = (function () {
       amp: o.amp != null ? o.amp : 0.018, delay: o.delay || 0, phase: Math.random() * 6.28,
       nextBlink: 1.2 + Math.random() * 3, blinkT: -1, dbl: false,
       lx: 0, ly: 0, gx: 0, gy: 0, nextGlance: 2 + Math.random() * 3,
-      happy: 0, happyUntil: 0, nextMood: 4 + Math.random() * 6, hover: false, focus: false, sc: 1, live: true, born: false
+      happy: 0, happyUntil: 0, nextMood: 4 + Math.random() * 6, hop: !!o.hop, hopT: -1, nextHop: 2 + Math.random() * 6, hover: false, focus: false, sc: 1, live: true, born: false
     };
     el.addEventListener("pointerenter", function () { a.hover = true; });
     el.addEventListener("pointerleave", function () { a.hover = false; });
@@ -60,6 +60,20 @@ window.OrbiSprites = (function () {
     var w = a.el.offsetWidth;
     if (!a.born && t > a.delay) { a.born = true; a.el.classList.add("in"); a.wake = t + 0.7; }
     var fy = Math.sin(t * 1.15 + a.phase) * a.amp * w;
+    /* now and then a small hop, with a squash on landing (or one when the pointer comes) */
+    if (a.hop) {
+      if (a.hopT < 0 && (t > a.nextHop || (a.hover && !a.hopped))) { a.hopT = t; a.hopped = a.hover; }
+      if (!a.hover) a.hopped = false;
+      if (a.hopT >= 0) {
+        var hk = (t - a.hopT) / 0.62;
+        if (hk >= 1) { a.hopT = -1; a.nextHop = t + 3 + Math.random() * 7; a.body.style.setProperty("--sq", "1"); }
+        else {
+          fy -= Math.sin(Math.min(1, hk / 0.8) * Math.PI) * w * 0.16;
+          var sq = hk < 0.12 ? 1 - hk * 0.6 : hk > 0.8 ? 1 - Math.sin((hk - 0.8) / 0.2 * Math.PI) * 0.08 : 1 + Math.sin((hk - 0.12) / 0.68 * Math.PI) * 0.04;
+          a.body.style.setProperty("--sq", sq.toFixed(3));
+        }
+      }
+    }
     var want = a.focus ? 1.1 : a.hover ? 1.06 : 1;
     a.sc += (want - a.sc) * Math.min(1, dt * 8);
     a.body.style.setProperty("--fy", fy.toFixed(2) + "px");

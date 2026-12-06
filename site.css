@@ -198,7 +198,7 @@ h1 span{display:block;white-space:nowrap}
 /* the Orbis, painted */
 .orbi{position:relative;opacity:0;transition:opacity 1s ease}
 .orbi.in{opacity:1}
-.orbi__body{position:relative;width:100%;transform:translate3d(0,var(--fy,0px),0) scale(var(--sc,1));transform-origin:50% 62%;will-change:transform}
+.orbi__body{position:relative;width:100%;transform:translate3d(0,var(--fy,0px),0) scale(var(--sc,1)) scale(calc(2 - var(--sq,1)),var(--sq,1));transform-origin:50% 90%;will-change:transform}
 .orbi__body>img,.orbi__refl img{width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
 .orbi__eye{position:absolute}
 .orbi__eye img{width:100%;height:100%;transform-origin:50% 55%;transform:translate3d(var(--lx,0px),var(--ly,0px),0) scaleY(var(--lid,1));clip-path:inset(var(--clip,0%) 0 0 0)}
@@ -511,3 +511,270 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .os a{display:flex;color:inherit;transition:color .2s}
 .os a:hover{color:#fff}
 @media (min-width:900px) and (max-width:1180px){.hero__copy{max-width:50vw}}
+
+/* =====================================================================
+   Liquid glass. A slow aurora drifts behind the page; every card is a pane
+   of frosted glass over it, with a lit rim, a sheen that follows the
+   pointer and an icon in its own glass tile.
+   ===================================================================== */
+.aurora{position:fixed;inset:-10%;z-index:-1;pointer-events:none;filter:blur(90px) saturate(1.2);opacity:.55}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 38s ease-in-out infinite alternate}
+.aurora i:nth-child(1){left:6%;top:18%;width:42vw;height:42vw;background:radial-gradient(closest-side,rgba(60,120,255,.55),transparent)}
+.aurora i:nth-child(2){right:4%;top:42%;width:38vw;height:38vw;background:radial-gradient(closest-side,rgba(150,80,255,.42),transparent);animation-duration:46s;animation-delay:-12s}
+.aurora i:nth-child(3){left:30%;top:70%;width:46vw;height:46vw;background:radial-gradient(closest-side,rgba(30,200,210,.32),transparent);animation-duration:52s;animation-delay:-20s}
+.aurora i:nth-child(4){right:24%;top:-4%;width:30vw;height:30vw;background:radial-gradient(closest-side,rgba(255,90,150,.22),transparent);animation-duration:44s;animation-delay:-6s}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,-5vh,0) scale(1.15)}100%{transform:translate3d(-5vw,6vh,0) scale(.92)}}
+:root[data-theme="light"] .aurora{opacity:.45;filter:blur(100px) saturate(1.1)}
+:root[data-theme="light"] .aurora i{mix-blend-mode:multiply}
+:root[data-theme="light"] .aurora i:nth-child(1){background:radial-gradient(closest-side,rgba(110,160,255,.55),transparent)}
+:root[data-theme="light"] .aurora i:nth-child(2){background:radial-gradient(closest-side,rgba(190,150,255,.5),transparent)}
+:root[data-theme="light"] .aurora i:nth-child(3){background:radial-gradient(closest-side,rgba(110,220,225,.45),transparent)}
+:root[data-theme="light"] .aurora i:nth-child(4){background:radial-gradient(closest-side,rgba(255,170,200,.4),transparent)}
+
+.card,.qa details,.cmp__card,.tool,.final__card,.bill,.crew__pick button{
+  -webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+.card{border-radius:28px;padding:30px 30px 32px;overflow:hidden;
+  background:linear-gradient(155deg,rgba(255,255,255,.085) 0%,rgba(255,255,255,.025) 38%,rgba(255,255,255,.015) 62%,rgba(150,200,255,.05) 100%),rgba(12,16,28,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -30px 50px -40px rgba(120,180,255,.35),0 30px 60px -24px rgba(0,0,0,.65)}
+/* the rim: bright where the light falls, fading round the pane */
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:1;
+  background:linear-gradient(155deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 28%,rgba(255,255,255,0) 55%,rgba(150,205,255,.18) 80%,rgba(174,220,255,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* the sheen: a soft light under the pointer and a diagonal glint that crosses on hover */
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .45s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(174,220,255,.16),transparent 62%),
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 45%,transparent 60%) no-repeat;background-size:100% 100%,250% 100%;background-position:0 0,150% 0}
+.card:hover::after{opacity:1;background-position:0 0,-50% 0;transition:opacity .45s,background-position 1.1s cubic-bezier(.2,.7,.2,1)}
+.card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(174,220,255,.16),inset 0 -30px 50px -40px rgba(120,180,255,.5),0 40px 70px -24px rgba(0,0,0,.7),0 0 60px -20px rgba(110,180,255,.35)}
+.js .card[data-rv].is-in:hover{transform:translateY(-4px)}
+:root[data-theme="light"] .card{background:linear-gradient(155deg,rgba(255,255,255,.85),rgba(255,255,255,.55) 45%,rgba(240,246,255,.6)),rgba(255,255,255,.4);
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.7),0 24px 50px -22px rgba(30,60,140,.22)}
+:root[data-theme="light"] .card::before{background:linear-gradient(155deg,#fff,rgba(255,255,255,.3) 30%,rgba(120,160,255,.0) 55%,rgba(90,140,255,.35))}
+:root[data-theme="light"] .card::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(90,140,255,.12),transparent 62%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.6) 45%,transparent 60%) no-repeat;background-size:100% 100%,250% 100%;background-position:0 0,150% 0}
+:root[data-theme="light"] .card:hover::after{background-position:0 0,-50% 0}
+
+/* the icon tile: a small glass lens with the accent lit inside */
+.ic{position:relative;display:grid;place-items:center;width:48px;height:48px;margin-bottom:22px;border-radius:15px;color:#d6eeff;
+  background:radial-gradient(120% 120% at 30% 0%,rgba(174,220,255,.35),rgba(80,140,255,.08) 55%,rgba(255,255,255,.02)),rgba(255,255,255,.04);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(174,220,255,.22),inset 0 -8px 16px -8px rgba(110,180,255,.55),0 10px 24px -8px rgba(60,130,255,.55)}
+.ic::after{content:"";position:absolute;left:7px;right:7px;top:3px;height:40%;border-radius:12px 12px 20px 20px;background:linear-gradient(rgba(255,255,255,.28),transparent);pointer-events:none}
+.ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(150,210,255,.7))}
+.card:hover .ic{color:#fff}
+:root[data-theme="light"] .ic{color:#1f5fd6;background:radial-gradient(120% 120% at 30% 0%,rgba(255,255,255,.95),rgba(200,220,255,.6) 60%),#eef4ff;
+  box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(90,140,255,.22),0 10px 22px -10px rgba(47,111,228,.45)}
+:root[data-theme="light"] .ic svg{filter:none}
+.lab{display:inline-block}
+.steps__n{background:radial-gradient(120% 120% at 30% 0%,rgba(174,220,255,.3),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* the bento's wide panes get a faint constellation, drawn by the light */
+.bento .c3::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(174,220,255,.16),transparent 62%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 45%,transparent 60%) no-repeat;background-size:100% 100%,250% 100%;background-position:0 0,150% 0}
+
+/* glass for the smaller pieces too */
+.qa details{background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 50%),rgba(12,16,28,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06)}
+:root[data-theme="light"] .qa details{background:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(13,20,38,.06),0 10px 30px -18px rgba(30,60,140,.25)}
+.cmp__card{background:linear-gradient(155deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(12,16,28,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.07)}
+:root[data-theme="light"] .cmp__card{background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(13,20,38,.07),0 8px 20px -12px rgba(30,60,140,.25)}
+.final__card{background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 45%,rgba(150,200,255,.06)),rgba(12,16,28,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.07),0 40px 90px -30px rgba(0,0,0,.7)}
+:root[data-theme="light"] .final__card{background:linear-gradient(155deg,rgba(255,255,255,.9),rgba(255,255,255,.55)),rgba(255,255,255,.4);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.8),0 30px 70px -30px rgba(30,60,140,.3)}
+.plan--hi{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(174,220,255,.45),0 0 70px -12px rgba(90,160,255,.45),0 30px 60px -24px rgba(0,0,0,.65)}
+:root[data-theme="light"] .plan--hi{box-shadow:inset 0 0 0 1.5px var(--acc),0 24px 50px -18px rgba(47,111,228,.35)}
+.win{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ---------- the footer's crew: all seven on the line, alive ---------- */
+.foot__peek{justify-content:center;gap:clamp(4px,1.4vw,22px);height:auto;padding-top:20px;align-items:flex-end}
+.foot__peek .orbi{width:clamp(62px,7.4vw,104px);margin:0 0 -26px}
+.foot__peek .orbi--kepler{width:clamp(84px,10.5vw,148px);margin-bottom:-34px}
+.foot__peek::after{left:0;right:0;background:linear-gradient(90deg,transparent,rgba(174,220,255,.5) 20%,rgba(174,220,255,.75) 50%,rgba(174,220,255,.5) 80%,transparent)}
+.foot__in{padding-top:70px}
+
+@media (max-width:899px){
+  .card{padding:24px 22px 26px;border-radius:24px}
+  .ic{width:44px;height:44px;border-radius:14px;margin-bottom:18px}
+  .aurora{opacity:.4}
+  .foot__peek{gap:2px;padding:0 10px}
+  .foot__peek .orbi{margin-bottom:-18px}
+  .foot__peek .orbi--kepler{margin-bottom:-24px}
+}
+@media (prefers-reduced-motion:reduce){.aurora i{animation:none}}
+
+/* ---------- live pictures inside the feature cards ---------- */
+.viz{position:relative;height:172px;margin:-8px -8px 26px;border-radius:20px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(90% 120% at 50% 0%,rgba(110,170,255,.13),transparent 60%),linear-gradient(rgba(4,7,14,.55),rgba(4,7,14,.35));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.08)}
+.viz::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:linear-gradient(rgba(174,220,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(174,220,255,.06) 1px,transparent 1px);background-size:22px 22px;
+  -webkit-mask:radial-gradient(70% 90% at 50% 40%,#000,transparent);mask:radial-gradient(70% 90% at 50% 40%,#000,transparent)}
+:root[data-theme="light"] .viz{background:radial-gradient(90% 120% at 50% 0%,rgba(90,140,255,.12),transparent 60%),linear-gradient(#f4f7fd,#eaf0fb);box-shadow:inset 0 0 0 1px rgba(13,20,38,.06)}
+:root[data-theme="light"] .viz::before{background-image:linear-gradient(rgba(40,80,160,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(40,80,160,.07) 1px,transparent 1px)}
+.viz [data-orbi]{position:relative}
+.viz .orbi{position:relative;width:100%}
+.vzc{font:500 12px/1.2 var(--b);color:var(--ink)}
+
+/* 01 crew */
+.viz--crew{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,46px)}
+.viz--crew figure{margin:0;display:grid;justify-items:center;gap:12px}
+.viz--crew [data-orbi]{width:72px}
+.viz--crew figcaption{display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;font:500 11.5px/1 var(--b);color:var(--ink);white-space:nowrap;
+  background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-theme="light"] .viz--crew figcaption{background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(13,20,38,.08)}
+.st{width:7px;height:7px;border-radius:50%;flex:none}
+.st--think{background:#aedcff;box-shadow:0 0 8px #aedcff;animation:blinkdot 1.1s ease-in-out infinite}
+.st--work{background:#4ade80;box-shadow:0 0 8px #4ade80}
+.st--wait{background:#ff5a5a;box-shadow:0 0 0 0 rgba(255,90,90,.6);animation:ping 1.8s ease-out infinite}
+@keyframes blinkdot{50%{opacity:.25}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,90,90,.6)}100%{box-shadow:0 0 0 9px rgba(255,90,90,0)}}
+
+/* 02 models: the makers circle the agent */
+.viz--models{display:grid;place-items:center}
+.vz-orb{position:absolute;width:64px;left:50%;top:50%;transform:translate(-50%,-56%);z-index:2}
+.vz-ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 26s linear infinite}
+.vz-trail{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;
+  box-shadow:inset 0 0 0 1px rgba(174,220,255,.16);background:conic-gradient(from 0deg,transparent 0 70%,rgba(174,220,255,.22) 96%,transparent);animation:spin 26s linear infinite;
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))}
+.vz-mk{position:absolute;left:0;top:0;transform:rotate(calc(var(--i) * 60deg)) translateX(115px) rotate(calc(var(--i) * -60deg))}
+.vz-mk i{display:grid;place-items:center;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:12px;animation:spin 26s linear infinite reverse;
+  background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.1),0 0 22px -4px var(--g);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vz-mk svg{width:19px;height:19px}
+.vz-mk svg [fill="#000"],.vz-mk svg [fill="black"]{fill:#fff}
+:root[data-theme="light"] .vz-mk i{background:#fff;box-shadow:0 6px 16px -8px rgba(30,60,140,.35),inset 0 0 0 1px rgba(13,20,38,.07)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vz-mk{animation:none}
+
+/* 03 approvals: the card, a pointer, a click, done */
+.viz--approve{display:grid;place-items:center}
+.vz-ask{position:relative;width:min(88%,280px);padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.09),0 18px 30px -16px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+:root[data-theme="light"] .vz-ask{background:#fff;box-shadow:0 14px 30px -16px rgba(30,60,140,.35),inset 0 0 0 1px rgba(13,20,38,.07)}
+.vz-ask p{margin:0;font:400 12.5px/1.4 var(--b);color:var(--mute)}
+.vz-ask b{color:var(--ink);font-weight:600}.vz-ask em{font-style:normal;color:var(--ink)}
+.vz-btns{display:flex;gap:8px;margin-top:11px;animation:askB 7s infinite}
+.vz-btns span{padding:6px 13px;border-radius:99px;font:600 11.5px/1 var(--b)}
+.vz-yes{background:linear-gradient(#f4f9ff,#cfe6ff);color:#0b1324;box-shadow:0 0 16px -2px rgba(174,220,255,.6);animation:press 7s infinite}
+.vz-no{color:var(--mute);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.vz-done{position:absolute;left:16px;bottom:14px;display:flex;gap:7px;align-items:center;opacity:0;animation:askD 7s infinite;color:var(--ink)!important}
+.vz-done span{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#4ade80;color:#06210f;font-size:10px;font-weight:800}
+.vz-cur{position:absolute;width:16px;height:20px;left:62%;top:88%;animation:cur 7s infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M1 1l13 9.5-6 1.2L5 18z' fill='white' stroke='%23070a12' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+@keyframes cur{0%,12%{transform:translate(60px,30px);opacity:0}22%{opacity:1}38%{transform:translate(-88px,-30px)}42%{transform:translate(-88px,-30px) scale(.85)}46%{transform:translate(-88px,-30px)}70%{transform:translate(-88px,-30px);opacity:1}80%,100%{transform:translate(-88px,-30px);opacity:0}}
+@keyframes press{0%,40%{transform:none}42%{transform:scale(.92)}46%{transform:none}}
+@keyframes askB{0%,46%{opacity:1}52%,92%{opacity:0}100%{opacity:1}}
+@keyframes askD{0%,48%{opacity:0;transform:translateY(6px)}54%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
+
+/* 04 computer: a terminal at work */
+.viz--term{display:grid;place-items:center}
+.vz-win{width:min(90%,330px);border-radius:12px;overflow:hidden;background:rgba(3,6,12,.75);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 18px 34px -16px rgba(0,0,0,.7);font:500 11.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfe3ff}
+:root[data-theme="light"] .vz-win{background:#0d1426}
+.vz-bar{display:flex;gap:5px;align-items:center;padding:7px 10px;background:rgba(255,255,255,.05)}
+.vz-bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+.vz-bar span{margin-left:8px;font-size:10px;color:rgba(207,227,255,.5)}
+.vz-win p{margin:0 12px;white-space:nowrap;overflow:hidden;width:0;animation:type 8s steps(22) infinite}
+.vz-win p:last-child{margin-bottom:10px}.vz-win p.l1{margin-top:8px}
+.vz-win b{color:#7fb6ff}.vz-win .ok{color:#4ade80}
+.vz-win .l2{animation-name:type2}.vz-win .l3{animation-name:type3}.vz-win .l4{animation-name:type4}
+.vz-load{display:block;height:6px;margin:7px 0;border-radius:3px;background:linear-gradient(90deg,#4f86ff,#aedcff);box-shadow:0 0 10px rgba(110,170,255,.7)}
+@keyframes type{0%{width:0}12%,92%{width:12ch}100%{width:0}}
+@keyframes type2{0%,18%{width:0}24%,92%{width:22ch}100%{width:0}}
+@keyframes type3{0%,30%{width:0}44%,92%{width:24ch}100%{width:0}}
+@keyframes type4{0%,48%{width:0}74%,92%{width:92%}100%{width:0}}
+
+/* 05 autopilot: the clock and what it set off */
+.viz--clock{display:flex;align-items:center;justify-content:center;gap:22px}
+.vz-dial{width:118px;height:118px;flex:none}
+.vz-dial .d0{fill:rgba(255,255,255,.03);stroke:rgba(174,220,255,.14);stroke-width:1.5}
+.vz-dial .d1{fill:none;stroke:#aedcff;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transform:rotate(-90deg);transform-origin:60px 60px;animation:sweep 9s linear infinite;filter:drop-shadow(0 0 4px rgba(174,220,255,.8))}
+.vz-dial .ticks line{stroke:rgba(174,220,255,.4);stroke-width:1.5;stroke-linecap:round}
+.vz-dial .hand{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;transform-origin:60px 60px;animation:spin 9s linear infinite}
+.vz-dial .hub{fill:#aedcff}
+@keyframes sweep{to{stroke-dashoffset:0}}
+.vz-ev{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.vz-ev li{display:flex;gap:8px;align-items:center;padding:6px 11px;border-radius:10px;font:500 11.5px/1 var(--b);color:var(--ink);white-space:nowrap;opacity:.25;
+  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);animation:evon 9s infinite}
+.vz-ev li b{color:var(--acc);font-weight:600;min-width:34px}
+.vz-ev li:nth-child(2){animation-delay:3s}.vz-ev li:nth-child(3){animation-delay:6s}
+:root[data-theme="light"] .vz-ev li{background:#fff;box-shadow:inset 0 0 0 1px rgba(13,20,38,.07)}
+:root[data-theme="light"] .vz-ev li b{color:#2f6fe4}
+@keyframes evon{0%{opacity:.25;transform:none}4%{opacity:1;transform:translateX(4px);box-shadow:inset 0 0 0 1px rgba(174,220,255,.5),0 0 18px -4px rgba(174,220,255,.6)}30%{opacity:1;transform:none}36%,100%{opacity:.25}}
+
+/* 06 memory: one core, everything wired to it */
+.viz--mem svg{position:absolute;inset:0;width:100%;height:100%}
+.viz--mem .lk path{fill:none;stroke:rgba(174,220,255,.35);stroke-width:1.3;stroke-dasharray:4 6;animation:flow 1.6s linear infinite}
+.viz--mem .pk circle{fill:#fff;filter:drop-shadow(0 0 4px #aedcff)}
+.viz--mem .xcore{fill:rgba(174,220,255,.16);stroke:#aedcff;stroke-width:1.4;filter:drop-shadow(0 0 10px rgba(174,220,255,.7))}
+.viz--mem .xcore2{fill:none;stroke:#aedcff;stroke-width:1;transform-origin:200px 75px;animation:core 2.6s ease-out infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+@keyframes core{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.2);opacity:0}}
+.viz--mem .n{position:absolute;transform:translate(-50%,-50%);padding:5px 10px;border-radius:99px;font:500 11px/1 var(--b);color:var(--ink);white-space:nowrap;
+  background:rgba(10,16,30,.7);box-shadow:inset 0 0 0 1px rgba(174,220,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.viz--mem .n--c{background:none;box-shadow:none;color:#fff;font-size:15px}
+:root[data-theme="light"] .viz--mem .n{background:#fff;box-shadow:inset 0 0 0 1px rgba(47,111,228,.2)}
+:root[data-theme="light"] .viz--mem .lk path{stroke:rgba(47,111,228,.35)}
+:root[data-theme="light"] .viz--mem .n--c{background:none;box-shadow:none;color:#2f6fe4}
+
+/* 07 Kepler: asks, then shows the change */
+.viz--kepler{display:flex;align-items:center;justify-content:center;gap:18px;padding:0 18px}
+.vz-k{width:96px;flex:none}
+.vz-say{display:grid;gap:8px;max-width:260px}
+.vz-say .q{justify-self:end;margin:0;padding:8px 12px;border-radius:14px 14px 4px 14px;font:500 12px/1.35 var(--b);color:#0b1324;background:linear-gradient(#f4f9ff,#cfe6ff);animation:sayq 8s infinite}
+.vz-say .a{padding:10px 12px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.08);animation:saya 8s infinite;opacity:0}
+:root[data-theme="light"] .vz-say .a{background:#fff;box-shadow:0 10px 24px -14px rgba(30,60,140,.35),inset 0 0 0 1px rgba(13,20,38,.07)}
+.vz-say .a p{margin:0;font:400 11.5px/1.45 var(--b);color:var(--mute)}
+.vz-say .a .row{color:var(--ink)}.vz-say .a b{font-weight:600}
+.vz-apply{display:inline-block;margin-top:7px;padding:5px 12px;border-radius:99px;font:600 11px/1 var(--b);color:#0b1324;background:linear-gradient(#f4f9ff,#cfe6ff);box-shadow:0 0 14px -2px rgba(174,220,255,.6)}
+@keyframes sayq{0%{opacity:0;transform:translateY(8px)}8%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes saya{0%,22%{opacity:0;transform:translateY(8px)}32%,90%{opacity:1;transform:none}100%{opacity:0}}
+
+@media (max-width:899px){.viz{height:160px;margin:-4px -4px 22px}.vz-trail{width:200px;height:200px;margin:-100px 0 0 -100px}.vz-mk{transform:rotate(calc(var(--i) * 60deg)) translateX(100px) rotate(calc(var(--i) * -60deg))}}
+@media (prefers-reduced-motion:reduce){.viz *,.viz *::before{animation:none!important}.vz-win p{width:auto}.vz-done,.vz-cur{display:none}.vz-say .a{opacity:1}}
+
+.viz--mem .n--c{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;background:radial-gradient(circle at 40% 30%,rgba(255,255,255,.35),rgba(174,220,255,.18) 60%);box-shadow:inset 0 0 0 1.4px #aedcff,0 0 22px rgba(174,220,255,.6)}
+.viz--mem .n--c::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px #aedcff;animation:core 2.6s ease-out infinite}
+:root[data-theme="light"] .viz--mem .n--c{background:radial-gradient(circle at 40% 30%,#fff,#dce9ff);box-shadow:inset 0 0 0 1.4px #2f6fe4,0 0 18px rgba(47,111,228,.35)}
+.vz-say{max-width:300px}
+.vz-k{width:88px}
+/* crew: keep the three inside the pane */
+.viz--crew{gap:clamp(10px,2.4vw,26px);padding:0 10px}
+.viz--crew figcaption{font-size:11px;padding:6px 10px}
+/* models: the makers travel an ellipse round the agent */
+.vz-ring{animation:none;width:0;height:0}
+.vz-mk{transform:none;offset-path:path("M -175 0 A 175 56 0 1 1 175 0 A 175 56 0 1 1 -175 0");offset-rotate:0deg;offset-distance:0;
+  animation:orbitmk 30s linear infinite;animation-delay:calc(var(--i) * -5s)}
+.vz-mk i{animation:mkdepth 30s linear infinite;animation-delay:calc(var(--i) * -5s)}
+@keyframes orbitmk{to{offset-distance:100%}}
+/* the path starts on the left and runs over the top first: the top is the far side */
+@keyframes mkdepth{0%,100%{transform:scale(1);opacity:1}25%{transform:scale(.72);opacity:.55}50%{transform:scale(1)}75%{transform:scale(1.15);opacity:1}}
+.vz-trail{width:350px;height:112px;margin:-56px 0 0 -175px;animation:none;background:none;-webkit-mask:none;mask:none;box-shadow:inset 0 0 0 1px rgba(174,220,255,.18);transform:none}
+.vz-trail::after{content:"";position:absolute;inset:-1px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 60%,rgba(174,220,255,.6) 98%,transparent);animation:spin 30s linear infinite reverse;
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 1.5px),#000 100%);mask:radial-gradient(closest-side,transparent calc(100% - 1.5px),#000 100%);opacity:.6}
+.vz-orb{width:70px;transform:translate(-50%,-52%)}
+:root[data-theme="light"] .vz-trail{box-shadow:inset 0 0 0 1px rgba(47,111,228,.22)}
+@media (max-width:899px){
+  .vz-mk{offset-path:path("M -135 0 A 135 50 0 1 1 135 0 A 135 50 0 1 1 -135 0")}
+  .vz-trail{width:270px;height:100px;margin:-50px 0 0 -135px}
+  .viz--crew [data-orbi]{width:60px}
+  .viz--crew figcaption{font-size:10.5px;padding:5px 8px}
+  .viz--clock{gap:14px}.vz-dial{width:100px;height:100px}
+  .viz--kepler{gap:10px;padding:0 12px}.vz-k{width:66px}
+  .vz-say .q,.vz-say .a p{font-size:11px}
+}
+
+/* ---------- cinematic entrances ---------- */
+/* the hero opens like a shot: the world comes up out of the dark, then the words */
+.hero .stage{animation:heroIn 2.6s cubic-bezier(.16,.8,.2,1) both}
+@keyframes heroIn{0%{opacity:0;transform:scale(1.07);filter:brightness(.3) blur(6px)}60%{filter:brightness(.9) blur(0)}100%{opacity:1;transform:none;filter:none}}
+.hero__copy>*{animation:rise 1.3s cubic-bezier(.16,.8,.2,1) both}
+.hero__copy>:nth-child(1){animation-delay:.55s}.hero__copy>:nth-child(2){animation-delay:.7s}.hero__copy>:nth-child(3){animation-delay:.9s}
+.hero__copy>:nth-child(4){animation-delay:1.05s}.hero__copy>:nth-child(5){animation-delay:1.2s}.hero__copy>:nth-child(6){animation-delay:1.35s}
+@keyframes rise{0%{opacity:0;transform:translateY(26px);filter:blur(10px)}100%{opacity:1;transform:none;filter:none}}
+/* scrolling away, the copy drifts up and softens while the world holds */
+.hero__copy{transform:translate3d(0,calc(var(--hs,0) * -60px),0);opacity:calc(1 - var(--hs,0) * 1.3)}
+.hero .stage{scale:calc(1 + var(--hs,0) * .06);transform-origin:70% 85%}
+
+/* headings arrive word by word, out of a soft blur */
+.head h2 .w{display:inline-block;white-space:pre}
+.js .head h2 .w{opacity:0;transform:translateY(.45em);filter:blur(12px);transition:opacity .9s,transform 1s cubic-bezier(.16,.8,.2,1),filter 1s;transition-delay:calc(var(--wi) * 70ms + .1s)}
+.js .head.is-in h2 .w{opacity:1;transform:none;filter:none}
+/* cards land one after another, sharpening as they come */
+.js [data-rv]:not(.head){filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--dl,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--dl,0s),filter .9s var(--dl,0s),box-shadow .4s}
+.js [data-rv].is-in:not(.head){filter:none}
+@media (prefers-reduced-motion:reduce){.hero .stage,.hero__copy>*{animation:none}.hero__copy{transform:none;opacity:1}.js .head h2 .w,.js [data-rv]:not(.head){opacity:1;transform:none;filter:none;transition:none}}

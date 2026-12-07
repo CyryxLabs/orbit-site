@@ -1,6 +1,9 @@
 /* The Orbis as painted layers: a body, two eyes cut from it, and a mirrored reflection. One clock moves every Orbi on
-   the page: each floats, blinks (now and then twice), glances around or follows the pointer, and squints happily now
-   and then or while the pointer rests on it. Nothing moves while the visitor asked for stillness. */
+   the page: each floats, blinks (now and then twice), glances around or follows the pointer, and now and then makes
+   one of its own faces. Every face is the same digital eye: each eye has a sheet of faces made from its own pixels
+   (a/NAME-eyeN-faces.webp, cells in FACES order) and a face is a swap of pictures, never two eyes blended. Each Orbi
+   has its own ways (WAYS: its faces, how often, whether it hops, how far it looks round). The pointer resting on one
+   makes it glad; a click, love. Nothing moves while the visitor asked for stillness. */
 window.OrbiSprites = (function () {
   "use strict";
   var root = document.documentElement;
@@ -8,6 +11,21 @@ window.OrbiSprites = (function () {
   var still = function () { return reduce.matches || root.classList.contains("still"); };
   var meta = null, metaP = null, actors = [], hooks = [], raf = 0, t0 = 0, last = 0;
   var pointer = { x: null, y: null, t: 0 };
+  /* Each Orbi's ways: seconds between its faces, how long one lasts, whether it hops for joy,
+     how far it looks round, and the faces it makes. */
+  var WAYS = {
+    kepler: { every: 6, hold: 1.4, wander: 1.25, faces: ["glad", "star", "wink", "glad", "wide"] },
+    argo: { every: 4.5, hold: 1.2, hop: true, faces: ["glad", "wink", "wide", "spiral", "glad"] },
+    vega: { every: 7, hold: 2, wander: 0.8, faces: ["star", "glad", "closed", "heart"] },
+    lyra: { every: 5.5, hold: 1.8, faces: ["heart", "glad", "closed", "wink", "glad"] },
+    orion: { every: 9, hold: 1.6, wander: 0.7, faces: ["closed", "glad", "wide"] },
+    nova: { every: 4, hold: 1.3, hop: true, wander: 1.15, faces: ["wink", "heart", "glad", "star", "squeeze"] },
+    cosmo: { every: 10, hold: 2.2, wander: 0.6, faces: ["closed", "glad", "closed", "star"] }
+  };
+  /* The cells of each eye's sheet of faces, in order. */
+  var FACES = ["open", "glad", "closed", "heart", "star", "spiral", "wide", "angry", "sad", "squeeze", "half", "left", "right"];
+  /* What a face shows in each eye: a wink keeps one eye open. */
+  function cellsOf(face) { return face === "wink" ? [0, 1] : [Math.max(0, FACES.indexOf(face)), Math.max(0, FACES.indexOf(face))]; }
 
   function load() {
     if (!metaP) metaP = fetch("a/meta.json").then(function (r) { return r.json(); }).then(function (m) { meta = m; return m; });
@@ -24,29 +42,41 @@ window.OrbiSprites = (function () {
     el.className = "orbi orbi--" + name;
     el.style.setProperty("--ar", ar);
     var eyes = m.eyes.map(function (e, i) {
-      return '<div class="orbi__eye" style="left:' + e.x * 100 + "%;top:" + e.y / ar * ar * 100 + "%;width:" + e.w * 100 + "%;height:" + e.h * 100 + '%"><img src="a/' + name + "-eye" + i + '.webp" alt=""></div>';
+      return '<div class="orbi__eye" style="left:' + e.x * 100 + "%;top:" + e.y / ar * ar * 100 + "%;width:" + e.w * 100 + "%;height:" + e.h * 100 + '%"><img src="a/' + name + "-eye" + i + '.webp" alt=""><span class="orbi__face" style="background-image:url(a/' + name + "-eye" + i + '-faces.webp)"></span></div>';
     }).join("");
     el.innerHTML = (o.reflection === false ? "" : '<div class="orbi__refl" style="top:' + (2 * floor - ar) / ar * 100 + '%"><img src="a/' + name + '.webp" alt=""></div>') +
       '<div class="orbi__body"><img src="a/' + name + '.webp" alt="">' + eyes + "</div>";
+    var way = WAYS[name] || { every: 8, hold: 1.5 };
     var a = {
       name: name, el: el, body: el.querySelector(".orbi__body"), refl: el.querySelector(".orbi__refl"),
-      eyes: [].slice.call(el.querySelectorAll(".orbi__eye img")),
+      eyes: [].slice.call(el.querySelectorAll(".orbi__eye")), face: "open", faceUntil: 0, shown: "",
       amp: o.amp != null ? o.amp : 0.018, delay: o.delay || 0, phase: Math.random() * 6.28,
       nextBlink: 1.2 + Math.random() * 3, blinkT: -1, dbl: false,
       lx: 0, ly: 0, gx: 0, gy: 0, nextGlance: 2 + Math.random() * 3,
-      happy: 0, happyUntil: 0, nextMood: 4 + Math.random() * 6, hop: !!o.hop, hopT: -1, nextHop: 2 + Math.random() * 6, hover: false, focus: false, sc: 1, live: true, born: false
+      nextMood: 2 + Math.random() * way.every, way: way, hop: !!o.hop || !!way.hop, hopT: -1, nextHop: 2 + Math.random() * 6, hover: false, focus: false, sc: 1, live: true, born: false
     };
     el.addEventListener("pointerenter", function () { a.hover = true; });
     el.addEventListener("pointerleave", function () { a.hover = false; });
+    el.addEventListener("click", function () { a.face = "heart"; a.faceUntil = performance.now() / 1000 + 1.6; });
     actors.push(a);
     return a;
   }
 
-  function setEyes(a, lid, lx, ly, clip) {
+  function setEyes(a, lid, lx, ly, clip, face) {
+    face = face || "open";
+    var cells = cellsOf(face);
     for (var i = 0; i < a.eyes.length; i++) {
       var s = a.eyes[i].style;
       s.setProperty("--lid", lid.toFixed(3)); s.setProperty("--lx", lx.toFixed(2) + "px");
       s.setProperty("--ly", ly.toFixed(2) + "px"); s.setProperty("--clip", clip.toFixed(1) + "%");
+    }
+    if (a.shown === face) return;
+    a.shown = face;
+    for (var j = 0; j < a.eyes.length; j++) {
+      var c = cells[j] || 0, eye = a.eyes[j];
+      eye.classList.toggle("faced", c > 0);
+      eye.classList.toggle("spin", face === "spiral");
+      eye.lastChild.style.backgroundPosition = (c * 100 / (FACES.length - 1)).toFixed(4) + "% 0";
     }
   }
 
@@ -58,6 +88,7 @@ window.OrbiSprites = (function () {
 
   function step(a, t, dt, now) {
     var w = a.el.offsetWidth;
+    if (a.lw !== w) { a.lw = w; a.el.style.setProperty("--orbi-line", Math.max(1.2, w * 0.011).toFixed(2) + "px"); }
     if (!a.born && t > a.delay) { a.born = true; a.el.classList.add("in"); a.wake = t + 0.7; }
     var fy = Math.sin(t * 1.15 + a.phase) * a.amp * w;
     /* now and then a small hop, with a squash on landing (or one when the pointer comes) */
@@ -96,7 +127,7 @@ window.OrbiSprites = (function () {
     }
     var r = a.el.getBoundingClientRect();
     var ecx = r.left + r.width * 0.5, ecy = r.top + r.height * 0.42;
-    var maxX = w * 0.022, maxY = w * 0.012;
+    var wander = a.way.wander || 1, maxX = w * 0.022 * wander, maxY = w * 0.012 * wander;
     if (pointer.x != null && now - pointer.t < 4000) {
       a.gx = Math.max(-1, Math.min(1, (pointer.x - ecx) / 500));
       a.gy = Math.max(-1, Math.min(1, (pointer.y - ecy) / 400));
@@ -107,10 +138,23 @@ window.OrbiSprites = (function () {
     }
     a.lx += (a.gx * maxX - a.lx) * Math.min(1, dt * 7);
     a.ly += (a.gy * maxY - a.ly) * Math.min(1, dt * 7);
-    if (t > a.nextMood) { a.happyUntil = t + 1.3 + Math.random(); a.nextMood = t + 6 + Math.random() * 8; }
-    var wantHappy = a.hover || a.focus || t < a.happyUntil ? 1 : 0;
-    a.happy += (wantHappy - a.happy) * Math.min(1, dt * 9);
-    setEyes(a, lid * (1 - a.happy * 0.12), a.lx, a.ly - a.happy * w * 0.006, a.happy * 46);
+    var nowS = now / 1000;
+    if (t > a.nextMood) {
+      var faces = a.way.faces || ["glad"];
+      a.face = faces[Math.floor(Math.random() * faces.length)];
+      a.faceUntil = nowS + a.way.hold * (0.8 + Math.random() * 0.5);
+      a.nextMood = t + a.way.every * (0.7 + Math.random() * 0.8);
+      /* the bouncy ones hop for joy */
+      if (a.hop && a.hopT < 0 && a.face !== "closed") a.nextHop = t;
+    }
+    if (nowS > a.faceUntil) a.face = "open";
+    /* the pointer resting on it (or the hero's own focus) makes it glad, unless a click just made it love */
+    var face = a.face;
+    if ((a.hover || a.focus) && face === "open") face = "glad";
+    /* a glance far to one side swaps the eye for its glance picture, as a painted eye does */
+    if (face === "open" && lid > 0.9 && Math.abs(a.gx) > 0.55) face = a.gx < 0 ? "left" : "right";
+    if (face !== "open" && face !== "left" && face !== "right") lid = 1;
+    setEyes(a, lid, a.lx, a.ly, 0, face);
   }
 
   function frame(now) {
@@ -128,7 +172,8 @@ window.OrbiSprites = (function () {
       a.el.classList.add("in");
       a.body.style.setProperty("--fy", "0px"); a.body.style.setProperty("--sc", a.focus ? "1.1" : "1");
       if (a.refl) { a.refl.style.setProperty("--fy", "0px"); a.refl.style.setProperty("--sc", a.focus ? "1.1" : "1"); }
-      setEyes(a, 1, 0, 0, a.focus ? 46 : 0);
+      a.shown = "";
+      setEyes(a, 1, 0, 0, 0, a.focus ? "glad" : "open");
     });
   }
 

@@ -80,7 +80,7 @@
   var films = all("[data-film]");
   var webm = (function () { var v = document.createElement("video"); return !!(v.canPlayType && v.canPlayType('video/webm; codecs="vp9"')); })();
   function lightNow() { var t = root.getAttribute("data-theme"); return t === "light" || ((!t || t === "auto") && matchMedia("(prefers-color-scheme: light)").matches); }
-  function filmSrc(f) { var base = "media/film9/" + f.getAttribute("data-film") + "-" + (lightNow() ? "light" : "dark"); return { v: base + (webm ? ".webm" : ".mp4"), p: base + ".jpg" }; }
+  function filmSrc(f) { var small = (f.clientWidth || innerWidth) * (window.devicePixelRatio || 1) < 1300; var base = "media/film10/" + f.getAttribute("data-film") + "-" + (lightNow() ? "light" : "dark") + (small ? "-s" : ""); return { v: base + (webm ? ".webm" : ".mp4"), p: base.replace(/-s$/, "") + ".jpg" }; }
   function filmLoad(f) {
     var v = f.querySelector("video"), s = filmSrc(f);
     if (v.getAttribute("poster") !== s.p) v.setAttribute("poster", s.p);

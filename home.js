@@ -75,14 +75,36 @@
     if (chips.length) { chips.forEach(function (c, k) { c.classList.toggle("is-on", k === ci); }); ci = (ci + 1) % chips.length; }
   }, 1600);
   setInterval(function () { if (!still() && !document.hidden && !picked2 && shots.length) showShot((si + 1) % shots.length); }, 6000);
-  var win = $("win");
-  if (win) {
-    var tick = function () {
-      var r = win.getBoundingClientRect(), k = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.8)));
-      win.style.setProperty("--tilt", (still() ? 0 : (1 - k) * 12) + "deg"); win.style.setProperty("--sc", (still() ? 1 : 0.94 + 0.06 * k).toFixed(3));
-    };
-    addEventListener("scroll", tick, { passive: true }); tick();
+  /* ---------- films of the real app: each tilts flat as it arrives, loads when near, plays only while seen and while
+     motion is on, and follows the theme (the same moment in the other light) ---------- */
+  var films = all("[data-film]");
+  var webm = (function () { var v = document.createElement("video"); return !!(v.canPlayType && v.canPlayType('video/webm; codecs="vp9"')); })();
+  function lightNow() { var t = root.getAttribute("data-theme"); return t === "light" || ((!t || t === "auto") && matchMedia("(prefers-color-scheme: light)").matches); }
+  function filmSrc(f) { var base = "media/film9/" + f.getAttribute("data-film") + "-" + (lightNow() ? "light" : "dark"); return { v: base + (webm ? ".webm" : ".mp4"), p: base + ".jpg" }; }
+  function filmLoad(f) {
+    var v = f.querySelector("video"), s = filmSrc(f);
+    if (v.getAttribute("poster") !== s.p) v.setAttribute("poster", s.p);
+    if (!f._near || v.getAttribute("src") === s.v) return;
+    var at = v.currentTime || 0; v.setAttribute("src", s.v); v.load();
+    v.addEventListener("loadedmetadata", function once() { v.removeEventListener("loadedmetadata", once); try { v.currentTime = at; } catch (e) {} filmPlay(f); });
   }
+  function filmPlay(f) { var v = f.querySelector("video"); if (f._seen && !still() && !document.hidden && v.getAttribute("src")) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+  films.forEach(function (f) { filmLoad(f); });
+  if ("IntersectionObserver" in window) {
+    var near = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target._near = true; filmLoad(e.target); } }); }, { rootMargin: "700px 0px" });
+    var seen = new IntersectionObserver(function (en) { en.forEach(function (e) { e.target._seen = e.isIntersecting; filmPlay(e.target); }); }, { threshold: 0.2 });
+    films.forEach(function (f) { near.observe(f); seen.observe(f); });
+  } else films.forEach(function (f) { f._near = f._seen = true; filmLoad(f); });
+  new MutationObserver(function () { films.forEach(function (f) { filmLoad(f); filmPlay(f); }); }).observe(root, { attributes: true, attributeFilter: ["data-theme", "class"] });
+  document.addEventListener("visibilitychange", function () { films.forEach(filmPlay); });
+  if (rq.addEventListener) rq.addEventListener("change", function () { films.forEach(filmPlay); });
+  var tilt = function () {
+    films.forEach(function (f) {
+      var r = f.getBoundingClientRect(), k = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * 0.8)));
+      f.style.setProperty("--tilt", (still() ? 0 : (1 - k) * 14) + "deg"); f.style.setProperty("--sc", (still() ? 1 : 0.92 + 0.08 * k).toFixed(3));
+    });
+  };
+  addEventListener("scroll", tilt, { passive: true }); tilt();
 
   /* ---------- Kepler types its answer whenever its card is seen ---------- */
   var kt = document.querySelector(".bub--k .type");

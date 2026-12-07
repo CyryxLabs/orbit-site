@@ -874,3 +874,16 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 }
 @media (prefers-reduced-motion:reduce){.btn--get::after,.get__beam i,.getd[open]{animation:none}}
 :root.still .btn--get::after,:root.still .get__beam i{animation:none}
+
+/* ---------- films of the real app (v9): windows that become one, the phone, the night shift ---------- */
+.film{position:relative;margin:0 auto;max-width:1240px;transform:rotateX(var(--tilt,0deg)) scale(var(--sc,1));transform-origin:50% 0;transition:transform .2s linear}
+.film video{display:block;width:100%;height:auto;background:transparent}
+.film--wide,.film--phone{-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.film--phone{width:min(540px,94vw)}
+.show--night{margin-top:44px;margin-bottom:56px}
+.show--night .film{-webkit-mask-image:none;mask-image:none;max-width:1120px;border-radius:27px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(238,243,251,.1),0 50px 100px -24px rgba(0,0,0,.6),0 0 120px -30px rgba(255,150,100,.35)}
+:root[data-theme="light"] .show--night .film{box-shadow:0 0 0 1px rgba(13,20,38,.08),0 40px 80px -24px rgba(20,40,90,.28),0 0 120px -30px rgba(255,150,120,.4)}
+.show--night .film::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+@media (max-width:760px){.show--night .film{border-radius:18px}}
+@media (prefers-reduced-motion:reduce){.film{transform:none;transition:none}}

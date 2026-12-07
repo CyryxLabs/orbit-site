@@ -138,15 +138,11 @@
     </ul>
     <div class="show" data-rv>
       <div class="show__glow" aria-hidden="true"></div>
-      <div class="win" id="win">
-        <div class="win__bar"><i></i><i></i><i></i><span class="win__url">app.orbitteam.io</span><span class="win__tabs" role="tablist" aria-label="Screens of the app"><button role="tab" aria-selected="true" data-shot="0">Overview</button><button role="tab" aria-selected="false" data-shot="1">Crew</button></span></div>
-        <div class="win__body">
-          <img class="shot is-on" src="media/app/desk-overview.webp" alt="Orbit's Overview: what waits on you, which agents are working, and Kepler ready for a question." width="2160" height="1350" loading="lazy" decoding="async">
-          <img class="shot" src="media/app/desk-crew.webp" alt="Orbit's Crew: every agent with its role, its AI and what it is doing now." width="2160" height="1350" loading="lazy" decoding="async">
-        </div>
-      </div>
+      <figure class="film film--wide" id="win" data-film="workspace">
+        <video muted loop playsinline preload="none" width="1600" height="900" poster="media/film9/workspace-dark.jpg" aria-label="Six windows of the Orbit app, each with its agent sitting on top, fly in and become one workspace: Overview, Crew, Kepler and Autopilot."></video>
+      </figure>
     </div>
-    <p class="caption">The real app, today: a new workspace with its first crew.</p>
+    <p class="caption">The real app, today. Every screen you open is one more window of the same workspace.</p>
   </div>
 </section>
 
@@ -159,8 +155,9 @@
       <p>The same Orbit on your phone. When an agent needs your go-ahead, a notification brings you to the card, and one tap answers it. Everything else keeps moving without you.</p>
     </div>
     <div class="go__phone" data-rv>
-      <div class="phone"><div class="phone__in"><img src="media/app/phone-overview.webp" alt="Orbit's Overview on a phone." width="780" height="1688" loading="lazy" decoding="async"></div></div>
-      <div class="toast" aria-hidden="true"><span class="toast__dot"></span><span><b>Vega needs your go</b>Print deposit · $640</span></div>
+      <figure class="film film--phone" data-film="phone">
+        <video muted loop playsinline preload="none" width="1000" height="1100" poster="media/film9/phone-dark.jpg" aria-label="Orbit on a phone: Overview, then Kepler's conversation, while Orion's news drops in from the top and what moved while you were out floats by."></video>
+      </figure>
     </div>
   </div>
 </section>
@@ -232,6 +229,12 @@
       <p class="pill"><i aria-hidden="true">✦</i>Autopilot</p>
       <h2 id="away-h">You log off. <em>They keep working.</em></h2>
     </header>
+    <div class="show show--night" data-rv>
+      <div class="show__glow" aria-hidden="true"></div>
+      <figure class="film film--wide" data-film="autopilot">
+        <video muted loop playsinline preload="none" width="1600" height="900" poster="media/film9/autopilot-dark.jpg" aria-label="Orbit's Autopilot as the sun goes down: each routine lights up when it runs on its own, and its agent wakes up on top of the window."></video>
+      </figure>
+    </div>
     <div class="quad">
       <article class="card" data-rv><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M12 14h2M8 17h2"/></svg></span><p class="lab">Schedules</p><h3>Book the night shift.</h3><p>A routine runs on the clock: a morning brief, a weekly report, a monthly close, delivered to the channel that needs it.</p></article>
       <article class="card" data-rv><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2.5L4.5 14h6.5l-1 7.5L18.5 10H12z"/></svg></span><p class="lab">Events</p><h3>Triggers, not reminders.</h3><p>Or it starts the moment something happens: a pull request, an error report, a new task, an email, or a call to its own webhook.</p></article>

@@ -199,19 +199,9 @@ h1 span{display:block;white-space:nowrap}
 .orbi{position:relative;opacity:0;transition:opacity 1s ease}
 .orbi.in{opacity:1}
 .orbi__body{position:relative;width:100%;transform:translate3d(0,var(--fy,0px),0) scale(var(--sc,1)) scale(calc(2 - var(--sq,1)),var(--sq,1));transform-origin:50% 90%;will-change:transform}
-.orbi__body>img,.orbi__refl img{width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
-.orbi__eye{position:absolute}
-/* A face is a cell of the eye's own sheet of faces (orbis-sprites.js FACES): the open eye hides while one shows. */
-.orbi__face{position:absolute;inset:0;background-size:1300% 100%;background-repeat:no-repeat;visibility:hidden;pointer-events:none;transform:translate3d(var(--lx,0px),var(--ly,0px),0)}
-.orbi__eye.faced img{visibility:hidden}
-.orbi__eye.faced .orbi__face{visibility:visible}
-.orbi__eye.spin .orbi__face{animation:orbi-spin 1.1s linear infinite}
-@keyframes orbi-spin{to{transform:translate3d(var(--lx,0px),var(--ly,0px),0) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.orbi__eye.spin .orbi__face{animation:none}}
-.orbi__eye img{width:100%;height:100%;transform-origin:50% 55%;transform:translate3d(var(--lx,0px),var(--ly,0px),0) scaleY(var(--lid,1));clip-path:inset(var(--clip,0%) 0 0 0)}
-.orbi__refl{position:absolute;left:0;width:100%;pointer-events:none;opacity:.34;filter:blur(1.2px) saturate(1.2);
-  transform:translate3d(0,calc(var(--fy,0px) * -1),0) scaleY(-1) scale(var(--sc,1));
-  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 44%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 44%)}
+.orbi__body>img{display:block;width:100%;height:auto}
+/* the digital eyes, drawn over the visor (orbis-sprites.js setEyes) */
+.orbi__eyes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* ---------- works with ---------- */
 .loop{position:relative;padding:22px 0 34px;background:linear-gradient(#060912,var(--bg))}
@@ -299,6 +289,8 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .c3{grid-column:span 3}.c2{grid-column:span 2}
 
 /* ---------- the crew ---------- */
+/* the family drifting across the sky above the crew (family.js), faded at both ends */
+.crew__family{position:absolute;left:0;right:0;top:0;height:clamp(88px,11vw,140px);width:100%;pointer-events:none;opacity:.9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .crew__stage{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.6vw,26px);margin:56px auto 0;max-width:1060px;padding:20px 0 70px}
 .crew__stage::after{content:"";position:absolute;left:4%;right:4%;bottom:58px;height:1px;background:linear-gradient(90deg,transparent,rgba(174,220,255,.45),transparent);box-shadow:0 0 18px rgba(110,180,255,.35)}
 .crew__o{flex:1;max-width:168px;cursor:pointer;transition:opacity .4s,filter .4s}

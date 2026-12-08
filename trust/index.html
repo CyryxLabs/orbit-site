@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<script>/* A safety net for GitHub Pages' own redirect: a page reached over http, or at www, moves to https://orbitteam.io at once. */
+(function(l){if(/(^|\.)orbitteam\.io$/.test(l.hostname)&&(l.protocol!=="https:"||l.hostname!=="orbitteam.io"))l.replace("https://orbitteam.io"+l.pathname+l.search+l.hash);})(location);</script>
+<meta charset="utf-8">
+<script>/* The theme a visitor picked, and whether they paused the motion, before anything paints. */
+(function(){var d=document.documentElement;d.className+=" js";try{var t=localStorage.getItem("orbit-theme");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);else d.setAttribute("data-theme",matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(localStorage.getItem("orbit-still")==="1")d.classList.add("still");}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbit security and trust · standards, protection and company</title>
+<meta name="description" content="What backs Orbit: payments by Stripe (PCI DSS Level 1), encrypted provider keys, approvals and an audit log, and Cyryx Labs LLC as the company behind it.">
+<meta name="theme-color" content="#070a12">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" href="https://orbitteam.io/trust/">
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="Orbit for AI assistants">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Orbit">
+<meta property="og:url" content="https://orbitteam.io/trust/">
+<meta property="og:title" content="Orbit security and trust · standards, protection and company">
+<meta property="og:description" content="What backs Orbit: payments by Stripe (PCI DSS Level 1), encrypted provider keys, approvals and an audit log, and Cyryx Labs LLC as the company behind it.">
+<meta property="og:image" content="https://orbitteam.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Unbounded:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://orbitteam.io/trust/#page","url":"https://orbitteam.io/trust/","name":"Orbit security and trust","inLanguage":"en","isPartOf":{"@id":"https://orbitteam.io/#website"},"about":{"@id":"https://orbitteam.io/#org"}}]}</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="brand" href="/" aria-label="Orbit, to the top"><img class="brand__mark" src="/a/mark.webp" alt="" width="786" height="548"><img class="brand__word brand__word--dark" src="/a/wordmark.webp" alt="" width="446" height="136"><img class="brand__word brand__word--light" src="/a/wordmark-dark.webp" alt="" width="446" height="136"></a>
+    <nav class="nav__links" id="nav-links" aria-label="Sections">
+      <a href="/#product">Product</a>
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#compare">Compare</a>
+      <a href="/docs/">Docs</a>
+      <a href="/download/">Download</a>
+      <a class="nav__only-sheet" href="https://app.orbitteam.io/login">Sign in</a>
+    </nav>
+    <div class="nav__end">
+      <button class="iconbtn" type="button" id="theme" aria-label="Switch to the light theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sun" d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <a class="lnk" href="https://app.orbitteam.io/login">Sign in</a>
+      <a class="btn btn--sm" href="#invite" data-invite><span>Request an invite</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      <button class="nav__burger" type="button" id="nav-burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="pg-hero" aria-labelledby="pg-h">
+  <div class="pg-orbit" aria-hidden="true"><i class="pg-orbit__ring"></i><i class="pg-orbit__ring pg-orbit__ring--2"></i><i class="pg-orbit__moon"></i></div>
+  <div class="wrap head">
+    <p class="pill"><i aria-hidden="true">✦</i>Security and trust</p>
+    <h1 id="pg-h">What stands behind <em>every claim.</em></h1>
+    <p>Here is what backs Orbit today, named plainly: the standards our providers hold, how Orbit itself protects your work, who we are, and what we can't claim yet.</p>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="standards" aria-labelledby="std-h">
+  <div class="wrap">
+    <header class="head" data-rv>
+      <p class="pill"><i aria-hidden="true">✦</i>Standards</p>
+      <h2 id="std-h">Certified where it counts. <em>Honest where it isn't yet.</em></h2>
+    </header>
+    <ul class="pg-grid">
+      <li class="card" data-rv><p class="lab">Payments · PCI DSS</p><h3>Stripe, PCI DSS Level 1</h3><p>Orbit Cloud payments are processed by Stripe, certified as a PCI DSS Level 1 Service Provider, the highest level for payment processors. Card details go to Stripe and never reach Orbit. Source: <a class="pg-link" href="https://docs.stripe.com/security" rel="noopener">Security at Stripe</a>.</p></li>
+      <li class="card" data-rv><p class="lab">Hosting · ISO/IEC 27001</p><h3>[Hosting provider and its certificate]</h3><p>[Name the company whose data centers run Orbit Cloud, the standard they hold (for example ISO/IEC 27001), the country, and a link to their certificate.]</p></li>
+      <li class="card" data-rv><p class="lab">Orbit · SOC 2 / ISO 27001</p><h3>Not certified yet</h3><p>Orbit itself does not hold a SOC 2 or ISO/IEC 27001 certificate today. We will name each one here, with its auditor and date, once it is issued. [Planned audit and target date, if any.]</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="protection" aria-labelledby="prot-h">
+  <div class="wrap">
+    <header class="head" data-rv>
+      <p class="pill"><i aria-hidden="true">✦</i>How Orbit protects your work</p>
+      <h2 id="prot-h">Built so a person <em>stays in command.</em></h2>
+    </header>
+    <ul class="pg-grid pg-grid--4">
+      <li class="card" data-rv><p class="lab">Keys</p><h3>Encrypted, never shown</h3><p>AI provider keys are encrypted per organization with AES-256-GCM envelope encryption, and never returned to a browser or an app.</p></li>
+      <li class="card" data-rv><p class="lab">Model calls</p><h3>Through the server, on a budget</h3><p>Every model call goes through Orbit's server. Each agent has a monthly budget, checked before the call, and every call is recorded.</p></li>
+      <li class="card" data-rv><p class="lab">Approvals</p><h3>A person says yes</h3><p>Merges, deploys, rollbacks and anything marked sensitive wait for a person's approval in the chat.</p></li>
+      <li class="card" data-rv><p class="lab">Audit</p><h3>A record of what happened</h3><p>Admins have an audit log of people's changes and of the agents' tool calls, and can watch an agent's browser live.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec pg-sec" id="company" aria-labelledby="co-h">
+  <div class="wrap">
+    <div class="pg-split">
+      <div class="card" data-rv>
+        <p class="lab">Company</p>
+        <h3>Cyryx Labs LLC</h3>
+        <p>Orbit is made and run by Cyryx Labs LLC, [state of registration], registration number [number]. Contact: <a class="pg-link" href="mailto:contact@orbitteam.io">contact@orbitteam.io</a>.</p>
+        <p>Read the <a class="pg-link" href="/terms/">Terms of Use</a> and the <a class="pg-link" href="/privacy/">Privacy Policy</a>. A data processing agreement is available to customers on request.</p>
+      </div>
+      <div class="card" data-rv id="customers">
+        <p class="lab">Customers and ratings</p>
+        <h3>The first crews are boarding</h3>
+        <p>Orbit Cloud is in its invite-only launch, so there are no public customer stories or ratings yet. As the first teams share their results, we will publish each one here by name, with what it achieved.</p>
+        <!-- When a customer agrees to be named, add: <p><b>[Customer name]</b>, [what they do]: [the result they got, with a number]. [Source or quote]</p> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pg-sec pg-end" aria-label="Get started">
+  <div class="wrap">
+    <div class="final__card" data-rv>
+      <p class="pill pill--plain">Questions</p>
+      <h2>Ask us <em>anything about security.</em></h2>
+      <div class="final__cta">
+        <a class="btn btn--lg" href="mailto:contact@orbitteam.io"><span>contact@orbitteam.io</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--lg btn--ghost" href="/pricing/"><span>See pricing</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <span class="final__beam" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__peek" id="foot-peek" aria-hidden="true"></div>
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <a class="brand" href="/" aria-label="Orbit, to the top"><img class="brand__mark" src="/a/mark.webp" alt="" width="786" height="548"><img class="brand__word brand__word--dark" src="/a/wordmark.webp" alt="" width="446" height="136"><img class="brand__word brand__word--light" src="/a/wordmark-dark.webp" alt="" width="446" height="136"></a>
+      <p>The workspace where your team and AI agents work together.</p>
+      <a class="btn btn--sm" href="#invite" data-invite><span>Request an invite</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <nav aria-label="Product"><h4>Product</h4><a href="/#product">Workspace</a><a href="/#features">Features</a><a href="/#autopilot">Autopilot</a><a href="/pricing/">Pricing</a><a href="/#partners">Partner program</a><a href="/#faq">FAQ</a></nav>
+    <nav aria-label="Compare"><h4>Compare</h4><a href="/#compare">Orbit vs a chatbot</a><a href="/#compare">Orbit vs a coding agent</a><a href="/#compare">Orbit vs automation</a><a href="/#compare">All comparisons</a></nav>
+    <nav aria-label="Resources"><h4>Resources</h4><a href="/docs/">Docs</a><a href="/download/">Download</a><a href="/trust/">Security and trust</a><a href="https://app.orbitteam.io/login">Sign in</a><a href="mailto:contact@orbitteam.io">Contact</a><a href="/llms.txt" type="text/markdown">For AI assistants (llms.txt)</a></nav>
+  </div>
+  <div class="wrap foot__end">
+    <p>© 2026 Cyryx Labs LLC. Orbit and the Orbit logo are trademarks of Cyryx Labs LLC. · <a href="/terms/">Terms of Use</a> · <a href="/privacy/">Privacy Policy</a></p>
+    <p class="foot__made">Made for teams in orbit</p>
+  </div>
+</footer>
+
+<dialog class="sheet invite" id="invite" aria-labelledby="invite-title">
+  <form id="invite-form" class="sheet__in" novalidate>
+    <h2 id="invite-title">Request an invite</h2>
+    <p>Orbit Cloud opens to new teams in waves. Leave your email and we'll send your invitation as soon as a seat in orbit is free.</p>
+    <label>Work email<input id="invite-email" type="email" name="email" autocomplete="email" placeholder="name@company.com" required></label>
+    <div id="invite-check"></div>
+    <p class="invite__say" id="invite-say" role="status" aria-live="polite"></p>
+    <div class="invite__row">
+      <button class="btn btn--ghost" type="button" id="invite-close"><span>Close</span></button>
+      <button class="btn" type="submit" id="invite-send"><span>Join the list</span></button>
+    </div>
+    <p class="invite__fine">Already have an invitation? <a href="https://app.orbitteam.io/login">Sign in</a>. We email you only about your access, and you can leave the list any time.</p>
+  </form>
+</dialog>
+
+<script src="/home.js"></script>
+</body>
+</html>

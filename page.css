@@ -1,0 +1,42 @@
+/* Orbit's pages beside the home (pricing, trust): the home's system (site.css) plus a page hero with an orbit
+   behind the title, a plain table, card grids and links inside text. */
+.pg-hero{position:relative;padding:clamp(150px,18vw,210px) 0 0;overflow:hidden}
+.pg-hero .head{position:relative;z-index:1}
+.pg-hero h1{margin-top:20px;font:500 clamp(36px,5vw,72px)/1.04 var(--h);letter-spacing:-.04em;text-wrap:balance}
+.pg-hero h1 em{display:block;font-style:normal;color:var(--acc);text-shadow:0 0 26px var(--glow)}
+.pg-hero .head>p:not(.pill){margin-top:22px}
+/* the orbit: two tilted rings and a small moon that travels the outer one; whole, never cut at any width */
+.pg-orbit{position:absolute;left:50%;top:clamp(110px,14vw,150px);width:min(760px,92vw);aspect-ratio:2.6/1;transform:translateX(-50%);pointer-events:none}
+.pg-orbit__ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(174,220,255,.22);box-shadow:0 0 40px -6px var(--glow),inset 0 0 40px -10px var(--glow)}
+.pg-orbit__ring--2{inset:14% 10%;border-color:rgba(174,220,255,.12);box-shadow:none}
+.pg-orbit__moon{position:absolute;inset:0;animation:pg-spin 28s linear infinite}
+.pg-orbit__moon::after{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--acc) 55%,rgba(124,194,255,.2));box-shadow:0 0 18px 4px var(--glow)}
+@keyframes pg-spin{to{transform:rotate(360deg)}}
+.pg-orbit__moon{border-radius:50%}
+:root[data-theme="light"] .pg-orbit__ring{border-color:rgba(47,111,228,.22)}
+:root[data-theme="light"] .pg-orbit__ring--2{border-color:rgba(47,111,228,.12)}
+.still .pg-orbit__moon{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.pg-orbit__moon{animation:none}}
+
+.pg-sec .head{margin-bottom:36px}
+.pg-sec.pricing{padding-top:56px}
+.pg-sec.pricing .bill{margin:0 auto}
+
+.pg-table{padding:6px clamp(10px,2vw,22px);overflow-x:auto}
+.pg-table:hover{transform:none}
+.pg-table table{width:100%;min-width:620px;border-collapse:collapse;font-size:15px;line-height:1.5}
+.pg-table th,.pg-table td{padding:16px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.pg-table thead th{border-top:0;font:500 15px/1.3 var(--h);letter-spacing:-.01em;color:var(--ink)}
+.pg-table tbody th{font-weight:600;color:var(--ink);width:26%}
+.pg-table td{color:var(--mute)}
+.pg-table td[colspan]{text-align:center}
+
+.pg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pg-grid--4{grid-template-columns:repeat(4,1fr)}
+.pg-grid h3,.pg-split h3{font:500 20px/1.25 var(--h);letter-spacing:-.02em}
+.pg-split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pg-end{padding-bottom:20px}
+@media (max-width:1060px){.pg-grid--4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){.pg-grid,.pg-split{grid-template-columns:1fr}}
+@media (max-width:560px){.pg-grid--4{grid-template-columns:1fr}}
+.pg-sec .plan--hi{overflow:visible}

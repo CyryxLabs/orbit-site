@@ -1,0 +1,23 @@
+/* Orbit's pages beside the home (pricing): the home's system (site.css), a page hero that carries the plans,
+   and a comparison table with groups and the featured plan lit. */
+.pg-hero{position:relative;padding:clamp(140px,15vw,190px) 0 0}
+.pg-hero h1{margin-top:20px;font:500 clamp(36px,5vw,68px)/1.06 var(--h);letter-spacing:-.04em;text-wrap:balance}
+.pg-hero h1 em{font-style:normal;color:var(--acc);text-shadow:0 0 26px var(--glow)}
+.pg-hero .head>p:not(.pill){margin-top:22px}
+.pg-hero .bill{margin:40px auto 0}
+.pg-hero .plan--hi{overflow:visible}
+.nav__links a[aria-current="page"]{color:var(--ink)}
+
+#compare-plans .head{margin-bottom:40px}
+.pg-table{border-radius:var(--radius);background:var(--card);box-shadow:inset 0 0 0 1px var(--ring),var(--shadow);overflow-x:auto}
+.pg-table table{width:100%;min-width:640px;border-collapse:collapse;font-size:15px;line-height:1.45}
+.pg-table th,.pg-table td{padding:16px 22px;text-align:center;border-top:1px solid var(--line)}
+.pg-table thead th{border-top:0;padding:22px;font:500 16px/1.2 var(--h);letter-spacing:-.01em;color:var(--ink)}
+.pg-table thead th.is-hi{color:var(--acc)}
+.pg-table tbody th{text-align:left;font-weight:500;color:var(--ink);width:34%}
+.pg-table td{color:var(--mute)}
+.pg-table td small{display:block;margin-top:2px;font-size:12.5px;color:var(--dim)}
+.pg-table .is-hi{background:var(--cardHi)}
+.pg-table .grp th{padding:26px 22px 12px;text-align:left;font:600 11.5px/1.2 var(--t);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.pg-table .ck{width:18px;height:18px;vertical-align:middle;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.pg-table th,.pg-table td{padding:14px 14px}.pg-table .grp th{padding:22px 14px 10px}}

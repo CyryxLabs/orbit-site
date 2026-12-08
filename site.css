@@ -887,3 +887,19 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .show--night .film::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 @media (max-width:760px){.show--night .film{border-radius:18px}}
 @media (prefers-reduced-motion:reduce){.film{transform:none;transition:none}}
+
+/* ---------- the closing card holds the downloads: three bright buttons, one per system, then the invitation ---------- */
+.dl3{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:34px}
+.dl3__btn{gap:11px;padding:0 26px}
+.dl3__btn svg{width:19px;height:19px;fill:currentColor;stroke:none}
+.dl3__btn span{font-weight:500}
+.dl3__btn b{font-weight:700}
+.dl3__btn:hover svg:last-child{transform:none}
+.dl3__note{margin-top:18px;font-size:13px;line-height:1.6;color:var(--dim)}
+.dl3__note a{color:var(--acc);text-decoration:underline;text-decoration-color:rgba(124,194,255,.4);text-underline-offset:3px}
+.dl3__rule{width:min(420px,80%);height:1px;margin:34px auto 0;background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
+.dl3__t{margin-top:26px;font-size:15px;font-weight:600;color:var(--ink)}
+.dlcard .final__cta{margin-top:16px}
+@media (max-width:640px){.dl3{flex-direction:column;align-items:stretch;width:100%;max-width:360px}.dl3__btn{width:100%}}
+.final__card.dlcard>p.dl3__note:not(.pill){max-width:none;margin-top:18px;font-size:13.5px;line-height:1.6;color:var(--dim)}
+.final__card.dlcard>p.dl3__t:not(.pill){max-width:none;margin-top:26px;font-size:15px;font-weight:600;color:var(--ink)}

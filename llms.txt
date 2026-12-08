@@ -25,7 +25,7 @@ Key facts:
 ## Main pages
 
 - [Home](https://orbitteam.io/): what Orbit is, how it works, pricing and FAQ
-- [Pricing](https://orbitteam.io/#pricing): Orbit Cloud plans
+- [Pricing](https://orbitteam.io/pricing/): Orbit Cloud plans and prices as text, plan by plan
 - [Download](https://orbitteam.io/download/): desktop apps for macOS, Windows and Linux
 - [Docs](https://orbitteam.io/docs/): how Orbit works, one guide at a time
 

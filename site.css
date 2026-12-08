@@ -961,3 +961,26 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .deep{position:absolute;left:0;right:0;top:var(--hz,82%);height:calc(var(--hb,100%) - var(--hz,82%) + 2px);pointer-events:none;
   background:linear-gradient(rgba(6,9,18,0),rgba(6,9,18,.3) 25%,rgba(6,9,18,.75) 70%,#060912)}
 .deep::after{content:"";position:absolute;left:0;right:0;top:100%;height:2000px;background:#060912}
+/* no line divides the screen: the horizon is only where the sky's light fades into the surface. The light shows where it
+   lands (under the button, at the sun), never as a stroke across the page. */
+.hz__line,.hz__pulse{display:none!important}
+.hz__haze{background:radial-gradient(16% 50% at var(--bx) 50%,rgba(170,215,255,.38),transparent 72%),radial-gradient(7% 50% at var(--sx) 50%,rgba(255,236,214,.3),transparent 72%)}
+.hz__foot::before{width:110%;background:linear-gradient(90deg,transparent,rgba(200,230,255,.35) 35%,rgba(255,255,255,.8) 50%,rgba(200,230,255,.35) 65%,transparent)}
+.hzsoft{top:calc(var(--hz,82%) - 70px);height:150px;filter:blur(14px);-webkit-mask-image:none;mask-image:none;
+  background:linear-gradient(rgba(6,9,18,0),rgba(6,9,18,.28) 32%,rgba(6,9,18,.62) 50%,rgba(6,9,18,.5) 70%,rgba(6,9,18,0))}
+.hzsoft{top:calc(var(--hz,82%) - 46px);height:92px;filter:none;background:rgba(6,9,18,.12);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
+.hz__floor{background:radial-gradient(30% 60% at var(--sx) 0,rgba(150,195,255,.09),transparent 70%),radial-gradient(22% 60% at var(--bx) 0,rgba(170,215,255,.1),transparent 70%)}
+/* the floor's shimmer begins softly instead of starting on a hard line at the horizon */
+.ripple{-webkit-mask-image:linear-gradient(transparent,#000 70px),radial-gradient(55% 130% at var(--fx,52%) 0,#000,transparent 70%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(transparent,#000 70px),radial-gradient(55% 130% at var(--fx,52%) 0,#000,transparent 70%);mask-composite:intersect}
+.hzsoft{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,9,18,.1)}
+/* the painted sky is brighter than the painted floor right at the horizon; darkening the sky toward the floor's tone as it
+   nears the horizon leaves no step there (the sun keeps its light) */
+.hzsoft{top:calc(var(--hz,82%) - 150px);height:151px;background:linear-gradient(rgba(6,9,18,0),rgba(6,9,18,.12) 45%,rgba(6,9,18,.42));
+  -webkit-mask-image:radial-gradient(140px 120px at var(--sx,55%) 100%,transparent 30%,#000 100%);mask-image:radial-gradient(140px 120px at var(--sx,55%) 100%,transparent 30%,#000 100%)}
+.hzsoft::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:12px;background:rgba(10,17,32,.55);filter:blur(4px)}
+.hzsoft{height:164px;background:linear-gradient(rgba(6,9,18,0),rgba(6,9,18,.12) 40%,rgba(6,9,18,.42) calc(100% - 13px),rgba(6,9,18,0))}
+.hzsoft::after{bottom:4px;height:14px;background:rgba(8,14,28,.6);filter:blur(3px)}
+.hz__foot::before{width:55%;height:2px;opacity:.7}

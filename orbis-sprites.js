@@ -1,9 +1,8 @@
-/* The Orbis as painted layers: a body, two eyes cut from it, and a mirrored reflection. One clock moves every Orbi on
-   the page: each floats, blinks (now and then twice), glances around or follows the pointer, and now and then makes
-   one of its own faces. Every face is the same digital eye: each eye has a sheet of faces made from its own pixels
-   (a/NAME-eyeN-faces.webp, cells in FACES order) and a face is a swap of pictures, never two eyes blended. Each Orbi
-   has its own ways (WAYS: its faces, how often, whether it hops, how far it looks round). The pointer resting on one
-   makes it glad; a click, love. Nothing moves while the visitor asked for stillness. */
+/* The Orbis as the app draws them: a painted body (a/NAME.webp) with its whole orbit, and digital eyes drawn as light
+   over its black visor (orbi-paint.js). One clock moves every Orbi on the page: each floats, blinks (now and then
+   twice), glances around or follows the pointer, and now and then makes one of its own faces. Each Orbi has its own
+   ways (WAYS: its faces, how often, whether it hops, how far it looks round; the family's are drawn from its name).
+   The pointer resting on one makes it glad; a click, love. Nothing moves while the visitor asked for stillness. */
 window.OrbiSprites = (function () {
   "use strict";
   var root = document.documentElement;
@@ -22,10 +21,18 @@ window.OrbiSprites = (function () {
     nova: { every: 4, hold: 1.3, hop: true, wander: 1.15, faces: ["wink", "heart", "glad", "star", "squeeze"] },
     cosmo: { every: 10, hold: 2.2, wander: 0.6, faces: ["closed", "glad", "closed", "star"] }
   };
-  /* The cells of each eye's sheet of faces, in order. */
-  var FACES = ["open", "glad", "closed", "heart", "star", "spiral", "wide", "angry", "sad", "squeeze", "half", "left", "right"];
+  /* The family's ways, each its own, drawn from its name: some bouncy, some dreamy, some calm. */
+  var POOL = ["glad", "wink", "star", "heart", "wide", "closed", "spiral", "squeeze", "sad", "angry", "half"];
+  function wayOf(name) {
+    if (WAYS[name]) return WAYS[name];
+    var h = 2166136261;
+    for (var i = 0; i < name.length; i++) h = Math.imul(h ^ name.charCodeAt(i), 16777619) >>> 0;
+    var faces = ["glad"];
+    for (var k = 0; k < 4; k++) faces.push(POOL[(h >>> (k * 4)) % POOL.length]);
+    return WAYS[name] = { every: 4 + (h >>> 20) % 7, hold: 1.2 + ((h >>> 23) % 8) / 10, hop: (h >>> 26) % 3 === 0, wander: 0.6 + ((h >>> 28) % 7) / 10, faces: faces };
+  }
   /* What a face shows in each eye: a wink keeps one eye open. */
-  function cellsOf(face) { return face === "wink" ? [0, 1] : [Math.max(0, FACES.indexOf(face)), Math.max(0, FACES.indexOf(face))]; }
+  function shapesOf(face) { return face === "wink" ? ["open", "glad"] : [face, face]; }
 
   function load() {
     if (!metaP) metaP = fetch("a/meta.json").then(function (r) { return r.json(); }).then(function (m) { meta = m; return m; });
@@ -37,19 +44,13 @@ window.OrbiSprites = (function () {
   function make(name, o) {
     o = o || {};
     var m = meta[name], ar = m.h / m.w;
-    var floor = o.floor != null ? o.floor : m.sphere.y * ar + m.sphere.r * 1.02;
     var el = document.createElement("div");
     el.className = "orbi orbi--" + name;
     el.style.setProperty("--ar", ar);
-    var eyes = m.eyes.map(function (e, i) {
-      return '<div class="orbi__eye" style="left:' + e.x * 100 + "%;top:" + e.y / ar * ar * 100 + "%;width:" + e.w * 100 + "%;height:" + e.h * 100 + '%"><img src="a/' + name + "-eye" + i + '.webp" alt=""><span class="orbi__face" style="background-image:url(a/' + name + "-eye" + i + '-faces.webp)"></span></div>';
-    }).join("");
-    el.innerHTML = (o.reflection === false ? "" : '<div class="orbi__refl" style="top:' + (2 * floor - ar) / ar * 100 + '%"><img src="a/' + name + '.webp" alt=""></div>') +
-      '<div class="orbi__body"><img src="a/' + name + '.webp" alt="">' + eyes + "</div>";
-    var way = WAYS[name] || { every: 8, hold: 1.5 };
+    el.innerHTML = '<div class="orbi__body"><img src="a/' + name + '.webp" alt=""><canvas class="orbi__eyes"></canvas></div>';
+    var way = wayOf(name);
     var a = {
-      name: name, el: el, body: el.querySelector(".orbi__body"), refl: el.querySelector(".orbi__refl"),
-      eyes: [].slice.call(el.querySelectorAll(".orbi__eye")), face: "open", faceUntil: 0, shown: "",
+      name: name, el: el, body: el.querySelector(".orbi__body"), cv: el.querySelector(".orbi__eyes"), face: "open", faceUntil: 0, shown: "",
       amp: o.amp != null ? o.amp : 0.018, delay: o.delay || 0, phase: Math.random() * 6.28,
       nextBlink: 1.2 + Math.random() * 3, blinkT: -1, dbl: false,
       lx: 0, ly: 0, gx: 0, gy: 0, nextGlance: 2 + Math.random() * 3,
@@ -62,22 +63,21 @@ window.OrbiSprites = (function () {
     return a;
   }
 
+  /* The eyes are drawn again only when something about them changed (the spiral turns, so it always redraws). */
   function setEyes(a, lid, lx, ly, clip, face) {
     face = face || "open";
-    var cells = cellsOf(face);
-    for (var i = 0; i < a.eyes.length; i++) {
-      var s = a.eyes[i].style;
-      s.setProperty("--lid", lid.toFixed(3)); s.setProperty("--lx", lx.toFixed(2) + "px");
-      s.setProperty("--ly", ly.toFixed(2) + "px"); s.setProperty("--clip", clip.toFixed(1) + "%");
-    }
-    if (a.shown === face) return;
-    a.shown = face;
-    for (var j = 0; j < a.eyes.length; j++) {
-      var c = cells[j] || 0, eye = a.eyes[j];
-      eye.classList.toggle("faced", c > 0);
-      eye.classList.toggle("spin", face === "spiral");
-      eye.lastChild.style.backgroundPosition = (c * 100 / (FACES.length - 1)).toFixed(4) + "% 0";
-    }
+    var w = a.el.offsetWidth;
+    if (!w || !window.OrbiPaint) return;
+    var dpr = Math.min(2, devicePixelRatio || 1), ar = meta[a.name].h / meta[a.name].w;
+    var cw = Math.round(w * dpr), ch = Math.round(w * ar * dpr), cv = a.cv;
+    var spin = face === "spiral", key = [cw, lid.toFixed(2), lx.toFixed(1), ly.toFixed(1), face].join(":");
+    if (!spin && a.shown === key) return;
+    a.shown = key;
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);
+    OrbiPaint.paint(ctx, null, a.name, 0, 0, cw, { shape: shapesOf(face), lid: lid, lx: lx * dpr, ly: ly * dpr, t: performance.now() / 1000 });
   }
 
   /* Only what is on screen moves. */
@@ -109,7 +109,6 @@ window.OrbiSprites = (function () {
     a.sc += (want - a.sc) * Math.min(1, dt * 8);
     a.body.style.setProperty("--fy", fy.toFixed(2) + "px");
     a.body.style.setProperty("--sc", a.sc.toFixed(4));
-    if (a.refl) { a.refl.style.setProperty("--fy", fy.toFixed(2) + "px"); a.refl.style.setProperty("--sc", a.sc.toFixed(4)); }
     var lid = 1, wake = a.wake || 9e9;
     if (t < wake) lid = 0.08;
     else if (t < wake + 0.18) lid = 0.08 + 0.92 * ((t - wake) / 0.18);
@@ -151,7 +150,7 @@ window.OrbiSprites = (function () {
     /* the pointer resting on it (or the hero's own focus) makes it glad, unless a click just made it love */
     var face = a.face;
     if ((a.hover || a.focus) && face === "open") face = "glad";
-    /* a glance far to one side swaps the eye for its glance picture, as a painted eye does */
+    /* a glance far to one side turns the eyes' light that way */
     if (face === "open" && lid > 0.9 && Math.abs(a.gx) > 0.55) face = a.gx < 0 ? "left" : "right";
     if (face !== "open" && face !== "left" && face !== "right") lid = 1;
     setEyes(a, lid, a.lx, a.ly, 0, face);
@@ -171,7 +170,6 @@ window.OrbiSprites = (function () {
     actors.forEach(function (a) {
       a.el.classList.add("in");
       a.body.style.setProperty("--fy", "0px"); a.body.style.setProperty("--sc", a.focus ? "1.1" : "1");
-      if (a.refl) { a.refl.style.setProperty("--fy", "0px"); a.refl.style.setProperty("--sc", a.focus ? "1.1" : "1"); }
       a.shown = "";
       setEyes(a, 1, 0, 0, 0, a.focus ? "glad" : "open");
     });

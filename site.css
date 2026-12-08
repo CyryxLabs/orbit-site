@@ -902,10 +902,11 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .hz i{position:absolute;display:block}
 /* the floor: a faint sky sheen near the horizon that sinks into the night, and the light's reflections */
 .hz__floor{left:0;right:0;top:var(--hz);bottom:0;
-  background:radial-gradient(42% 70% at var(--sx) 0,rgba(150,195,255,.13),transparent 70%),
+  background:radial-gradient(30% 60% at var(--sx) 0,rgba(150,195,255,.12),transparent 70%),
     radial-gradient(26% 60% at var(--bx) 0,rgba(170,215,255,.12),transparent 70%),
-    linear-gradient(rgba(120,170,255,.09),rgba(80,130,230,.035) 22%,transparent 62%)}
-.hz__refl{top:var(--hz);left:var(--bx);width:3px;height:min(46%,calc(100% - var(--hz)));translate:-50% 0;border-radius:3px;opacity:0;filter:blur(1.5px);
+    linear-gradient(rgba(120,170,255,.08),rgba(80,130,230,.03) 22%,transparent 55%);
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(var(--sx) + 2%),transparent calc(var(--sx) + 16%));mask-image:linear-gradient(90deg,#000 calc(var(--sx) + 2%),transparent calc(var(--sx) + 16%))}
+.hz__refl{top:var(--hz);left:var(--bx);width:3px;height:calc((100% - var(--hz)) * .72);translate:-50% 0;border-radius:3px;opacity:0;filter:blur(1.5px);
   background:linear-gradient(rgba(235,245,255,.85),rgba(174,220,255,.35) 30%,transparent);box-shadow:0 0 18px rgba(140,200,255,.6)}
 .hz__refl::after{content:"";position:absolute;left:50%;top:0;width:260px;height:100%;translate:-50% 0;background:radial-gradient(50% 100% at 50% 0,rgba(150,205,255,.26),transparent 75%);filter:blur(10px)}
 /* the line itself, brightest where the light lands */
@@ -951,3 +952,8 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .loop .mk:hover,:root[data-theme="light"] .loop .mk:hover{color:#fff}
 @media (prefers-reduced-motion:reduce){.hz__foot,.hz__pulse,.hero .get::before{animation:none}.hz__pulse{display:none}.hz--lit .hz__foot{opacity:.9}}
 :root.still .hz__foot,:root.still .hero .get::before{animation:none}:root.still .hz__pulse{display:none}
+
+/* past the sun the painted horizon is a hard edge behind the crew: a band of night melts it into the floor */
+.hzsoft{position:absolute;left:0;right:0;top:calc(var(--hz,82%) - 26px);height:70px;z-index:0;pointer-events:none;filter:blur(8px);
+  background:linear-gradient(transparent,rgba(6,9,18,.5) 34%,rgba(6,9,18,.82) 52%,rgba(6,9,18,.6) 75%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent calc(var(--sx,55%) + 3%),#000 calc(var(--sx,55%) + 12%));mask-image:linear-gradient(90deg,transparent calc(var(--sx,55%) + 3%),#000 calc(var(--sx,55%) + 12%))}

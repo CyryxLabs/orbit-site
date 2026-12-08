@@ -13,14 +13,19 @@ Key facts:
 - Models: agents think with the AI the company already pays for: Claude, OpenAI models, Gemini, DeepSeek, Kimi, Z.ai (GLM), MiniMax, Command Code or any model on OpenRouter, or a Claude Code or Codex plan signed in on a connected computer. Keys are encrypted on the server and never reach the browser. Model usage is never billed by Orbit.
 - Integrations: MCP (Model Context Protocol), with more than 50 apps in one click (GitHub, GitLab, Slack, Notion, Google Drive, Gmail, Stripe, HubSpot and others), any MCP server by address, webhooks, read-only Postgres and mailboxes.
 - Apps: web, desktop for macOS, Windows and Linux; iPhone and Android coming soon. 14 languages, English by default.
-- Pricing (Orbit Cloud, per month): Solo $29 (1 person), Crew $49 (up to 10 people), Fleet $99 (up to 25 people); yearly billing gives two months free. Every plan has unlimited agents and an always-on cloud computer. Running Orbit on your own servers is available by license.
+- Pricing (Orbit Cloud, in US dollars), every plan with every feature, unlimited agents, an always-on cloud computer, updates, backups and email help:
+  - Solo: $29 a month, or $288 a year ($24 a month). 1 person. 50 GB of storage.
+  - Crew: $49 a month, or $480 a year ($40 a month). Up to 10 people, 15 with extra people at $4 a month each. 200 GB.
+  - Fleet: $99 a month, or $984 a year ($82 a month). Up to 25 people, 50 with extra people at $4 a month each. 500 GB.
+  - Yearly billing gives two months free. AI model usage is never billed by Orbit: agents use the company's own AI plan or API keys. Orbit Cloud opens by invitation; leave any month.
+  - Running Orbit on your own servers is available by license, priced per contract: contact@orbitteam.io.
+- Payments: processed by Stripe; card details never reach Orbit.
 - Who it is for: teams and companies that want AI agents working inside their own channels and tools with owners, budgets and approvals.
 
 ## Main pages
 
 - [Home](https://orbitteam.io/): what Orbit is, how it works, pricing and FAQ
-- [Pricing](https://orbitteam.io/pricing/): Orbit Cloud plans and prices as text, and what sets the price
-- [Security and trust](https://orbitteam.io/trust/): the standards behind Orbit, how it protects your work, and the company
+- [Pricing](https://orbitteam.io/#pricing): Orbit Cloud plans
 - [Download](https://orbitteam.io/download/): desktop apps for macOS, Windows and Linux
 - [Docs](https://orbitteam.io/docs/): how Orbit works, one guide at a time
 

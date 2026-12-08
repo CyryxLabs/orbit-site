@@ -38,6 +38,25 @@
     hero.style.setProperty("--s", s);
     hero.style.setProperty("--ox", ox + "px");
     hero.style.setProperty("--oy", oy + "px");
+    lightHorizon(ox, oy);
+  }
+
+  /* The horizon carries the light: a line lit from the sun on the rim to the foot of the beam, and the beam climbs from
+     that foot to the "Get Orbit" button, so the light visibly comes from somewhere. */
+  var get = hero.querySelector(".get");
+  function lightHorizon(ox, oy) {
+    var hz = oy + FLOOR * s, sx = ox + SKY.fx * s;
+    hero.style.setProperty("--hz", hz + "px");
+    hero.style.setProperty("--sx", sx + "px");
+    if (!get) return;
+    var x = 0, y = 0, el = get;
+    for (; el && el !== hero; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; } // offsets: the intro's transform must not move it
+    var bx = x + get.offsetWidth / 2, beam = hz - (y + get.offsetHeight) + 6;
+    hero.style.setProperty("--bx", bx + "px");
+    get.style.setProperty("--beam", Math.max(0, beam) + "px");
+    var lit = beam > 0 && sx > bx + 120;
+    hero.classList.toggle("hz--lit", lit);
+    hero.classList.toggle("hz--beam", lit && beam > 24);
   }
 
   /* ---- the sky ---- */
@@ -134,6 +153,9 @@
     O.sync();
   });
   addEventListener("resize", layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  addEventListener("load", layout);
+  if (window.ResizeObserver && get) new ResizeObserver(function () { layout(); }).observe(get);
   layout();
 
   /* headings split into words for their entrance; cards in a grid come in one after another */

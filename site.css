@@ -898,7 +898,7 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 
 /* ---------- the lit horizon: the light comes from the sun on the rim, runs along the horizon and climbs the beam to
    "Get Orbit"; below it the floor is deep and keeps going into the next band with no change of color ---------- */
-.hz{position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen}
+.hz{position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:screen}
 .hz i{position:absolute;display:block}
 /* the floor: a faint sky sheen near the horizon that sinks into the night, and the light's reflections */
 .hz__floor{left:0;right:0;top:var(--hz);bottom:0;
@@ -910,11 +910,11 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .hz__refl::after{content:"";position:absolute;left:50%;top:0;width:260px;height:100%;translate:-50% 0;background:radial-gradient(50% 100% at 50% 0,rgba(150,205,255,.26),transparent 75%);filter:blur(10px)}
 /* the line itself, brightest where the light lands */
 .hz__line{left:0;right:0;top:calc(var(--hz) - 1px);height:2px;
-  background:linear-gradient(90deg,transparent 0,rgba(150,195,255,.18) 6%,rgba(190,225,255,.75) var(--bx),rgba(160,205,255,.4) calc(var(--bx) + 22%),rgba(200,228,255,.6) calc(var(--sx) - 14%),#fff6e8 var(--sx),rgba(170,210,255,.5) calc(var(--sx) + 16%),rgba(150,195,255,.12) 94%,transparent);
+  background:linear-gradient(90deg,transparent 0,rgba(150,195,255,.18) 6%,rgba(190,225,255,.75) var(--bx),rgba(160,205,255,.4) calc(var(--bx) + 22%),rgba(200,228,255,.6) calc(var(--sx) - 14%),#fff6e8 var(--sx),rgba(170,210,255,.25) calc(var(--sx) + 5%),transparent calc(var(--sx) + 12%));
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .hz__haze{left:0;right:0;top:calc(var(--hz) - 34px);height:68px;filter:blur(16px);opacity:.75;
-  background:radial-gradient(18% 50% at var(--bx) 50%,rgba(170,215,255,.42),transparent 72%),radial-gradient(30% 50% at var(--sx) 50%,rgba(255,236,214,.3),transparent 72%),
-    linear-gradient(90deg,transparent 4%,rgba(130,180,255,.16) 30%,rgba(130,180,255,.16) 70%,transparent 96%)}
+  background:radial-gradient(18% 50% at var(--bx) 50%,rgba(170,215,255,.42),transparent 72%),radial-gradient(14% 50% at var(--sx) 50%,rgba(255,236,214,.3),transparent 72%),
+    linear-gradient(90deg,transparent 4%,rgba(130,180,255,.16) 30%,rgba(130,180,255,.12) var(--sx),transparent calc(var(--sx) + 10%))}
 /* where the beam meets the horizon */
 .hz__foot{left:var(--bx);top:var(--hz);width:620px;height:54px;translate:-50% -50%;border-radius:50%;opacity:0;
   background:radial-gradient(closest-side,#fff 0,rgba(220,238,255,.9) 6%,rgba(150,205,255,.4) 26%,rgba(110,170,255,.12) 55%,transparent);filter:blur(3px);animation:hzFoot 5s ease-in-out infinite}
@@ -927,7 +927,7 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 @keyframes hzFoot{0%,45%{scale:.9;filter:blur(3px) brightness(.9)}58%{scale:1.15;filter:blur(3px) brightness(1.35)}100%{scale:.9;filter:blur(3px) brightness(.9)}}
 .hz--lit .hz__foot,.hz--lit .hz__refl{opacity:1}
 .hero:not(.hz--lit) .hz__pulse,.hero:not(.hz--beam) .get__beam{display:none}
-.hero:not(.hz--lit) .hz__line{background:linear-gradient(90deg,transparent 0,rgba(150,195,255,.2) 10%,rgba(200,228,255,.6) calc(var(--sx) - 14%),#fff6e8 var(--sx),rgba(170,210,255,.5) calc(var(--sx) + 16%),rgba(150,195,255,.12) 90%,transparent)}
+.hero:not(.hz--lit) .hz__line{background:linear-gradient(90deg,transparent 0,rgba(150,195,255,.2) 10%,rgba(200,228,255,.6) calc(var(--sx) - 14%),#fff6e8 var(--sx),rgba(170,210,255,.25) calc(var(--sx) + 5%),transparent calc(var(--sx) + 12%))}
 
 /* the beam now reaches the horizon exactly and is lit at both ends; motes climb from the foot to the button */
 .hero .get__beam{height:calc(var(--beam,180px) + var(--hs,0) * 60px);width:3px;

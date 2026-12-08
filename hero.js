@@ -9,10 +9,11 @@
   var PW = 1600, PH = 893, FLOOR = 733;
   var CAST = [
     { n: "kepler", cx: 1168, cy: 452, r: 200, z: 1, amp: 0.014, floor: FLOOR + 2 },
-    { n: "argo", cx: 940, cy: 722, r: 56, z: 2 },
-    { n: "nova", cx: 1230, cy: 720, r: 60, z: 2 },
-    { n: "vega", cx: 1080, cy: 750, r: 68, z: 3 },
-    { n: "cosmo", cx: 1372, cy: 748, r: 58, z: 4 }
+    // the crew stands on the surface in front of the horizon, as figures on a floor do, so the horizon never runs through them
+    { n: "argo", cx: 960, cy: 772, r: 52, z: 2 },
+    { n: "nova", cx: 1236, cy: 770, r: 56, z: 2 },
+    { n: "vega", cx: 1092, cy: 800, r: 64, z: 3 },
+    { n: "cosmo", cx: 1380, cy: 798, r: 56, z: 4 }
   ];
   var SKY = { fx: 834, fy: 717, fl: FLOOR };
   stage.style.setProperty("--fx", (SKY.fx / PW * 100) + "%");
@@ -28,12 +29,13 @@
       ox = Math.min(0, Math.max(W - PW * s, W * 0.985 - 1430 * s));
       oy = H - PH * s + Math.max(0, PH * s - H) * 0.15;
       if (PH * s < H) oy = H - PH * s;
+      oy = Math.min(oy, H - (FLOOR + 150) * s); // keep the whole surface and the crew on it in view
     } else {
       s = W / 740;
       ox = -760 * s;
       var top = copy.offsetTop + copy.offsetHeight;
       oy = top - 250 * s;
-      hero.style.height = Math.round(oy + (FLOOR + 110) * s) + "px";
+      hero.style.height = Math.round(oy + (FLOOR + 160) * s) + "px";
     }
     hero.style.setProperty("--s", s);
     hero.style.setProperty("--ox", ox + "px");
@@ -48,11 +50,16 @@
     var hz = oy + FLOOR * s, sx = ox + SKY.fx * s;
     hero.style.setProperty("--hz", hz + "px");
     hero.style.setProperty("--sx", sx + "px");
+    // the same light inside the stage, behind the crew: in the stage's own pixels
+    stage.style.setProperty("--hz", FLOOR * s + "px");
+    stage.style.setProperty("--sx", SKY.fx * s + "px");
+    stage.style.setProperty("--hb", hero.clientHeight - oy + "px");
     if (!get) return;
     var x = 0, y = 0, el = get;
     for (; el && el !== hero; el = el.offsetParent) { x += el.offsetLeft; y += el.offsetTop; } // offsets: the intro's transform must not move it
     var bx = x + get.offsetWidth / 2, beam = hz - (y + get.offsetHeight) + 6;
     hero.style.setProperty("--bx", bx + "px");
+    stage.style.setProperty("--bx", bx - ox + "px");
     get.style.setProperty("--beam", Math.max(0, beam) + "px");
     var lit = beam > 0 && sx > bx + 120;
     hero.classList.toggle("hz--lit", lit);

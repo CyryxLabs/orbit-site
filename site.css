@@ -1018,3 +1018,10 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 @media (max-width:760px){.found{flex-direction:column;align-items:flex-start;padding:22px}.found .btn{width:100%}}
 .found__tag i{flex:none}
 :root[data-theme="light"] .found{box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--acc) 45%,transparent),0 18px 50px color-mix(in oklab,var(--acc) 16%,transparent)}
+
+/* Footer: the crew stands on a soft glow instead of a line, and the page ends on the official wordmark, large (traced from its cut, ADR 0280) */
+.foot__peek::after{height:46px;bottom:-30px;background:radial-gradient(50% 50% at 50% 50%,rgba(110,180,255,.16),transparent 70%);box-shadow:none}
+:root[data-theme="light"] .foot__peek::after{background:radial-gradient(50% 50% at 50% 50%,rgba(47,111,228,.12),transparent 70%)}
+.foot{padding-bottom:0;overflow:hidden}
+.foot__giant{max-width:1220px;margin:44px auto 0;padding:0 clamp(20px,4vw,40px);-webkit-mask-image:linear-gradient(#000 35%,transparent 96%);mask-image:linear-gradient(#000 35%,transparent 96%)}
+.foot__giant svg{display:block;width:100%;height:auto;margin-bottom:-4%;color:var(--ink)}

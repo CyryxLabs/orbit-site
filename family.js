@@ -23,7 +23,7 @@
   function draw(t) {
     if (!W) size();
     c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H);
-    var r = W < 640 ? 15 : 21, gap = r * 3.6, span = gap * NAMES.length, speed = 14;
+    var r = W < 640 ? 15 : 21, gap = r * 5, span = gap * NAMES.length, speed = 14;
     for (var k = 0; k < row.length; k++) {
       var o = row[k], name = NAMES[o.i], im = imgs[o.i];
       if (!im.complete || !im.naturalWidth) continue;

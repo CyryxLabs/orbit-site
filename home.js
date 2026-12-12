@@ -80,7 +80,9 @@
   var films = all("[data-film]");
   var webm = (function () { var v = document.createElement("video"); return !!(v.canPlayType && v.canPlayType('video/webm; codecs="vp9"')); })();
   function lightNow() { var t = root.getAttribute("data-theme"); return t === "light" || ((!t || t === "auto") && matchMedia("(prefers-color-scheme: light)").matches); }
-  function filmSrc(f) { var small = (f.clientWidth || innerWidth) * (window.devicePixelRatio || 1) < 1300; var base = "media/film10/" + f.getAttribute("data-film") + "-" + (lightNow() ? "light" : "dark") + (small ? "-s" : ""); return { v: base + (webm ? ".webm" : ".mp4"), p: base.replace(/-s$/, "") + ".jpg" }; }
+  function filmSrc(f) {
+    if (f.hasAttribute("data-demo")) { var cut = innerWidth < 700 ? "tall" : "wide"; f.setAttribute("data-cut", cut); var b = "media/demo/demo-" + (lightNow() ? "light" : "dark") + "-" + cut; return { v: b + (webm ? ".webm" : ".mp4"), p: b + ".jpg" }; }
+    var small = (f.clientWidth || innerWidth) * (window.devicePixelRatio || 1) < 1300; var base = "media/film10/" + f.getAttribute("data-film") + "-" + (lightNow() ? "light" : "dark") + (small ? "-s" : ""); return { v: base + (webm ? ".webm" : ".mp4"), p: base.replace(/-s$/, "") + ".jpg" }; }
   function filmLoad(f) {
     var v = f.querySelector("video"), s = filmSrc(f);
     if (v.getAttribute("poster") !== s.p) v.setAttribute("poster", s.p);
@@ -88,7 +90,22 @@
     var at = v.currentTime || 0; v.setAttribute("src", s.v); v.load();
     v.addEventListener("loadedmetadata", function once() { v.removeEventListener("loadedmetadata", once); try { v.currentTime = at; } catch (e) {} filmPlay(f); });
   }
-  function filmPlay(f) { var v = f.querySelector("video"); if (f._seen && !still() && !document.hidden && v.getAttribute("src")) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }
+  /* A film plays only while seen, and never against the person: their pause holds, and with motion off it waits for their play. */
+  function filmPlay(f) {
+    var v = f.querySelector("video"), go = f._seen && !document.hidden && v.getAttribute("src") && (f._play === true || (f._play !== false && !still()));
+    if (go) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    var b = f.querySelector("[data-pp]"); if (b) { var on = !!go || (f._play !== false && !still() && !f._seen); b.classList.toggle("is-paused", !on); b.setAttribute("aria-label", on ? "Pause the video" : "Play the video"); }
+  }
+  films.forEach(function (f) {
+    var b = f.querySelector("[data-pp]"); if (!b) return;
+    b.addEventListener("click", function () { var v = f.querySelector("video"); f._play = v.paused; f._near = true; filmLoad(f); filmPlay(f); });
+  });
+  /* The demo's five steps follow the film. */
+  all("[data-demo]").forEach(function (f) {
+    var v = f.querySelector("video"), at = (f.getAttribute("data-steps") || "").split(",").map(Number), li = all(".job__steps li", f.parentNode);
+    v.addEventListener("timeupdate", function () { var k = 0; at.forEach(function (t, i) { if (v.currentTime >= t) k = i; }); li.forEach(function (l, i) { l.classList.toggle("is-on", i === k); l.classList.toggle("is-past", i < k); }); });
+    var cut = f.getAttribute("data-cut"); addEventListener("resize", function () { if ((innerWidth < 700 ? "tall" : "wide") !== f.getAttribute("data-cut")) filmLoad(f); }, { passive: true });
+  });
   films.forEach(function (f) { filmLoad(f); });
   if ("IntersectionObserver" in window) {
     var near = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target._near = true; filmLoad(e.target); } }); }, { rootMargin: "700px 0px" });

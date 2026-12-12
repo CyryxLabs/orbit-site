@@ -240,7 +240,7 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .card p:not(.lab){font-size:15.5px;line-height:1.62;color:var(--mute)}
 
 /* reveal */
-.js [data-rv]{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--dl,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--dl,0s)}
+.js [data-rv]{opacity:0;transform:translateY(10px);transition:opacity .45s cubic-bezier(.2,.7,.2,1) var(--dl,0s),transform .45s cubic-bezier(.2,.7,.2,1) var(--dl,0s)}
 .js [data-rv].is-in{opacity:1;transform:none}
 .js .card[data-rv].is-in:hover{transform:translateY(-3px)}
 
@@ -1025,3 +1025,35 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .foot{padding-bottom:0;overflow:hidden}
 .foot__giant{max-width:1220px;margin:44px auto 0;padding:0 clamp(20px,4vw,40px);-webkit-mask-image:linear-gradient(#000 35%,transparent 96%);mask-image:linear-gradient(#000 35%,transparent 96%)}
 .foot__giant svg{display:block;width:100%;height:auto;margin-bottom:-4%;color:var(--ink)}
+
+/* ---------- one job, start to finish: the recorded demo, its five steps beside it, and every film's pause ---------- */
+.job__stage{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:center;max-width:1240px;margin:52px auto 0}
+.film--job{max-width:none;margin:0;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(238,243,251,.1),0 40px 90px -30px rgba(0,0,0,.6)}
+:root[data-theme="light"] .film--job{box-shadow:0 0 0 1px rgba(13,20,38,.08),0 34px 70px -28px rgba(20,40,90,.28)}
+.film--job video{aspect-ratio:16/9}
+.film--job[data-cut="tall"] video{aspect-ratio:4/5}
+.job__steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:st}
+.job__steps li{counter-increment:st;display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:12px 14px;border-radius:16px;color:var(--dim);transition:background .25s,color .25s}
+.job__steps li::before{content:counter(st);grid-row:span 2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 12.5px/1 var(--t);box-shadow:inset 0 0 0 1px var(--ring);color:var(--dim);transition:background .25s,color .25s}
+.job__steps b{font:500 15px/1.35 var(--h);color:inherit}
+.job__steps span{font-size:13.5px;line-height:1.5}
+.job__steps li.is-past{color:var(--mute)}
+.job__steps li.is-on{background:var(--field);color:var(--ink)}
+.job__steps li.is-on::before{background:var(--ink);color:var(--bg);box-shadow:none}
+@media (max-width:980px){.job__stage{grid-template-columns:1fr}.job__steps{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:4px}.job__steps li{flex:0 0 auto;grid-template-columns:24px auto;padding:10px 12px}.job__steps li::before{width:22px;height:22px}.job__steps span{display:none}}
+@media (max-width:700px){.film--job{border-radius:18px;max-width:440px;margin:0 auto;width:100%}}
+.film__pp{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
+  background:rgba(8,12,22,.62);color:#eef3fb;box-shadow:inset 0 0 0 1px rgba(238,243,251,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:.75;transition:opacity .2s}
+.film:hover .film__pp,.film__pp:focus-visible{opacity:1}
+.film__pp:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.film__pp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.film__pp .pp-play{display:none;fill:currentColor;stroke-width:1.6}
+.film__pp.is-paused .pp-play{display:block}.film__pp.is-paused .pp-pause{display:none}
+.film--wide .film__pp,.film--phone .film__pp{right:11%;bottom:11%}
+/* what you pay, in three lines */
+.cost{list-style:none;margin:30px auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cost li{padding:18px 20px;border-radius:18px;background:var(--field);box-shadow:inset 0 0 0 1px var(--ring)}
+.cost b{display:block;font:500 14.5px/1.4 var(--h);color:var(--ink);margin-bottom:6px}
+.cost span{font-size:14px;line-height:1.55;color:var(--mute)}
+@media (max-width:760px){.cost{grid-template-columns:1fr}}
+.show--night .film .film__pp{right:16px;bottom:16px}

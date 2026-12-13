@@ -34,8 +34,36 @@ window.OrbiSprites = (function () {
   /* What a face shows in each eye: a wink keeps one eye open. */
   function shapesOf(face) { return face === "wink" ? ["open", "glad"] : [face, face]; }
 
+  /* Eye centres and light, exported from Orbit's workspace collection. Kepler keeps his original geometry. */
+  var collection = {"argo":[59,55,"#43baff"],"vega":[50,55,"#c583ff"],"lyra":[51,56,"#39ffeb"],"orion":[50,48,"#8798ff"],"nova":[49,50,"#ff7898"],"cosmo":[50,54,"#bde0ff"],"orb-01":[50,51,"hsl(194.508,78%,62%)"],"orb-02":[50,51,"hsl(332.016,78%,62%)"],"orb-03":[50,51,"hsl(109.524,78%,62%)"],"orb-04":[50,56,"hsl(247.03200000000004,78%,62%)"],"orb-05":[50,51,"hsl(24.540000000000077,78%,62%)"],"orb-06":[50,51,"hsl(162.048,78%,62%)"],"orb-07":[50,51,"hsl(299.55600000000004,78%,62%)"],"orb-08":[50,51,"hsl(77.06400000000008,78%,62%)"],"orb-09":[50,56,"hsl(214.57200000000012,78%,62%)"],"orb-10":[50,51,"hsl(352.08000000000015,78%,62%)"],"orb-11":[50,51,"hsl(129.5880000000002,78%,62%)"],"orb-12":[50,51,"hsl(267.096,78%,62%)"],"orb-13":[50,51,"hsl(44.60400000000004,78%,62%)"],"orb-14":[50,47,"hsl(182.11200000000008,78%,62%)"],"orb-15":[50,51,"hsl(319.62000000000035,78%,62%)"],"orb-16":[50,51,"hsl(97.12800000000016,78%,62%)"],"orb-17":[50,51,"hsl(234.63599999999997,78%,62%)"],"orb-18":[50,51,"hsl(12.144000000000233,78%,62%)"],"orb-19":[50,56,"hsl(149.65200000000004,78%,62%)"],"orb-20":[50,51,"hsl(287.1600000000003,78%,62%)"],"orb-21":[50,51,"hsl(64.66800000000012,78%,62%)"],"orb-22":[50,51,"hsl(202.17600000000039,78%,62%)"],"orb-23":[50,51,"hsl(339.6840000000002,78%,62%)"],"orb-24":[50,56,"hsl(117.19200000000001,78%,62%)"],"orb-25":[50,51,"hsl(254.70000000000027,78%,62%)"]};
+  function asset(name) {
+    return (Object.hasOwn(collection, name) ? 'a/collection-v1/' : 'a/') + name + '.webp';
+  }
+  function geometry(name) {
+    var point = collection[name], x = point[0] / 100, y = point[1] / 100;
+    var graphic = name.indexOf('orb-') === 0, d = graphic ? 0.087 : 0.11;
+    var w = d * .74, h = d * 1.52;
+    return {
+      ar: 1, face: 'cap', glow: point[2], reach: [0, 0, 1, 1],
+      sphere: [name === 'argo' ? .55 : .50, y, graphic ? .42 : .415],
+      eyes: [[x-d-w/2,y-h/2,w,h],[x+d-w/2,y-h/2,w,h]]
+    };
+  }
+  Object.keys(collection).forEach(function (name) {
+    Object.assign(window.OrbiPaint.art[name], geometry(name));
+  });
+  function dimensions(m) {
+    Object.keys(collection).forEach(function (name) {
+      var a = geometry(name);
+      m[name] = {w: 1, h: 1, face:a.face, glow:a.glow, reach:a.reach,
+        sphere: {x:a.sphere[0],y:a.sphere[1],r:a.sphere[2]},
+        eyes:a.eyes.map(function (v) { return {x:v[0],y:v[1],w:v[2],h:v[3]}; })};
+    });
+    return m;
+  }
+
   function load() {
-    if (!metaP) metaP = fetch("a/meta.json").then(function (r) { return r.json(); }).then(function (m) { meta = m; return m; });
+    if (!metaP) metaP = fetch("a/meta.json").then(function (r) { return r.json(); }).then(function (m) { meta = dimensions(m); return meta; });
     return metaP;
   }
 
@@ -47,7 +75,7 @@ window.OrbiSprites = (function () {
     var el = document.createElement("div");
     el.className = "orbi orbi--" + name;
     el.style.setProperty("--ar", ar);
-    el.innerHTML = '<div class="orbi__body"><img src="a/' + name + '.webp" alt=""><canvas class="orbi__eyes"></canvas></div>';
+    el.innerHTML = '<div class="orbi__body"><img src="' + asset(name) + '" alt=""><canvas class="orbi__eyes"></canvas></div>';
     var way = wayOf(name);
     var a = {
       name: name, el: el, body: el.querySelector(".orbi__body"), cv: el.querySelector(".orbi__eyes"), face: "open", faceUntil: 0, shown: "",

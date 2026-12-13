@@ -13,7 +13,7 @@
     { n: "argo", cx: 960, cy: 772, r: 52, z: 2 },
     { n: "nova", cx: 1236, cy: 770, r: 56, z: 2 },
     { n: "vega", cx: 1092, cy: 800, r: 64, z: 3 },
-    { n: "cosmo", cx: 1380, cy: 798, r: 56, z: 4 }
+    { n: "lyra", cx: 1380, cy: 798, r: 56, z: 4 }
   ];
   var SKY = { fx: 834, fy: 717, fl: FLOOR };
   stage.style.setProperty("--fx", (SKY.fx / PW * 100) + "%");
@@ -24,9 +24,11 @@
   function layout() {
     var W = hero.clientWidth, H = hero.clientHeight, ox, oy;
     if (W >= 900) {
+      // Remove the mobile stage height on rotation before measuring desktop bounds.
+      if (hero.style.height) { hero.style.height = ""; H = hero.clientHeight; }
       s = Math.max(W / PW, H / PH);
       s = Math.min(s, (W * 0.6) / (1430 - 760));
-      ox = Math.min(0, Math.max(W - PW * s, W * 0.985 - 1430 * s));
+      ox = Math.min(0, Math.max(W - PW * s, W * 0.975 - 1475 * s));
       oy = H - PH * s + Math.max(0, PH * s - H) * 0.15;
       if (PH * s < H) oy = H - PH * s;
       oy = Math.min(oy, H - (FLOOR + 150) * s); // keep the whole surface and the crew on it in view

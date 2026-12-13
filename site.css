@@ -1057,3 +1057,124 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .cost span{font-size:14px;line-height:1.55;color:var(--mute)}
 @media (max-width:760px){.cost{grid-template-columns:1fr}}
 .show--night .film .film__pp{right:16px;bottom:16px}
+
+/* Connect the promise to the recorded, approval-gated task. */
+.hero__sub { max-width: 41ch; text-wrap: pretty; }
+.hero__watch {color:#b2deff; text-underline-offset:.23em; text-decoration:underline; text-decoration-color:#9dd9ff80; white-space:nowrap; font-weight:600;}
+.hero__watch:hover {color:#fff;}
+.hero__watch:focus-visible {outline:2px solid #aee4ff;outline-offset:4px;border-radius:3px;}
+
+/* The primary action opens the real demo. The desktop picker stays within reach. */
+#hero-title {font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:clamp(48px,5.25vw,89px);line-height:1.015;letter-spacing:-.065em}
+#hero-title span {white-space:nowrap;display:block}
+.hero .hero__sub {max-width:44ch;line-height:1.45;color:#d4dfed}
+.hero .hero__cta {column-gap:12px;row-gap:13px;margin-top:25px}
+.hero .hero__cta .btn {padding-inline:23px;height:56px;font:600 16px/1 var(--t);letter-spacing:-.015em;gap:9px}
+.hero .hero__watch {text-decoration:none;color:#07182c;background:linear-gradient(175deg,#fff 3%,#cae6ff 77%,#a9d1f3);box-shadow:inset 0 1px #fff,0 0 27px #80beff50,0 7px 21px #00102788}
+.hero .hero__watch svg {width:19px;height:19px;fill:currentColor;stroke:none}
+.hero .hero__watch:hover {color:#001128;box-shadow:0 0 36px #80beff77,0 7px 21px #00102788}
+.hero .hero__cta>.btn--ghost {color:white;border:1px solid #bbdbff69;background:linear-gradient(#b7d5ff20,#b7d5ff0a);backdrop-filter:blur(14px);box-shadow:inset 0 1px #ffffff17}
+.hero .hero__cta>.btn--ghost:hover {background-color:#96cfff22}
+.hero__cta .btn__lead {display:none}
+.hero__access {flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:450 13px/1.4 var(--t);color:#b2bfd1}
+.hero__access a,.hero__desktop {background:none;border:0;color:#d8e9ff;font:inherit;cursor:pointer;display:inline-flex;align-items:center;padding:7px 0;gap:4px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#92b9df70}
+.hero__access a:hover,.hero__desktop:hover {color:white;text-decoration-color:currentColor}
+.hero__desktop svg {width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6}
+.hero__desktop svg:last-child {display:none}
+.hero__copy>* {animation-duration:.7s!important;animation-delay:.12s!important}
+:where(.hero__desktop,.hero__access a,.job__steps button,.movie-size,.estimate input,.business summary,.install summary):focus-visible{outline:3px solid #58abf3;outline-offset:4px;border-radius:6px}
+#demo,#pricing,#crew {scroll-margin-top:56px}
+#demo .head p:not(.pill),#product .head p:not(.pill){max-width:59ch}
+#demo .job__stage{margin-top:33px}
+#demo .job__steps li {position:relative;transition:background .2s ease}
+#demo .job__steps li:hover {background:var(--field);color:var(--ink)}
+#demo .job__steps button {all:unset;font:550 16px/1.35 var(--t);cursor:pointer;color:inherit;letter-spacing:-.01em}
+#demo .job__steps button::after {content:"";position:absolute;inset:0;border-radius:16px}
+#demo .job__steps button:focus-visible::after {outline:3px solid #58abf3}
+#demo .job__steps li.is-on {box-shadow:inset 0 0 0 1px #7fb9ff66}
+.movie-size {position:absolute;top:12px;right:12px;z-index:4;display:inline-flex;align-items:center;padding:9px 15px;line-height:1;color:#fff;border:1px solid #ffffff60;background:#071122d9;font:500 13px var(--t);border-radius:26px;cursor:pointer;backdrop-filter:blur(12px)}
+#demo .film video:fullscreen{object-fit:contain;background:#000;aspect-ratio:auto;width:100%;height:100%;pointer-events:auto}
+.job__stage:has(.is-large){grid-template-columns:1fr}
+.job__stage:has(.is-large) .job__steps{flex-direction:row}
+.handoff[hidden],.estimate[hidden]{display:none}
+.handoff,.estimate {display:grid;border:1px solid #7fa6db45;background:linear-gradient(114deg,#70abff0e,#90a6cf07);border-radius:24px;text-align:left;color:var(--ink)}
+.handoff{position:relative;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px auto 12px;max-width:970px;padding:24px 0}
+.handoff>div {padding-inline:clamp(20px,2.4vw,34px)}
+.handoff>div+div{border-left:1px solid #8eaecf40}
+.handoff span,.estimate label {font:550 12px/1.45 var(--m);letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.handoff p{margin-top:9px;font:460 clamp(16px,1.22vw,18px)/1.48 var(--t);text-wrap:pretty}
+.estimate {max-width:850px;margin:26px auto 30px;padding:25px 30px;grid-template-columns:minmax(220px,.9fr) minmax(250px,1.2fr);gap:44px;align-items:center}
+.estimate label,.estimate__ends {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.estimate__ends{font:500 12px/1.2 var(--m);color:var(--mute)}
+.estimate output{color:var(--ink);font:600 22px var(--t);letter-spacing:0}
+.estimate input{width:100%;height:31px;accent-color:var(--acc);display:block;cursor:pointer}
+.estimate__price strong {font:600 clamp(20px,2.1vw,26px)/1.22 var(--t);letter-spacing:-.03em}
+.estimate__price p {margin-top:7px;color:var(--mute);font-size:14px;line-height:1.42}
+#pricing .plan--estimate {outline:2px solid var(--acc);outline-offset:3px}
+.install,.business{margin:25px auto 0;text-align:center;max-width:100%}
+.install summary,.business summary{display:list-item;list-style-position:inside;font:500 15px/1.5 var(--t);cursor:pointer;color:var(--mute);padding:13px}
+.install summary:hover,.business summary:hover{color:var(--ink)}
+.install .dl3__note{font-size:14px;color:var(--mute);margin:16px 0 4px}
+.business{border-block:1px solid #83a6da36;padding:18px 0;width:min(1080px,92vw)}
+.business .partners{padding-block:40px}
+#start .final__cta .btn {background:var(--ink);color:var(--bg)}
+#start .final__cta{margin:26px 0 5px}
+#start .final__card{padding-bottom:54px}
+@media(min-width:900px) {
+  .hero .hero__copy{max-width:53vw;padding-top:68px}
+  .hero__copy .pill{font-size:11px}
+  .hero__access{font-size:13.5px}
+}
+@media(min-width:900px) and (max-width:1130px) {
+  .hero .hero__cta .btn{font-size:14px;padding-inline:16px;height:49px}
+  .hero .hero__sub{max-width:39ch;font-size:16px}
+}
+@media(min-width:900px) and (max-height:660px) {
+  #hero-title{font-size:min(4.8vw,56px);margin-top:13px}
+  .hero .hero__sub,.hero .hero__cta{margin-top:14px}
+  .hero .hero__cta{row-gap:6px}
+}
+@media(max-width:899px) {
+  #hero-title{font-size:clamp(34px,10.5vw,65px)}
+  .hero .hero__copy{padding-top:99px}
+  .hero .hero__sub{font-size:clamp(16px,3vw,19px);max-width:42ch;margin-top:15px}
+  .hero .hero__cta{margin-top:20px;gap:9px}
+  .hero .hero__cta .btn{flex:0 1 auto;font-size:15px;height:50px;padding:0 17px;gap:6px}
+}
+@media(max-width:700px) {
+  .handoff,.estimate{grid-template-columns:1fr;gap:0;border-radius:18px;padding:0 19px}
+  .handoff>div,.estimate>div{padding:16px 0}
+  .handoff>div+div,.estimate>div+div{border-left:none;border-top:1px solid #8eaecf42}
+  .handoff p{margin-top:4px}
+  #demo .job__steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;overflow:visible}
+  #demo .job__steps li{position:static;display:grid;place-items:center;grid-template-columns:1fr;padding:9px 0;border-radius:12px;min-width:0}
+  #demo .job__steps li::before{grid-row:auto;font-size:13px;pointer-events:none}
+  #demo .job__steps button {font:500 12px/1.3 var(--t);display:grid;place-items:center;margin-top:4px;text-align:center;min-height:31px}
+  #demo .job__steps button::after{border-radius:12px}
+  #demo .job__steps li{position:relative}
+  #demo .job__steps span{display:none}
+  #demo .job__steps .is-on span{display:none}
+  #demo .job__stage {gap:13px}
+  .movie-size{top:8px;right:8px;font-size:12px}
+}
+@media(max-width:480px) {
+  .hero .hero__cta .btn{font-size:14px;flex:1 0 0;padding:0 8px}
+  .hero__cta .btn--ghost svg{display:none}
+  .hero__access{font-size:12px;gap:5px}
+  .hero .hero__copy .pill{font-size:10px}
+}
+@media(max-width:374px) {
+  .hero .hero__copy{padding-inline:16px}
+  .hero .hero__cta .btn{font-size:13px;padding:0 4px}
+  .hero__access{font-size:11px;gap:4px}
+  .hero__desktop svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hero__copy>*{animation:none!important}#demo .job__steps li{transition:none}}
+@media (max-width:899px){
+ #phone .go__in{grid-template-columns:minmax(0,1fr)}
+ #phone .go__phone, #phone .film--phone, #phone .film--phone video{max-width:100%}
+ .hero .hero__copy{padding-bottom:28px}
+ .hero .hero__access{color:#dce5f4;text-shadow:0 1px 5px #000}
+}
+@media (max-width:480px){.hero .hero__access{gap:5px;font-size:11.5px}}
+@media (max-width:355px){.hero .hero__access{gap:4px;font-size:10.8px}}

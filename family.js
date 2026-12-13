@@ -1,18 +1,18 @@
-/* The family (© 2026 Cyryx Labs LLC, all rights reserved): the fifty painted Orbis drift in a slow line across the
+/* The family (© 2026 Cyryx Labs LLC, all rights reserved): the 25 Cosmic Orbis drift in a slow line across the
    sky above the crew, each with its own digital eyes and now and then one of its own faces (orbi-paint.js, the app's
    own drawing). Drawn only while in view; one still picture while the visitor asked for stillness. */
 (function () {
   "use strict";
   var OP = window.OrbiPaint, sec = document.getElementById("crew");
   if (!OP || !sec || !document.createElement("canvas").getContext) return;
-  var NAMES = Object.keys(OP.art).filter(function (k) { return /^orb-/.test(k); });
+  var NAMES = Object.keys(OP.art).filter(function (k) { return /^orb-(0[1-9]|1[0-9]|2[0-5])$/.test(k); });
   var FACES = ["glad", "heart", "star", "wide", "closed", "spiral", "squeeze", "glad", "half"];
   var cv = document.createElement("canvas"), c = cv.getContext("2d");
   cv.className = "crew__family"; cv.setAttribute("aria-hidden", "true");
   sec.insertBefore(cv, sec.firstChild);
   var root = document.documentElement, reduce = matchMedia("(prefers-reduced-motion: reduce)");
   var still = function () { return reduce.matches || root.classList.contains("still"); };
-  var imgs = NAMES.map(function (n) { var im = new Image(); im.decoding = "async"; im.src = "a/" + n + ".webp"; im.onload = function () { if (still()) draw(0); }; return im; });
+  var imgs = NAMES.map(function (n) { var im = new Image(); im.decoding = "async"; im.src = "a/collection-v1/" + n + ".webp"; im.onload = function () { if (still()) draw(0); }; return im; });
   /* each one's place in the line, its bob and its next face */
   var row = NAMES.map(function (n, i) { return { i: i, ph: i * 1.7, nextFace: 2 + (i * 37 % 11), face: "open", until: 0, blink: 3 + (i * 13 % 7) }; });
   var W = 0, H = 0, DPR = 1, vis = false, raf = 0, t0 = 0;

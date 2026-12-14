@@ -123,6 +123,70 @@
   };
   addEventListener("scroll", tilt, { passive: true }); tilt();
 
+  /* ---------- bring an existing agent: one lazy, muted proof instead of another product claim ---------- */
+  (function () {
+    var frame = document.querySelector("[data-bring-film]");
+    if (!frame) return;
+    var video = frame.querySelector("video"), play = frame.querySelector("[data-bring-play]"), label = frame.querySelector("[data-bring-label]");
+    var loaded = false, seen = false, manual = false, pausing = false;
+    video.muted = true;
+    video.defaultMuted = true;
+
+    function load() {
+      if (loaded) return;
+      var src = video.getAttribute("data-src");
+      if (!src) return;
+      loaded = true;
+      video.src = src;
+      video.load();
+    }
+    function pauseVideo() {
+      if (video.paused) return;
+      pausing = true;
+      video.pause();
+      pausing = false;
+    }
+    function sync() {
+      if (!seen || document.hidden || (!manual && still())) { pauseVideo(); return; }
+      load();
+      var started = video.play();
+      if (started && started.catch) started.catch(function () { frame.classList.remove("is-playing"); });
+    }
+    function start() {
+      load();
+      manual = true;
+      if (video.ended || video.currentTime >= video.duration - .1) video.currentTime = 0;
+      if (label) label.textContent = "Watch the import";
+      frame.classList.remove("is-ended");
+      var started = video.play();
+      if (started && started.catch) started.catch(function () { frame.classList.remove("is-playing"); });
+    }
+
+    if (play) play.addEventListener("click", start);
+    video.addEventListener("play", function () { frame.classList.add("is-playing"); frame.classList.remove("is-ended"); });
+    video.addEventListener("pause", function () { if (!pausing && !video.ended) manual = false; });
+    video.addEventListener("ended", function () {
+      manual = false;
+      frame.classList.remove("is-playing");
+      frame.classList.add("is-ended");
+      if (label) label.textContent = "Replay import";
+      if (play) play.setAttribute("aria-label", "Replay the agent import demo");
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries, observer) {
+        if (entries[0].isIntersecting) { load(); observer.disconnect(); }
+      }, { rootMargin: "600px 0px" }).observe(frame);
+      new IntersectionObserver(function (entries) {
+        seen = entries[0].isIntersecting;
+        sync();
+      }, { threshold: .3 }).observe(frame);
+    } else { seen = true; load(); sync(); }
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["class"] });
+    document.addEventListener("visibilitychange", sync);
+    if (rq.addEventListener) rq.addEventListener("change", sync);
+  })();
+
   /* ---------- Kepler types its answer whenever its card is seen ---------- */
   var kt = document.querySelector(".bub--k .type");
   if (kt && "IntersectionObserver" in window) {

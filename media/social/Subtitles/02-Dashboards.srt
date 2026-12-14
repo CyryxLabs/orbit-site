@@ -1,0 +1,27 @@
+1
+00:00:00,220 --> 00:00:02,289
+One chat. A dashboard you can keep.
+
+2
+00:00:03,870 --> 00:00:05,726
+Ask Atlas for a week of signups.
+
+3
+00:00:08,350 --> 00:00:10,825
+Forty two signups, broken down by day.
+
+4
+00:00:12,720 --> 00:00:15,301
+Tap the pin above the chart and pick a dashboard.
+
+5
+00:00:17,400 --> 00:00:18,893
+Choose Launch and confirm.
+
+6
+00:00:22,020 --> 00:00:24,303
+Open Launch. Your chart is right there.
+
+7
+00:00:26,520 --> 00:00:29,123
+Request your invite at orbitteam.io.

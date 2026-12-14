@@ -1,0 +1,27 @@
+1
+00:00:00,220 --> 00:00:01,969
+One email changed the deadline.
+
+2
+00:00:03,870 --> 00:00:06,131
+Open Connectors and look for Gmail.
+
+3
+00:00:08,350 --> 00:00:11,017
+Check that Lyra has read access to the mailbox.
+
+4
+00:00:12,720 --> 00:00:14,619
+Ask her to find the new delivery date.
+
+5
+00:00:17,400 --> 00:00:19,768
+Lyra quotes the message right in your chat.
+
+6
+00:00:22,020 --> 00:00:23,940
+Friday. Now you know what changed.
+
+7
+00:00:26,520 --> 00:00:29,123
+Request your invite at orbitteam.io.

@@ -1,0 +1,31 @@
+1
+00:00:00,220 --> 00:00:02,460
+One message. Three agents at work.
+
+2
+00:00:03,870 --> 00:00:07,091
+In Orbit, tag your team and ask for fifty invitations.
+
+3
+00:00:08,350 --> 00:00:10,014
+Hit send. Watch them work.
+
+4
+00:00:10,670 --> 00:00:12,697
+Vega confirms there are enough seats.
+
+5
+00:00:14,220 --> 00:00:16,716
+Argo reports all 24 tests passed.
+
+6
+00:00:17,400 --> 00:00:20,045
+And Nova drafts the invitation for Friday.
+
+7
+00:00:22,020 --> 00:00:25,199
+Three answers in one channel. You decide what goes out.
+
+8
+00:00:26,520 --> 00:00:29,123
+Request your invite at orbitteam.io.

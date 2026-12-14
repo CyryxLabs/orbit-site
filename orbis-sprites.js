@@ -1,8 +1,6 @@
-/* The Orbis as the app draws them: a painted body (a/NAME.webp) with its whole orbit, and digital eyes drawn as light
-   over its black visor (orbi-paint.js). One clock moves every Orbi on the page: each floats, blinks (now and then
-   twice), glances around or follows the pointer, and now and then makes one of its own faces. Each Orbi has its own
-   ways (WAYS: its faces, how often, whether it hops, how far it looks round; the family's are drawn from its name).
-   The pointer resting on one makes it glad; a click, love. Nothing moves while the visitor asked for stillness. */
+/* The approved Dots Orbis as the app draws them: each tactile body comes from a/NAME-body.webp and its dark eyes
+   are drawn live over it. One clock floats, blinks and animates expressions. Nothing moves while the visitor asked
+   for stillness; the complete a/NAME.webp remains the fallback if a body asset cannot load. */
 window.OrbiSprites = (function () {
   "use strict";
   var root = document.documentElement;
@@ -19,7 +17,9 @@ window.OrbiSprites = (function () {
     lyra: { every: 5.5, hold: 1.8, faces: ["heart", "glad", "closed", "wink", "glad"] },
     orion: { every: 9, hold: 1.6, wander: 0.7, faces: ["closed", "glad", "wide"] },
     nova: { every: 4, hold: 1.3, hop: true, wander: 1.15, faces: ["wink", "heart", "glad", "star", "squeeze"] },
-    cosmo: { every: 10, hold: 2.2, wander: 0.6, faces: ["closed", "glad", "closed", "star"] }
+    cosmo: { every: 10, hold: 2.2, wander: 0.6, faces: ["closed", "glad", "closed", "star"] },
+    atlas: { every: 8, hold: 1.8, wander: 0.7, faces: ["glad", "wide", "closed", "star"] },
+    sol: { every: 5, hold: 1.4, wander: 1, faces: ["glad", "wink", "heart", "wide"] }
   };
   /* The family's ways, each its own, drawn from its name: some bouncy, some dreamy, some calm. */
   var POOL = ["glad", "wink", "star", "heart", "wide", "closed", "spiral", "squeeze", "sad", "angry", "half"];
@@ -34,23 +34,35 @@ window.OrbiSprites = (function () {
   /* What a face shows in each eye: a wink keeps one eye open. */
   function shapesOf(face) { return face === "wink" ? ["open", "glad"] : [face, face]; }
 
-  /* Eye centres and light, exported from Orbit's workspace collection. Kepler keeps his original geometry. */
+  /* Eye centres in the approved 192px Dots exports: left x, right x and y. */
   var collection = {"argo":[59,55,"#43baff"],"vega":[50,55,"#c583ff"],"lyra":[51,56,"#39ffeb"],"orion":[50,48,"#8798ff"],"nova":[49,50,"#ff7898"],"cosmo":[50,54,"#bde0ff"],"orb-01":[50,51,"hsl(194.508,78%,62%)"],"orb-02":[50,51,"hsl(332.016,78%,62%)"],"orb-03":[50,51,"hsl(109.524,78%,62%)"],"orb-04":[50,56,"hsl(247.03200000000004,78%,62%)"],"orb-05":[50,51,"hsl(24.540000000000077,78%,62%)"],"orb-06":[50,51,"hsl(162.048,78%,62%)"],"orb-07":[50,51,"hsl(299.55600000000004,78%,62%)"],"orb-08":[50,51,"hsl(77.06400000000008,78%,62%)"],"orb-09":[50,56,"hsl(214.57200000000012,78%,62%)"],"orb-10":[50,51,"hsl(352.08000000000015,78%,62%)"],"orb-11":[50,51,"hsl(129.5880000000002,78%,62%)"],"orb-12":[50,51,"hsl(267.096,78%,62%)"],"orb-13":[50,51,"hsl(44.60400000000004,78%,62%)"],"orb-14":[50,47,"hsl(182.11200000000008,78%,62%)"],"orb-15":[50,51,"hsl(319.62000000000035,78%,62%)"],"orb-16":[50,51,"hsl(97.12800000000016,78%,62%)"],"orb-17":[50,51,"hsl(234.63599999999997,78%,62%)"],"orb-18":[50,51,"hsl(12.144000000000233,78%,62%)"],"orb-19":[50,56,"hsl(149.65200000000004,78%,62%)"],"orb-20":[50,51,"hsl(287.1600000000003,78%,62%)"],"orb-21":[50,51,"hsl(64.66800000000012,78%,62%)"],"orb-22":[50,51,"hsl(202.17600000000039,78%,62%)"],"orb-23":[50,51,"hsl(339.6840000000002,78%,62%)"],"orb-24":[50,56,"hsl(117.19200000000001,78%,62%)"],"orb-25":[50,51,"hsl(254.70000000000027,78%,62%)"]};
-  function asset(name) {
-    return (Object.hasOwn(collection, name) ? 'a/collection-v1/' : 'a/') + name + '.webp';
+  Object.assign(collection, {
+    kepler: [88, 114, 101, "rgba(8,15,27,.28)"],
+    nova: [83, 108, 104, "rgba(8,15,27,.28)"],
+    orion: [52, 78, 128, "rgba(8,15,27,.28)"],
+    cosmo: [82, 107, 112, "rgba(8,15,27,.28)"],
+    lyra: [76, 102, 100, "rgba(8,15,27,.28)"],
+    argo: [75, 102, 92, "rgba(8,15,27,.28)"],
+    vega: [88, 114, 80, "rgba(8,15,27,.28)"],
+    atlas: [76, 111, 79, "rgba(8,15,27,.28)"],
+    sol: [73, 101, 78, "rgba(8,15,27,.28)"]
+  });
+  function asset(name, body) {
+    return name.indexOf('orb-') === 0 ? 'a/collection-v1/' + name + '.webp' : 'a/' + name + (body ? '-body' : '') + '.webp';
   }
   function geometry(name) {
-    var point = collection[name], x = point[0] / 100, y = point[1] / 100;
-    var graphic = name.indexOf('orb-') === 0, d = graphic ? 0.087 : 0.11;
-    var w = d * .74, h = d * 1.52;
+    var point = collection[name], graphic = name.indexOf('orb-') === 0;
+    var lx = point[0] / (graphic ? 100 : 192), rx = point[graphic ? 0 : 1] / (graphic ? 100 : 192);
+    var y = point[graphic ? 1 : 2] / (graphic ? 100 : 192), d = graphic ? 0.087 : (rx - lx) / 2;
+    var x = graphic ? lx : (lx + rx) / 2, w = graphic ? d * .74 : 8.6 / 192, h = graphic ? d * 1.52 : 15 / 192;
     return {
-      ar: 1, face: 'cap', glow: point[2], reach: [0, 0, 1, 1],
-      sphere: [name === 'argo' ? .55 : .50, y, graphic ? .42 : .415],
+      ar: 1, face: 'cap', glow: point[graphic ? 2 : 3], reach: [0, 0, 1, 1],
+      sphere: [graphic && name === 'argo' ? .55 : .50, graphic ? y : .50, graphic ? .42 : .415],
       eyes: [[x-d-w/2,y-h/2,w,h],[x+d-w/2,y-h/2,w,h]]
     };
   }
   Object.keys(collection).forEach(function (name) {
-    Object.assign(window.OrbiPaint.art[name], geometry(name));
+    window.OrbiPaint.art[name] = Object.assign(window.OrbiPaint.art[name] || {}, geometry(name));
   });
   function dimensions(m) {
     Object.keys(collection).forEach(function (name) {
@@ -75,10 +87,13 @@ window.OrbiSprites = (function () {
     var el = document.createElement("div");
     el.className = "orbi orbi--" + name;
     el.style.setProperty("--ar", ar);
-    el.innerHTML = '<div class="orbi__body"><img src="' + asset(name) + '" alt=""><canvas class="orbi__eyes"></canvas></div>';
+    var liveEyes = name.indexOf('orb-') !== 0;
+    el.innerHTML = '<div class="orbi__body"><img src="' + asset(name, liveEyes) + '" alt="">' + (liveEyes ? '<canvas class="orbi__eyes"></canvas>' : '') + '</div>';
+    var im = el.querySelector("img"), cv = el.querySelector(".orbi__eyes");
+    if (liveEyes) im.addEventListener("error", function fallback() { im.removeEventListener("error", fallback); im.src = asset(name, false); if (cv) cv.hidden = true; });
     var way = wayOf(name);
     var a = {
-      name: name, el: el, body: el.querySelector(".orbi__body"), cv: el.querySelector(".orbi__eyes"), face: "open", faceUntil: 0, shown: "",
+      name: name, el: el, body: el.querySelector(".orbi__body"), cv: cv, face: "open", faceUntil: 0, shown: "",
       amp: o.amp != null ? o.amp : 0.018, delay: o.delay || 0, phase: Math.random() * 6.28,
       nextBlink: 1.2 + Math.random() * 3, blinkT: -1, dbl: false,
       lx: 0, ly: 0, gx: 0, gy: 0, nextGlance: 2 + Math.random() * 3,
@@ -95,7 +110,7 @@ window.OrbiSprites = (function () {
   function setEyes(a, lid, lx, ly, clip, face) {
     face = face || "open";
     var w = a.el.offsetWidth;
-    if (!w || !window.OrbiPaint) return;
+    if (!w || !a.cv || !window.OrbiPaint) return;
     var dpr = Math.min(2, devicePixelRatio || 1), ar = meta[a.name].h / meta[a.name].w;
     var cw = Math.round(w * dpr), ch = Math.round(w * ar * dpr), cv = a.cv;
     var spin = face === "spiral", key = [cw, lid.toFixed(2), lx.toFixed(1), ly.toFixed(1), face].join(":");
@@ -106,6 +121,10 @@ window.OrbiSprites = (function () {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cw, ch);
     OrbiPaint.paint(ctx, null, a.name, 0, 0, cw, { shape: shapesOf(face), lid: lid, lx: lx * dpr, ly: ly * dpr, t: performance.now() / 1000 });
+    ctx.globalCompositeOperation = "source-in";
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.globalCompositeOperation = "source-over";
   }
 
   /* Only what is on screen moves. */

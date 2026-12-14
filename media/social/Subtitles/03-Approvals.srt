@@ -1,0 +1,27 @@
+1
+00:00:00,220 --> 00:00:02,481
+Fifty invitations. Who hits send?
+
+2
+00:00:03,870 --> 00:00:05,811
+Nova has a message ready to go.
+
+3
+00:00:08,350 --> 00:00:10,547
+Orbit pauses the action for your review.
+
+4
+00:00:12,720 --> 00:00:15,493
+Open the details to see what Nova wants to send.
+
+5
+00:00:17,400 --> 00:00:19,405
+Hold to approve, or choose to wait.
+
+6
+00:00:22,020 --> 00:00:23,513
+You control what goes out.
+
+7
+00:00:26,520 --> 00:00:29,123
+Request your invite at orbitteam.io.

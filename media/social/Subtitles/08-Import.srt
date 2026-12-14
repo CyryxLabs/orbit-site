@@ -1,0 +1,27 @@
+1
+00:00:00,220 --> 00:00:01,948
+Two agents. One import.
+
+2
+00:00:03,870 --> 00:00:05,726
+Choose From another app in Orbit.
+
+3
+00:00:08,350 --> 00:00:10,739
+Open a supported export from your computer.
+
+4
+00:00:12,720 --> 00:00:15,131
+Preview the agents and pick who comes along.
+
+5
+00:00:17,400 --> 00:00:19,512
+Review the routine, skill and channel.
+
+6
+00:00:22,020 --> 00:00:24,900
+Both agents are here. Connect their apps separately.
+
+7
+00:00:26,520 --> 00:00:29,123
+Request your invite at orbitteam.io.

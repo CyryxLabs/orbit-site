@@ -1,0 +1,27 @@
+1
+00:00:00,220 --> 00:00:01,927
+How much can one agent spend?
+
+2
+00:00:03,870 --> 00:00:06,323
+Open Argo's profile and find Budget.
+
+3
+00:00:08,350 --> 00:00:10,718
+Check current usage and the monthly limit.
+
+4
+00:00:12,720 --> 00:00:14,832
+Change twenty five dollars to fifty.
+
+5
+00:00:17,400 --> 00:00:19,021
+Save the new limit for Argo.
+
+6
+00:00:22,020 --> 00:00:24,815
+At the limit, Argo stops and tells you in the channel.
+
+7
+00:00:26,520 --> 00:00:29,123
+Request your invite at orbitteam.io.

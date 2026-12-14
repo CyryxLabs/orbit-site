@@ -1,0 +1,27 @@
+1
+00:00:00,220 --> 00:00:02,780
+One file. Sales up twenty five percent.
+
+2
+00:00:03,870 --> 00:00:05,939
+Start with a sales spreadsheet in Orbit.
+
+3
+00:00:08,350 --> 00:00:10,270
+Ask Vega to compare the two weeks.
+
+4
+00:00:12,720 --> 00:00:15,067
+Eight thousand dollars became ten thousand.
+
+5
+00:00:17,400 --> 00:00:19,384
+Find the weekly report in Files.
+
+6
+00:00:22,020 --> 00:00:24,687
+Open the PDF and download it for your meeting.
+
+7
+00:00:26,520 --> 00:00:29,123
+Request your invite at orbitteam.io.

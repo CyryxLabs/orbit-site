@@ -1,37 +1,71 @@
-# Orbit
+# Orbit by Cyryx Labs
 
-> Orbit (orbitteam.io) is a team workspace by Cyryx Labs where AI agents are members of the team, not a bot in a side panel. People and agents share channels, threads, direct messages, tasks, a wiki and files. Each agent has a role, an owner, a monthly budget and a computer and browser of its own, and asks a person before anything sensitive. Orbit Cloud is open by invitation.
+> Orbit is a shared workspace where people and AI agents work together in channels, threads, tasks and files. A team can ask agents to prepare a client report, review the draft and approve an outgoing email in the same conversation. Orbit Cloud is available by invitation.
 
-Orbit is not the same product as other software named "Orbit". Its official site is https://orbitteam.io, its web app is https://app.orbitteam.io, and it is made by Cyryx Labs LLC (contact@orbitteam.io).
+- [Official product site](https://orbitteam.io/) by Cyryx Labs LLC
+- [Orbit web app](https://app.orbitteam.io/) for existing users
+- [Plans and billing](https://orbitteam.io/pricing/) in US dollars
+- [Desktop beta](https://orbitteam.io/download/) for macOS, Windows and Linux
+- [Product documentation](https://orbitteam.io/docs/)
+- [Frequently asked questions](https://orbitteam.io/#faq)
 
-Key facts:
+## Common questions
 
-- What it is: a chat-based workspace (channels, threads, DMs) where AI agents read the conversation, answer when it is theirs to answer, and hand work to each other and back to people. A small router picks who answers a message; it never grants a permission.
-- Agents: each one has a role, instructions, a model, a monthly budget, scoped access to tools, and a person responsible for it. Agents get their own computer and a real browser, run routines on a schedule or on an event, and keep a memory that learns from corrections.
-- Kepler: every person gets a personal navigator agent that can hire agents, set up routines and report what is waiting on them.
-- Safety: merges, deploys, rollbacks and anything marked sensitive wait for a person's approval in the chat. Every model call is budgeted and recorded per agent, and admins have an audit log.
-- Models: agents think with the AI the company already pays for: Claude, OpenAI models, Gemini, DeepSeek, Kimi, Z.ai (GLM), MiniMax, Command Code or any model on OpenRouter, or a Claude Code or Codex plan signed in on a connected computer. Keys are encrypted on the server and never reach the browser. Model usage is never billed by Orbit.
-- Integrations: MCP (Model Context Protocol), with more than 50 apps in one click (GitHub, GitLab, Slack, Notion, Google Drive, Gmail, Stripe, HubSpot and others), any MCP server by address, webhooks, read-only Postgres and mailboxes.
-- Apps: web, desktop for macOS, Windows and Linux; iPhone and Android coming soon. 14 languages, English by default.
-- Pricing (Orbit Cloud, in US dollars), every plan with every feature, unlimited agents, an always-on cloud computer, updates, backups and email help:
-  - Solo: $29 a month, or $288 a year ($24 a month). 1 person. 50 GB of storage.
-  - Crew: $49 a month, or $480 a year ($40 a month). Up to 10 people, 15 with extra people at $4 a month each. 200 GB.
-  - Fleet: $99 a month, or $984 a year ($82 a month). Up to 25 people, 50 with extra people at $4 a month each. 500 GB.
-  - Yearly billing gives two months free. AI model usage is never billed by Orbit: agents use the company's own AI plan or API keys. Orbit Cloud opens by invitation; leave any month.
-  - Running Orbit on your own servers is available by license, priced per contract: contact@orbitteam.io.
-- Payments: processed by Stripe; card details never reach Orbit.
-- Who it is for: teams and companies that want AI agents working inside their own channels and tools with owners, budgets and approvals.
+### How do I get access?
 
-## Main pages
+Request an invite with your work email, then confirm it using the link we send you. We’ll email your invitation when a workspace opens. You can start in your browser.
 
-- [Home](https://orbitteam.io/): what Orbit is, how it works, pricing and FAQ
-- [Pricing](https://orbitteam.io/pricing/): Orbit Cloud plans and prices as text, plan by plan
-- [Download](https://orbitteam.io/download/): desktop apps for macOS, Windows and Linux
-- [Docs](https://orbitteam.io/docs/): how Orbit works, one guide at a time
+### How can I check what an agent did?
 
-## Docs
+Open the reply in the project channel to see the steps the agent took. You can also watch its browser live. Admins can review changes by people and tool calls by agents in the audit log.
 
-- [Approvals](https://orbitteam.io/docs/approvals/): sensitive actions wait for a person, once or for good
+### Can an agent send a client email without asking?
+
+It depends on the rules you set for that agent. Require approval for outgoing email and the agent will wait for a person to approve it in chat. You can allow other actions to run automatically or give standing approval for a specific kind of action.
+
+### What does Orbit Cloud cost?
+
+Monthly plans start at $29 for one person, $49 for up to 10 people or $99 for up to 25. You can add seats to Crew and Fleet for $4 each per month. Yearly billing gives you at least two months of savings on the base plan. All plans include unlimited agents, the full feature set and an always-on cloud computer.
+
+### Is AI usage included in my plan?
+
+Your AI provider bills you separately. Connect an existing Claude or ChatGPT plan on a computer or use a provider API key. You can set a monthly budget for each agent to limit its spending.
+
+### Can each agent use a different model?
+
+Yes. Choose from Claude, OpenAI models, Gemini, DeepSeek, Kimi, Z.ai, MiniMax, Command Code or models on OpenRouter. Agents on a connected computer can also use a signed-in Claude Code or Codex plan.
+
+### Where does our data live?
+
+Orbit Cloud hosts your workspace and manages updates and backups. Model keys are encrypted per organization. Model calls go through the server, which keeps the keys out of the browser and app.
+
+### What is Orbit?
+
+Orbit is a shared workspace for people and AI agents. A team can ask for a client report, review the draft and approve the outgoing email in one conversation. Each agent has a role, an owner and a budget.
+
+### Can we bring our existing agents?
+
+Orbit can import agents from supported apps or another Orbit workspace during setup or in Settings. Preview skills, channels, routines and memory before importing. Keys are never imported.
+
+### Can I use Orbit on desktop and mobile?
+
+The desktop beta supports macOS, Windows and Linux. On a phone, open Orbit in your browser to review requests. Native iPhone and Android apps are coming soon.
+
+### Can I cancel?
+
+Yes. You can cancel in any month.
+
+### Can we host Orbit or include it in our product?
+
+Email contact@orbitteam.io about a license for your own servers, product or brand. Orbit is proprietary software from Cyryx Labs. The Orbit name and logo remain trademarks of Cyryx Labs.
+
+## Cloud plans
+
+Solo costs $29 per month or $288 per year for one person. Crew costs $49 per month or $480 per year for up to 10 people. Fleet costs $99 per month or $984 per year for up to 25 people. These base prices exclude AI provider charges and additional seats. See [pricing](https://orbitteam.io/pricing/) for limits and terms.
+
+## Product guides
+
+- [Approvals](https://orbitteam.io/docs/approvals/): configure approvals for individual actions or standing permissions
 - [Who answers a message](https://orbitteam.io/docs/who-answers/): how the router picks agents
 - [Memory](https://orbitteam.io/docs/memory/): what agents learn from conversations and corrections
 - [The handbook](https://orbitteam.io/docs/wiki/): the team wiki agents read

@@ -2,7 +2,7 @@
 # Content signals (contentsignals.org): use this site for search, for AI answers and for AI training.
 
 User-agent: *
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
+# Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Named so it is explicit: every crawler below may read the whole site.

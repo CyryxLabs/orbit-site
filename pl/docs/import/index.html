@@ -204,6 +204,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <!-- page-css --><!-- /page-css -->
+<link rel="stylesheet" href="/docs/orbit-docs.css?v=20261214">
+<script src="/docs/orbit-docs.js?v=20261214" defer></script>
 </head>
 <body class="is-doc">
 <div class="space" aria-hidden="true"></div>
@@ -233,8 +235,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 <ul><li>Połącz adres, który pokazuje krok, według kroków samej aplikacji. <a href="/pl/docs/ai-apps#connect">Jak połączyć, aplikacja po aplikacji</a></li><li>Na stronie logowania wybierz <b>Tworzenie i edycja agentów, rutyn i umiejętności</b>.</li><li>Wklej prośbę w aplikacji. Agenci pojawią się w kroku, gdy dotrą.</li></ul>
 <p>Jeśli aplikacja nie może się połączyć, wybierz <b>Z pliku</b> lub <b>Tylko prośba</b>, zależnie od tego, co pokazuje krok. Prośbę opisuje <a href="/pl/docs/import#other-apps">Z innej aplikacji</a>.</p>
 <h2 id="other-apps"><a href="#other-apps">Z innej aplikacji</a></h2>
-<p>Wybierz <b>Grok Bot</b>, <b>ChatGPT dots</b> albo <b>Inna aplikacja</b>. Skopiuj prośbę, wklej ją w tamtej aplikacji, a potem przynieś to, co zwróci: upuść plik albo wklej całą odpowiedź. Gdzie wkleić ją w każdej aplikacji:</p>
-<ul><li><b>Grok Bot</b>: w czacie ze swoim botem. Odpowie plikiem JSON: skopiuj całą odpowiedź.</li><li><b>ChatGPT dots</b>: w nowym czacie. Pobierz plik, który utworzy.</li><li><b>Claude</b>: w nowej rozmowie albo w projekcie twoich agentów. Pobierz plik, który utworzy.</li><li><b>Manus</b>: w nowym zadaniu. Plik znajdziesz w wynikach zadania.</li><li><b>Rakazo</b>: wyślij ją swojemu agentowi. Odpowie plikiem JSON: skopiuj całą odpowiedź.</li><li><b>OpenBot</b>: prośba nie jest potrzebna. Przeciągnij folder najemcy (agents.yaml, agents/, model.yaml, skills.yaml) albo wklej link do niego na GitHub.</li></ul>
+<p>Orbit ma dedykowane ścieżki importu dla <b>OpenBot.run</b>, <b>OpenMausBot</b>, <b>Hermes Agent</b>, <b>OpenClaw</b>, <b>Paperclip</b>, <b>OpenBot</b> oraz innego obszaru roboczego <b>Orbit</b>. Wybierz odpowiednie źródło i postępuj zgodnie z wyświetlonymi instrukcjami dotyczącymi pliku lub folderu.</p>
+<p>W przypadku <b>Grok Bot</b>, <b>ChatGPT dots</b> lub <b>Innej aplikacji</b> skopiuj żądanie z Orbit do tej aplikacji, a następnie wklej pełną odpowiedź lub prześlij utworzony plik. Orbit pokazuje podgląd przed rozpoczęciem importu.</p>
 <h2 id="export"><a href="#export">Eksport przestrzeni roboczej</a></h2>
 <p><b>Ustawienia › Import i eksport › Eksportuj</b> pobiera plik .json, żeby przenieść agentów do innej przestrzeni roboczej albo zachować kopię. W pliku są:</p>
 <ul><li>Agenci, z instrukcjami, modelem i wyglądem</li><li>Umiejętności, z całym plikiem SKILL.md</li><li>Kanały publiczne, z ich agentami</li><li>Zaplanowane rutyny (po drugiej stronie trafiają jako aktywne)</li><li>Pamięć, którą widzą wszyscy w przestrzeni roboczej</li></ul>

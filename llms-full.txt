@@ -429,19 +429,7 @@ When an app can't connect, choose From a file or Prompt only, whichever the step
 
 ### From another app
 
-Choose Grok Bot, ChatGPT dots or Another app. Copy the request, paste it in that app, then bring back what it returns: drop the file, or paste the whole reply. Where each app puts it:
-
-- Grok Bot: in the chat with your bot. It replies with the JSON: copy the whole reply.
-
-- ChatGPT dots: in a new chat. Download the file it makes.
-
-- Claude: in a new conversation, or in your agents' project. Download the file it makes.
-
-- Manus: in a new task. The file is in the task's results.
-
-- Rakazo: send it to your agent. It replies with the JSON: copy the whole reply.
-
-- OpenBot: no request needed. Drag the tenant folder (agents.yaml, agents/, model.yaml, skills.yaml) or paste its GitHub link.
+Choose From another app in agent setup. Orbit supports OpenBot.run, OpenMausBot, Hermes Agent, OpenClaw, Paperclip, OpenBot and Orbit formats. For Grok Bot, ChatGPT dots or another app, follow the on-screen request and bring back the complete response or supported file. Review the preview before importing. Reconnect accounts and confirm permissions separately.
 
 ### Export a workspace
 
@@ -599,3 +587,25 @@ Its CPUs, memory and disk show in Settings › Devices.
 ### If it stops answering
 
 It usually comes back within a few minutes, and we're on it: there's nothing to do on your side.
+
+## Agent marketplace
+
+https://orbitteam.io/docs/marketplace/
+
+Find a specialist
+
+Open Agent marketplace in the web workspace menu. Search by name, role or app. Browse the 94 profiles in Specialists or choose By tool. Already use an agent in another app? Import your agent.
+Review the profile
+
+Select View profile. Read the first request and expand How they work to review the instructions. Choose Hire to open an editable setup card. If the button is missing, ask an admin for permission to create agents.
+Choose access
+
+Check the name, AI provider, apps and skills. The 699 tool profiles can analyze exports. Listing a product does not guarantee a direct connection. Check the App store in the workspace menu and grant only the access needed. Never paste passwords in chat.
+Create and test
+
+Confirm with Create. AI usage depends on the provider, plan and budget. Check who can talk to the agent and review approvals before delegating external actions.
+Try Helix
+
+Find Helix in Research. After creation, open the conversation and try this request.
+
+Would a two-minute demo help new customers create their first agent? Design a one-week experiment with a success metric and a stopping rule.

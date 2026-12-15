@@ -65,6 +65,8 @@ Solo costs $29 per month or $288 per year for one person. Crew costs $49 per mon
 
 ## Product guides
 
+- [Hire an agent](https://orbitteam.io/docs/marketplace/): compare specialist profiles, review instructions and choose access before creating an agent.
+
 - [Approvals](https://orbitteam.io/docs/approvals/): configure approvals for individual actions or standing permissions
 - [Who answers a message](https://orbitteam.io/docs/who-answers/): how the router picks agents
 - [Memory](https://orbitteam.io/docs/memory/): what agents learn from conversations and corrections

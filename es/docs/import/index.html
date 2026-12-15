@@ -204,6 +204,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <!-- page-css --><!-- /page-css -->
+<link rel="stylesheet" href="/docs/orbit-docs.css?v=20261214">
+<script src="/docs/orbit-docs.js?v=20261214" defer></script>
 </head>
 <body class="is-doc">
 <div class="space" aria-hidden="true"></div>
@@ -232,9 +234,9 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 <p>MCP permite que tu app de IA acceda a este espacio de trabajo, así que crea los agentes aquí por sí sola, con sus instrucciones, habilidades y rutinas. Elige tu app, marca <b>Conectar con MCP</b> y luego:</p>
 <ul><li>Conecta la dirección que muestra el paso, con los pasos de la propia app. <a href="/es/docs/ai-apps#connect">Cómo conectar, app por app</a></li><li>En la página de inicio de sesión, elige <b>Crear y editar agentes, rutinas y habilidades</b>.</li><li>Pega el pedido en la app. Los agentes aparecen en el paso a medida que llegan.</li></ul>
 <p>Si una app no se puede conectar, elige <b>Desde un archivo</b> o <b>Solo el pedido</b>, lo que muestre el paso. <a href="/es/docs/import#other-apps">Desde otra app</a> explica el pedido.</p>
-<h2 id="other-apps"><a href="#other-apps">Desde otra app</a></h2>
-<p>Elige <b>Grok Bot</b>, <b>ChatGPT dots</b> u <b>Otra app</b>. Copia la solicitud, pégala en esa app y luego trae lo que te devuelva: suelta el archivo o pega la respuesta completa. Dónde lo pone cada app:</p>
-<ul><li><b>Grok Bot</b>: en el chat con tu bot. Responde con el JSON: copia la respuesta completa.</li><li><b>ChatGPT dots</b>: en un chat nuevo. Descarga el archivo que genera.</li><li><b>Claude</b>: en una conversación nueva, o en el proyecto de tus agentes. Descarga el archivo que genera.</li><li><b>Manus</b>: en una tarea nueva. El archivo está en los resultados de la tarea.</li><li><b>Rakazo</b>: envíasela a tu agente. Responde con el JSON: copia la respuesta completa.</li><li><b>OpenBot</b>: no hace falta una solicitud. Arrastra la carpeta del tenant (agents.yaml, agents/, model.yaml, skills.yaml) o pega su enlace de GitHub.</li></ul>
+<h2 id="other-apps"><a href="#other-apps">Desde otra aplicación</a></h2>
+<p>Orbit tiene rutas de importación específicas para <b>OpenBot.run</b>, <b>OpenMausBot</b>, <b>Hermes Agent</b>, <b>OpenClaw</b>, <b>Paperclip</b>, <b>OpenBot</b> y otro espacio de trabajo de <b>Orbit</b>. Elige el origen correspondiente y sigue las instrucciones de archivo o carpeta que se muestran.</p>
+<p>Para <b>Grok Bot</b>, <b>ChatGPT dots</b> u <b>Otra aplicación</b>, copia la solicitud que muestra Orbit, pégala en esa aplicación y luego pega la respuesta completa o sube el archivo que cree. Orbit muestra una vista previa antes de importar nada.</p>
 <h2 id="export"><a href="#export">Exportar un espacio de trabajo</a></h2>
 <p><b>Configuración › Importar y exportar › Exportar</b> descarga un archivo .json, para llevar a tus agentes a otro espacio de trabajo o guardar una copia. En el archivo:</p>
 <ul><li>Los agentes, con sus instrucciones, modelo y apariencia</li><li>Las habilidades, con el SKILL.md completo</li><li>Los canales públicos, con sus agentes</li><li>Las rutinas programadas (llegan activas al otro lado)</li><li>La memoria que ve todo el espacio de trabajo</li></ul>

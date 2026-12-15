@@ -204,6 +204,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <!-- page-css --><!-- /page-css -->
+<link rel="stylesheet" href="/docs/orbit-docs.css?v=20261214">
+<script src="/docs/orbit-docs.js?v=20261214" defer></script>
 </head>
 <body class="is-doc">
 <div class="space" aria-hidden="true"></div>
@@ -233,8 +235,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 <ul><li>按该应用自己的步骤，连接这一步显示的地址。<a href="/zh/docs/ai-apps#connect">逐个应用的连接方法</a></li><li>在登录页面选择 <b>创建和编辑智能体、例行工作和技能</b>。</li><li>把请求粘贴到应用中。智能体到达后会显示在这一步中。</li></ul>
 <p>如果应用无法连接，请按步骤显示的选项选择 <b>从文件导入</b> 或 <b>仅请求</b>。请求的用法见 <a href="/zh/docs/import#other-apps">从其他应用导入</a>。</p>
 <h2 id="other-apps"><a href="#other-apps">从其他应用导入</a></h2>
-<p>选择 <b>Grok Bot</b>、<b>ChatGPT dots</b> 或 <b>其他应用</b>。复制请求，粘贴到那个应用中，再把它返回的内容带回来：拖入文件，或粘贴完整回复。各应用的位置：</p>
-<ul><li><b>Grok Bot</b>：在和你的 bot 的聊天中。它会回复 JSON：复制完整回复。</li><li><b>ChatGPT dots</b>：在新聊天中。下载它生成的文件。</li><li><b>Claude</b>：在新对话中，或在你的智能体所在的项目中。下载它生成的文件。</li><li><b>Manus</b>：在新任务中。文件在任务的结果里。</li><li><b>Rakazo</b>：发送给你的智能体。它会回复 JSON：复制完整回复。</li><li><b>OpenBot</b>：无需请求。拖入租户文件夹（agents.yaml、agents/、model.yaml、skills.yaml），或粘贴它的 GitHub 链接。</li></ul>
+<p>Orbit 为 <b>OpenBot.run</b>、<b>OpenMausBot</b>、<b>Hermes Agent</b>、<b>OpenClaw</b>、<b>Paperclip</b>、<b>OpenBot</b> 和其他 <b>Orbit</b> 工作区提供专用导入流程。请选择相应来源，并按照页面显示的文件或文件夹步骤操作。</p>
+<p>对于 <b>Grok Bot</b>、<b>ChatGPT dots</b> 或<b>其他应用</b>，请将 Orbit 显示的请求粘贴到该应用，然后粘贴完整回复或上传它创建的文件。Orbit 会在正式导入前显示预览。</p>
 <h2 id="export"><a href="#export">导出工作区</a></h2>
 <p><b>设置 › 导入和导出 › 导出</b> 会下载一个 .json 文件，用来把智能体带到另一个工作区，或留一份备份。文件中包括：</p>
 <ul><li>智能体，包括指令、模型和形象</li><li>技能，包括完整的 SKILL.md</li><li>公开频道，以及其中的智能体</li><li>定时的例行工作（到了另一边会保持启用）</li><li>工作区所有人都能看到的记忆</li></ul>

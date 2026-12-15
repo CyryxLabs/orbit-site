@@ -48,7 +48,7 @@ window.OrbiSprites = (function () {
     sol: [73, 101, 78, "rgba(8,15,27,.28)"]
   });
   function asset(name, body) {
-    return name.indexOf('orb-') === 0 ? 'a/collection-v1/' + name + '.webp' : 'a/' + name + (body ? '-body' : '') + '.webp';
+    return name.indexOf('orb-') === 0 ? '/a/collection-v1/' + name + '.webp' : '/a/' + name + (body ? '-body' : '') + '.webp';
   }
   function geometry(name) {
     var point = collection[name], graphic = name.indexOf('orb-') === 0;
@@ -75,7 +75,7 @@ window.OrbiSprites = (function () {
   }
 
   function load() {
-    if (!metaP) metaP = fetch("a/meta.json").then(function (r) { return r.json(); }).then(function (m) { meta = dimensions(m); return meta; });
+    if (!metaP) metaP = fetch("/a/meta.json").then(function (r) { return r.json(); }).then(function (m) { meta = dimensions(m); return meta; });
     return metaP;
   }
 

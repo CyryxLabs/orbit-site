@@ -204,6 +204,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <!-- page-css --><!-- /page-css -->
+<link rel="stylesheet" href="/docs/orbit-docs.css?v=20261214">
+<script src="/docs/orbit-docs.js?v=20261214" defer></script>
 </head>
 <body class="is-doc">
 <div class="space" aria-hidden="true"></div>
@@ -232,9 +234,9 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 <p>MCPを使うと、AIアプリがこのワークスペースにアクセスでき、指示、スキル、ルーティンとともにエージェントをここに自分で作成します。アプリを選び、<b>MCPで接続</b> を選んで次に進みます:</p>
 <ul><li>ステップに表示されるアドレスを、そのアプリの手順で接続します。<a href="/ja/docs/ai-apps#connect">アプリごとの接続方法</a></li><li>ログインページで <b>エージェント、ルーティン、スキルの作成と編集</b> を選びます。</li><li>リクエストをアプリに貼り付けます。エージェントは届いたものからステップに表示されます。</li></ul>
 <p>アプリが接続できない場合は、ステップに表示される <b>ファイルから</b> または <b>リクエストのみ</b> を選んでください。リクエストについては <a href="/ja/docs/import#other-apps">ほかのアプリから</a> をご覧ください。</p>
-<h2 id="other-apps"><a href="#other-apps">ほかのアプリから</a></h2>
-<p><b>Grok Bot</b>、<b>ChatGPT dots</b>、<b>その他のアプリ</b> のいずれかを選びます。リクエスト文をコピーしてそのアプリに貼り付け、返ってきたものを持ち帰ってください。ファイルをドロップするか、返信全体を貼り付けます。各アプリでの貼り付け先:</p>
-<ul><li><b>Grok Bot</b>: ボットとのチャットに。JSON で返信が来るので、返信全体をコピーしてください。</li><li><b>ChatGPT dots</b>: 新しいチャットに。作られたファイルをダウンロードしてください。</li><li><b>Claude</b>: 新しい会話か、エージェント用のプロジェクトに。作られたファイルをダウンロードしてください。</li><li><b>Manus</b>: 新しいタスクに。ファイルはタスクの結果にあります。</li><li><b>Rakazo</b>: エージェントに送ってください。JSON で返信が来るので、返信全体をコピーしてください。</li><li><b>OpenBot</b>: リクエスト文は不要です。テナントフォルダ (agents.yaml、agents/、model.yaml、skills.yaml) をドラッグするか、その GitHub リンクを貼り付けてください。</li></ul>
+<h2 id="other-apps"><a href="#other-apps">別のアプリから</a></h2>
+<p>Orbit には、<b>OpenBot.run</b>、<b>OpenMausBot</b>、<b>Hermes Agent</b>、<b>OpenClaw</b>、<b>Paperclip</b>、<b>OpenBot</b>、別の <b>Orbit</b> ワークスペース専用のインポート手順があります。該当する移行元を選び、表示されるファイルまたはフォルダーの手順に従ってください。</p>
+<p><b>Grok Bot</b>、<b>ChatGPT dots</b>、または<b>別のアプリ</b>では、Orbit が表示する依頼をそのアプリに貼り付け、完全な回答を貼り戻すか、作成されたファイルをアップロードします。Orbit はインポート前に内容をプレビューします。</p>
 <h2 id="export"><a href="#export">ワークスペースをエクスポートする</a></h2>
 <p><b>設定 › インポートとエクスポート › エクスポート</b> で .json ファイルをダウンロードできます。エージェントを別のワークスペースに移すときや、控えを残すときに使います。ファイルに含まれるもの:</p>
 <ul><li>エージェント (指示、モデル、見た目)</li><li>スキル (SKILL.md 全体)</li><li>公開チャンネルとそのエージェント</li><li>スケジュール済みのルーティン (移行先では有効な状態で届きます)</li><li>ワークスペースの全員が見られるメモリ</li></ul>

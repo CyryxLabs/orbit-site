@@ -204,6 +204,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <!-- page-css --><!-- /page-css -->
+<link rel="stylesheet" href="/docs/orbit-docs.css?v=20261214">
+<script src="/docs/orbit-docs.js?v=20261214" defer></script>
 </head>
 <body class="is-doc">
 <div class="space" aria-hidden="true"></div>
@@ -233,8 +235,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 <ul><li>Adımın gösterdiği adresi, uygulamanın kendi adımlarıyla bağlayın. <a href="/tr/docs/ai-apps#connect">Uygulama uygulama nasıl bağlanır</a></li><li>Giriş sayfasında <b>Ajan, rutin ve beceri oluşturma ve düzenleme</b> seçeneğini seçin.</li><li>İsteği uygulamaya yapıştırın. Ajanlar geldikçe adımda görünür.</li></ul>
 <p>Bir uygulama bağlanamıyorsa adımda hangisi görünüyorsa <b>Dosyadan</b> ya da <b>Yalnızca istek</b> seçeneğini seçin. İstek, <a href="/tr/docs/import#other-apps">Başka bir uygulamadan</a> bölümünde anlatılıyor.</p>
 <h2 id="other-apps"><a href="#other-apps">Başka bir uygulamadan</a></h2>
-<p><b>Grok Bot</b>, <b>ChatGPT dots</b> ya da <b>Başka bir uygulama</b> seçeneğini seçin. İsteği kopyalayıp o uygulamaya yapıştırın, sonra döndürdüğünü geri getirin: dosyayı sürükleyip bırakın ya da yanıtın tamamını yapıştırın. Her uygulamada nereye yapıştırılır:</p>
-<ul><li><b>Grok Bot</b>: botunuzla olan sohbete. JSON ile yanıt verir: yanıtın tamamını kopyalayın.</li><li><b>ChatGPT dots</b>: yeni bir sohbete. Oluşturduğu dosyayı indirin.</li><li><b>Claude</b>: yeni bir sohbete ya da ajanlarınızın projesine. Oluşturduğu dosyayı indirin.</li><li><b>Manus</b>: yeni bir göreve. Dosya, görevin sonuçlarında.</li><li><b>Rakazo</b>: ajanınıza gönderin. JSON ile yanıt verir: yanıtın tamamını kopyalayın.</li><li><b>OpenBot</b>: istek gerekmez. Tenant klasörünü (agents.yaml, agents/, model.yaml, skills.yaml) sürükleyin ya da GitHub bağlantısını yapıştırın.</li></ul>
+<p>Orbit; <b>OpenBot.run</b>, <b>OpenMausBot</b>, <b>Hermes Agent</b>, <b>OpenClaw</b>, <b>Paperclip</b>, <b>OpenBot</b> ve başka bir <b>Orbit</b> çalışma alanı için özel içe aktarma yolları sunar. Eşleşen kaynağı seçin ve gösterilen dosya ya da klasör adımlarını izleyin.</p>
+<p><b>Grok Bot</b>, <b>ChatGPT dots</b> veya <b>Başka bir uygulama</b> için Orbit’in gösterdiği isteği uygulamaya yapıştırın; ardından yanıtın tamamını yapıştırın veya oluşturulan dosyayı yükleyin. Orbit, içe aktarmadan önce bulduklarının önizlemesini gösterir.</p>
 <h2 id="export"><a href="#export">Bir çalışma alanını dışa aktarın</a></h2>
 <p><b>Ayarlar › İçe ve dışa aktar › Dışa aktar</b>, ajanlarınızı başka bir çalışma alanına götürmek ya da bir kopyasını saklamak için bir .json dosyası indirir. Dosyada şunlar var:</p>
 <ul><li>Ajanlar, talimatları, modelleri ve görünümleriyle</li><li>Beceriler, SKILL.md dosyasının tamamıyla</li><li>Herkese açık kanallar, ajanlarıyla</li><li>Zamanlanmış rutinler (diğer tarafa etkin olarak gelir)</li><li>Çalışma alanındaki herkesin görebildiği bellek</li></ul>

@@ -204,6 +204,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <!-- page-css --><!-- /page-css -->
+<link rel="stylesheet" href="/docs/orbit-docs.css?v=20261214">
+<script src="/docs/orbit-docs.js?v=20261214" defer></script>
 </head>
 <body class="is-doc">
 <div class="space" aria-hidden="true"></div>
@@ -233,8 +235,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 <ul><li>Hubungkan alamat yang ditampilkan langkah ini, dengan langkah aplikasi itu sendiri. <a href="/id/docs/ai-apps#connect">Cara menghubungkan, per aplikasi</a></li><li>Di halaman masuk, pilih <b>Membuat dan mengedit agen, rutinitas, dan skill</b>.</li><li>Tempel permintaannya di aplikasi. Agen muncul di langkah ini begitu tiba.</li></ul>
 <p>Kalau aplikasi tidak bisa terhubung, pilih <b>Dari file</b> atau <b>Hanya permintaan</b>, sesuai yang ditampilkan langkahnya. <a href="/id/docs/import#other-apps">Dari aplikasi lain</a> menjelaskan permintaannya.</p>
 <h2 id="other-apps"><a href="#other-apps">Dari aplikasi lain</a></h2>
-<p>Pilih <b>Grok Bot</b>, <b>ChatGPT dots</b>, atau <b>Aplikasi lain</b>. Salin permintaannya, tempel di aplikasi itu, lalu bawa kembali hasilnya: taruh filenya, atau tempel seluruh balasannya. Tempat menaruhnya di tiap aplikasi:</p>
-<ul><li><b>Grok Bot</b>: di chat dengan bot kamu. Bot membalas dengan JSON: salin seluruh balasannya.</li><li><b>ChatGPT dots</b>: di chat baru. Unduh file yang dibuatnya.</li><li><b>Claude</b>: di percakapan baru, atau di proyek agen-agenmu. Unduh file yang dibuatnya.</li><li><b>Manus</b>: di tugas baru. Filenya ada di hasil tugas.</li><li><b>Rakazo</b>: kirim ke agenmu. Agen membalas dengan JSON: salin seluruh balasannya.</li><li><b>OpenBot</b>: tidak perlu permintaan. Seret folder tenant (agents.yaml, agents/, model.yaml, skills.yaml) atau tempel tautan GitHub-nya.</li></ul>
+<p>Orbit memiliki jalur impor khusus untuk <b>OpenBot.run</b>, <b>OpenMausBot</b>, <b>Hermes Agent</b>, <b>OpenClaw</b>, <b>Paperclip</b>, <b>OpenBot</b>, dan workspace <b>Orbit</b> lain. Pilih sumber yang sesuai lalu ikuti petunjuk berkas atau folder yang ditampilkan.</p>
+<p>Untuk <b>Grok Bot</b>, <b>ChatGPT dots</b>, atau <b>Aplikasi lain</b>, salin permintaan yang ditampilkan Orbit ke aplikasi tersebut, lalu tempel seluruh jawabannya atau unggah berkas yang dibuat. Orbit menampilkan pratinjau sebelum mengimpor apa pun.</p>
 <h2 id="export"><a href="#export">Ekspor ruang kerja</a></h2>
 <p><b>Pengaturan › Impor dan ekspor › Ekspor</b> mengunduh file .json, untuk membawa agen-agenmu ke ruang kerja lain atau menyimpan salinannya. Isi filenya:</p>
 <ul><li>Agen, dengan instruksi, model, dan tampilannya</li><li>Skill, dengan SKILL.md lengkap</li><li>Kanal publik, dengan agen-agennya</li><li>Rutinitas terjadwal (langsung aktif di ruang kerja tujuan)</li><li>Memori yang bisa dilihat semua orang di ruang kerja</li></ul>

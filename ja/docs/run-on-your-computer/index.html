@@ -5,13 +5,33 @@
 (function(l){if(/(^|\.)orbitteam\.io$/.test(l.hostname)&&(l.protocol!=="https:"||l.hostname!=="orbitteam.io"))l.replace("https://orbitteam.io"+l.pathname+l.search+l.hash);})(location);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#06070a">
-<title>Orbit on your own servers · Orbit</title>
+<title>Orbit をローカルで試す · Orbit</title>
+<meta name="description" content="「This machine only」を選び、同じパソコンで http://localhost:3000 を開き、最初に所有者アカウントを作成します。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="icon" href="/favicon.ico?v=fusion02" sizes="16x16 32x32 48x48 96x96 256x256">
+<link rel="icon" href="/icon-96.png?v=fusion02" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=fusion02" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest?v=fusion02">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Orbit">
+<meta property="og:url" content="https://orbitteam.io/ja/docs/run-on-your-computer/">
+<meta property="og:title" content="Orbit をローカルで試す · Orbit">
+<meta property="og:description" content="「This machine only」を選び、同じパソコンで http://localhost:3000 を開き、最初に所有者アカウントを作成します。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://orbitteam.io/share/home-fusion.jpg">
+<meta property="og:image:secure_url" content="https://orbitteam.io/share/home-fusion.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Orbit · Cyryx Labs · Kepler">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Orbit をローカルで試す · Orbit">
+<meta name="twitter:description" content="「This machine only」を選び、同じパソコンで http://localhost:3000 を開き、最初に所有者アカウントを作成します。">
+<meta name="twitter:image" content="https://orbitteam.io/share/home-fusion.jpg">
+<meta name="twitter:image:alt" content="Orbit · Cyryx Labs · Kepler">
 
-<link rel="icon" href="/favicon.svg?v=fusion02" type="image/svg+xml">
-<link rel="icon" href="/favicon-64.png?v=fusion02" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=fusion02">
+<link rel="canonical" href="https://orbitteam.io/ja/docs/run-on-your-computer/"><link rel="alternate" hreflang="en" href="https://orbitteam.io/docs/run-on-your-computer/"><link rel="alternate" hreflang="x-default" href="https://orbitteam.io/docs/run-on-your-computer/"><link rel="alternate" hreflang="pt-BR" href="https://orbitteam.io/pt/docs/run-on-your-computer/"><link rel="alternate" hreflang="es" href="https://orbitteam.io/es/docs/run-on-your-computer/"><link rel="alternate" hreflang="fr" href="https://orbitteam.io/fr/docs/run-on-your-computer/"><link rel="alternate" hreflang="de" href="https://orbitteam.io/de/docs/run-on-your-computer/"><link rel="alternate" hreflang="it" href="https://orbitteam.io/it/docs/run-on-your-computer/"><link rel="alternate" hreflang="nl" href="https://orbitteam.io/nl/docs/run-on-your-computer/"><link rel="alternate" hreflang="ja" href="https://orbitteam.io/ja/docs/run-on-your-computer/"><link rel="alternate" hreflang="ko" href="https://orbitteam.io/ko/docs/run-on-your-computer/"><link rel="alternate" hreflang="zh-Hans" href="https://orbitteam.io/zh/docs/run-on-your-computer/"><link rel="alternate" hreflang="id" href="https://orbitteam.io/id/docs/run-on-your-computer/"><link rel="alternate" hreflang="tr" href="https://orbitteam.io/tr/docs/run-on-your-computer/"><link rel="alternate" hreflang="pl" href="https://orbitteam.io/pl/docs/run-on-your-computer/"><link rel="alternate" hreflang="ru" href="https://orbitteam.io/ru/docs/run-on-your-computer/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Unbounded:wght@500&display=swap">
@@ -184,35 +204,32 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <!-- page-css --><!-- /page-css -->
-<meta property="og:image" content="https://orbitteam.io/share/home-fusion.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://orbitteam.io/share/home-fusion.jpg">
+<link rel="stylesheet" href="/docs/orbit-docs.css?v=20261214">
+<script src="/docs/orbit-docs.js?v=20261214" defer></script>
 </head>
 <body class="is-doc">
 <div class="space" aria-hidden="true"></div>
 <header class="top"><div class="top__in">
-  <a class="brand" href="/ja/" aria-label="Orbit に戻る"><svg aria-hidden="true" width="84" height="30" viewBox="0 0 315 112"><g transform="translate(0 11)"><g transform="translate(16 16) scale(.80)"><path fill="currentColor" d="M10.702 73.91 A46 46 0 1 1 88.393 24.663 A15.4 15.4 0 0 0 71.6 40 C68 31 59 26 50 26 A24 24 0 0 0 42 72.627 Q27 78 10.702 73.91ZM19.01 83.994 Q49 82 75.35 50.78 Q75.69 50.5 76.11 50.89 A15.4 15.4 0 0 0 95.929 52.547 A46 46 0 0 1 19.01 83.994Z"/><circle cx="87" cy="40" r="10.8" fill="#FF594C"/></g></g><g transform="translate(19 0)" fill="currentColor" fill-rule="evenodd"><path d="M83 102V32H102V44Q109 29 128 31V51C110 49 103 58 103 74V102Z"/><path d="M135 102V6H155V40C170 20 207 30 207 67C207 101 174 115 154 94V102ZM171 48C147 48 147 86 171 86C194 86 194 48 171 48Z"/><path d="M216 32H236V102H216Z"/><circle cx="226" cy="13" r="11"/><path d="M253 48H243V32H253V16L273 10V32H292V48H273V77Q273 88 292 84V101C268 108 253 101 253 80Z"/></g></svg></a>
+  <a class="brand" href="/" aria-label="Orbit に戻る"><svg aria-hidden="true" width="84" height="30" viewBox="0 0 315 112"><g transform="translate(0 11)"><g transform="translate(16 16) scale(.80)"><path fill="currentColor" d="M10.702 73.91 A46 46 0 1 1 88.393 24.663 A15.4 15.4 0 0 0 71.6 40 C68 31 59 26 50 26 A24 24 0 0 0 42 72.627 Q27 78 10.702 73.91ZM19.01 83.994 Q49 82 75.35 50.78 Q75.69 50.5 76.11 50.89 A15.4 15.4 0 0 0 95.929 52.547 A46 46 0 0 1 19.01 83.994Z"/><circle cx="87" cy="40" r="10.8" fill="#FF594C"/></g></g><g transform="translate(19 0)" fill="currentColor" fill-rule="evenodd"><path d="M83 102V32H102V44Q109 29 128 31V51C110 49 103 58 103 74V102Z"/><path d="M135 102V6H155V40C170 20 207 30 207 67C207 101 174 115 154 94V102ZM171 48C147 48 147 86 171 86C194 86 194 48 171 48Z"/><path d="M216 32H236V102H216Z"/><circle cx="226" cy="13" r="11"/><path d="M253 48H243V32H253V16L273 10V32H292V48H273V77Q273 88 292 84V101C268 108 253 101 253 80Z"/></g></svg></a>
   <span class="top__sep" aria-hidden="true">/</span>
-  <a class="top__crumb" href="/ja/docs">ドキュメント</a>
+  <a class="top__crumb" href="/ja/docs/">ドキュメント</a>
   <a class="top__cta" href="/#invite">招待をリクエスト</a>
 </div></header>
 <div class="shell">
 <aside class="side" aria-label="すべてのガイド">
   <details class="side__menu" open><summary><span>すべてのガイド</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-  <ul><li><a href="/ja/docs/workspace-computer"><i class="pl" style="--a:#a9c4ff;--b:#2453cc" aria-hidden="true"></i><span>ワークスペースのコンピューター</span></a></li><li><a href="/ja/docs/import"><i class="pl" style="--a:#f3c25c;--b:#b9761c" aria-hidden="true"></i><span>エージェントを連れてくる</span></a></li><li><a href="/ja/docs/wiki"><i class="pl" style="--a:#4cd0c0;--b:#13786d" aria-hidden="true"></i><span>Wiki</span></a></li><li><a href="/ja/docs/memory"><i class="pl" style="--a:#ae8cf7;--b:#5b3cc4" aria-hidden="true"></i><span>メモリ</span></a></li><li><a href="/ja/docs/approvals"><i class="pl" style="--a:#ff8a86;--b:#b4211c" aria-hidden="true"></i><span>承認</span></a></li><li><a href="/ja/docs/who-answers"><i class="pl" style="--a:#7d8bff;--b:#3340c9" aria-hidden="true"></i><span>誰がメッセージに答えるか</span></a></li><li><a href="/ja/docs/gyro"><i class="pl" style="--a:#9a9a95;--b:#45443f" aria-hidden="true"></i><span>Gyro</span></a></li><li><a href="/ja/docs/ai-apps"><i class="pl" style="--a:#f58aa6;--b:#b13a62" aria-hidden="true"></i><span>AIアプリ</span></a></li><li><a href="/ja/docs/integration-apps"><i class="pl" style="--a:#5fcf8b;--b:#1d7d48" aria-hidden="true"></i><span>連携アプリ</span></a></li><li><a href="/ja/docs/computers"><i class="pl" style="--a:#7fa8ff;--b:#1f3f9a" aria-hidden="true"></i><span>あなたのコンピューターとスマートフォン</span></a></li></ul></details>
+  <ul><li><a href="/ja/docs/workspace-computer/"><i class="pl" style="--a:#a9c4ff;--b:#2453cc" aria-hidden="true"></i><span>ワークスペースのコンピューター</span></a></li><li><a href="/ja/docs/import/"><i class="pl" style="--a:#f3c25c;--b:#b9761c" aria-hidden="true"></i><span>エージェントを連れてくる</span></a></li><li><a href="/ja/docs/wiki/"><i class="pl" style="--a:#4cd0c0;--b:#13786d" aria-hidden="true"></i><span>Wiki</span></a></li><li><a href="/ja/docs/memory/"><i class="pl" style="--a:#ae8cf7;--b:#5b3cc4" aria-hidden="true"></i><span>メモリ</span></a></li><li><a href="/ja/docs/approvals/"><i class="pl" style="--a:#ff8a86;--b:#b4211c" aria-hidden="true"></i><span>承認</span></a></li><li><a href="/ja/docs/who-answers/"><i class="pl" style="--a:#7d8bff;--b:#3340c9" aria-hidden="true"></i><span>誰がメッセージに答えるか</span></a></li><li><a href="/ja/docs/gyro/"><i class="pl" style="--a:#9a9a95;--b:#45443f" aria-hidden="true"></i><span>Gyro</span></a></li><li><a href="/ja/docs/ai-apps/"><i class="pl" style="--a:#f58aa6;--b:#b13a62" aria-hidden="true"></i><span>AIアプリ</span></a></li><li><a href="/ja/docs/integration-apps/"><i class="pl" style="--a:#5fcf8b;--b:#1d7d48" aria-hidden="true"></i><span>連携アプリ</span></a></li><li><a href="/ja/docs/computers/"><i class="pl" style="--a:#7fa8ff;--b:#1f3f9a" aria-hidden="true"></i><span>あなたのコンピューターとスマートフォン</span></a></li></ul></details>
 </aside>
 <main class="doc" id="main">
-  <p class="doc__eyebrow"><i class="pl" style="--a:#c9c6bd;--b:#56544e" aria-hidden="true"></i>ドキュメント</p>
-  <h1 class="doc__h1">Orbit on your own servers</h1>
-  <p class="doc__lede">This guide comes with a license to run Orbit on your own servers. To ask for one, write to <a href="mailto:contact@orbitteam.io">contact@orbitteam.io</a>.</p>
+  <p class="doc__eyebrow"><i class="pl" style="--a:#f3c25c;--b:#b9761c" aria-hidden="true"></i>ドキュメント</p>
+  <h1 class="doc__h1">Orbit をローカルで試す</h1>
+  <p class="doc__lede">「This machine only」を選び、同じパソコンで http://localhost:3000 を開き、最初に所有者アカウントを作成します。</p>
   <div class="doc__rule" aria-hidden="true"></div>
-  <article class="doc__body"><!-- body --><!-- /body --></article>
+  <article class="doc__body"><h2 id="setup">インストールガイド</h2><p><a href="https://github.com/orbitteam-io/Orbit/blob/main/SELF_HOSTING.md">インストールガイド ↗</a></p><p>更新前にデータベースとアップロードしたファイルをバックアップし、利用目的に合うライセンスをご確認ください。</p><p><a href="https://github.com/orbitteam-io/Orbit/blob/main/LICENSE">PolyForm Noncommercial</a> · <a href="https://github.com/orbitteam-io/Orbit/blob/main/COMMERCIAL.md">商用利用</a></p></article>
   
   
   <footer class="foot">
-    <details class="lang"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.4 5.3 3.4 8.5s-1 6-3.4 8.5c-2.4-2.5-3.4-5.3-3.4-8.5s1-6 3.4-8.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="lang__k">言語</span> 日本語</summary><nav class="langs" aria-label="言語"><!-- langs --><!-- /langs --></nav></details>
+    <details class="lang"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.4 5.3 3.4 8.5s-1 6-3.4 8.5c-2.4-2.5-3.4-5.3-3.4-8.5s1-6 3.4-8.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="lang__k">言語</span> 日本語</summary><nav class="langs" aria-label="言語"><!-- langs --><a href="/docs/run-on-your-computer/" hreflang="en" lang="en">English</a><a href="/pt/docs/run-on-your-computer/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/es/docs/run-on-your-computer/" hreflang="es" lang="es">Español</a><a href="/fr/docs/run-on-your-computer/" hreflang="fr" lang="fr">Français</a><a href="/de/docs/run-on-your-computer/" hreflang="de" lang="de">Deutsch</a><a href="/it/docs/run-on-your-computer/" hreflang="it" lang="it">Italiano</a><a href="/nl/docs/run-on-your-computer/" hreflang="nl" lang="nl">Nederlands</a><a href="/ko/docs/run-on-your-computer/" hreflang="ko" lang="ko">한국어</a><a href="/zh/docs/run-on-your-computer/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/id/docs/run-on-your-computer/" hreflang="id" lang="id">Bahasa Indonesia</a><a href="/tr/docs/run-on-your-computer/" hreflang="tr" lang="tr">Türkçe</a><a href="/pl/docs/run-on-your-computer/" hreflang="pl" lang="pl">Polski</a><a href="/ru/docs/run-on-your-computer/" hreflang="ru" lang="ru">Русский</a><!-- /langs --></nav></details>
     <p class="foot__c">© 2026 Cyryx Labs LLC</p>
   </footer>
 </main>

@@ -204,6 +204,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <!-- page-css --><!-- /page-css -->
+<link rel="stylesheet" href="/docs/orbit-docs.css?v=20261214">
+<script src="/docs/orbit-docs.js?v=20261214" defer></script>
 </head>
 <body class="is-doc">
 <div class="space" aria-hidden="true"></div>
@@ -233,8 +235,8 @@ a:hover { color: #d6e2ff; text-decoration-color: currentColor; }
 <ul><li>단계에 표시된 주소를 그 앱의 단계대로 연결하세요. <a href="/ko/docs/ai-apps#connect">앱별 연결 방법</a></li><li>로그인 페이지에서 <b>에이전트, 루틴, 스킬 만들기 및 편집</b>을 고르세요.</li><li>요청을 앱에 붙여넣으세요. 에이전트가 도착하는 대로 단계에 표시돼요.</li></ul>
 <p>앱이 연결되지 않으면 단계에 보이는 <b>파일에서</b> 또는 <b>요청만</b>을 고르세요. 요청은 <a href="/ko/docs/import#other-apps">다른 앱에서</a>에서 설명해요.</p>
 <h2 id="other-apps"><a href="#other-apps">다른 앱에서</a></h2>
-<p><b>Grok Bot</b>, <b>ChatGPT dots</b>, <b>다른 앱</b> 중에서 고르세요. 요청문을 복사해 그 앱에 붙여넣고, 돌려받은 내용을 가져오세요. 파일을 끌어다 놓거나 답변 전체를 붙여넣으면 돼요. 앱별로 넣는 곳:</p>
-<ul><li><b>Grok Bot</b>: 내 봇과의 채팅에. JSON으로 답하니 답변 전체를 복사하세요.</li><li><b>ChatGPT dots</b>: 새 채팅에. 만들어 준 파일을 내려받으세요.</li><li><b>Claude</b>: 새 대화나 에이전트 프로젝트에. 만들어 준 파일을 내려받으세요.</li><li><b>Manus</b>: 새 작업에. 파일은 작업 결과에 있어요.</li><li><b>Rakazo</b>: 내 에이전트에게 보내세요. JSON으로 답하니 답변 전체를 복사하세요.</li><li><b>OpenBot</b>: 요청문이 필요 없어요. 테넌트 폴더(agents.yaml, agents/, model.yaml, skills.yaml)를 끌어다 놓거나 GitHub 링크를 붙여넣으세요.</li></ul>
+<p>Orbit은 <b>OpenBot.run</b>, <b>OpenMausBot</b>, <b>Hermes Agent</b>, <b>OpenClaw</b>, <b>Paperclip</b>, <b>OpenBot</b> 및 다른 <b>Orbit</b> 워크스페이스를 위한 전용 가져오기 경로를 제공합니다. 해당 소스를 선택하고 표시되는 파일 또는 폴더 안내를 따르세요.</p>
+<p><b>Grok Bot</b>, <b>ChatGPT dots</b> 또는 <b>다른 앱</b>에서는 Orbit이 보여 주는 요청을 앱에 붙여 넣은 뒤, 전체 답변을 붙여 넣거나 생성된 파일을 업로드하세요. Orbit은 실제 가져오기 전에 찾은 내용을 미리 보여 줍니다.</p>
 <h2 id="export"><a href="#export">워크스페이스 내보내기</a></h2>
 <p><b>설정 › 가져오기와 내보내기 › 내보내기</b>를 누르면 .json 파일을 내려받아요. 에이전트를 다른 워크스페이스로 옮기거나 사본을 보관할 때 쓰세요. 파일에 담기는 것:</p>
 <ul><li>에이전트: 지침, 모델, 모습까지</li><li>스킬: SKILL.md 전체까지</li><li>공개 채널: 채널의 에이전트까지</li><li>예약된 루틴(가져간 곳에서 활성 상태로 시작해요)</li><li>워크스페이스의 모두가 볼 수 있는 메모리</li></ul>

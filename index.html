@@ -371,8 +371,14 @@ h3{font:650 clamp(19px,1.7vw,24px)/1.22 var(--t);letter-spacing:-.022em}
 .invite label{display:flex;flex-direction:column;gap:8px;margin-top:22px;font-size:13.5px;font-weight:500;color:var(--mute)}
 .invite input{height:50px;padding:0 16px;border:0;border-radius:14px;font:500 16px var(--t);color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1px var(--ring);outline:none}
 .invite input:focus{box-shadow:inset 0 0 0 1.5px var(--acc2),0 0 0 4px rgba(110,180,255,.15)}
+#invite[data-complete] #invite-send,#invite[data-complete] label,#invite[data-complete] .invite__steps,#invite[data-complete] #invite-check,#invite[data-complete] h2 + p{display:none}
+.invite__steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 0;padding:0;list-style:none;counter-reset:invite-step}
+.invite__steps li{display:grid;grid-template-columns:24px 1fr;align-items:center;gap:8px;min-width:0;padding:10px;border-radius:13px;background:var(--field);box-shadow:inset 0 0 0 1px var(--ring);color:var(--mute);font-size:12px;line-height:1.3;counter-increment:invite-step}
+.invite__steps li::before{content:counter(invite-step);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(124,194,255,.12);color:var(--acc);font:600 11px var(--m)}
 .invite__say{margin-top:12px;font-size:14px;min-height:1.4em;color:var(--mute)}
-.invite__say[data-tone="ok"]{color:#8fd2a8}.invite__say[data-tone="bad"]{color:#ff8f8f}
+#invite .invite__say[data-tone]{color:var(--ink);border-inline-start:3px solid #268457;padding-inline-start:12px}
+#invite .invite__say[data-tone="bad"]{border-color:#d45050}
+#invite .invite__fine{margin-top:18px}
 .invite__row{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
 .invite__fine{margin-top:18px;font-size:12.5px;line-height:1.55;color:var(--dim)}
 .invite__fine a{color:var(--acc)}
@@ -1626,6 +1632,8 @@ h3{letter-spacing:-.035em}
  #invite .invite__row{display:grid;grid-template-columns:1fr}
  #invite .invite__row button{width:100%;min-height:44px;height:auto;padding:13px 12px}
  #invite .invite__row #invite-close{order:2}
+ #invite .invite__steps{grid-template-columns:1fr;gap:6px}
+ #invite .invite__steps li{padding:8px 10px}
  .walk__note{bottom:-71px}
  .walk__rail{margin-top:81px}
 }
@@ -1760,10 +1768,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 #crew .cosmic-shelf{position:absolute;top:16px;left:50%;width:min(100%,1350px);height:62px;transform:translateX(-50%);mask-image:linear-gradient(to right,transparent,black 20% 80%,transparent);opacity:.73}
 #crew .crew__family{top:0;height:100%;width:100%;max-width:100%}
 #crew .eyebrow{margin-bottom:12px;color:#bbd7ff}
-.orbit-lines{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
-.orbit-lines i{position:absolute;width:120%;height:135%;left:-10%;top:51%;border-radius:50%;border-top:1px solid #bed3ff36;transform:rotate(-4deg)}
-.orbit-lines i:nth-child(2){transform:rotate(5deg);opacity:.57}
-.orbit-lines i:nth-child(3){transform:rotate(-10deg);opacity:.4}
 .constellation .bound{position:relative}
 .crew-note{font-size:17px;line-height:1.5;margin:16px auto 0;color:#c3cfe3}
 #crew-pick{display:flex;justify-content:center;gap:1.2%;margin:45px auto 0;max-width:1110px}
@@ -2666,8 +2670,6 @@ button,input,summary,a{caret-color:var(--acc)}
  linear-gradient(180deg,transparent,rgba(231,232,255,.44),transparent)}
 #crew:before,#crew:after,.constellation:before,.constellation:after{display:none!important;background:none!important}
 #crew .cosmic-shelf{display:none}
-#crew .orbit-lines{opacity:.55}
-#crew .orbit-lines i{border-color:color-mix(in srgb,var(--acc) 20%,transparent)}
 #crew .crew-note{color:var(--mute);max-width:520px}
 #crew-pick{position:relative;display:flex;align-items:flex-start;justify-content:center;gap:1.15%;max-width:1140px;margin-top:54px;padding:22px 0 32px}
 #crew-pick:before{content:"";position:absolute;left:5%;right:5%;top:55%;height:130px;border-top:1px solid rgba(53,76,132,.22);border-radius:50%;pointer-events:none}
@@ -2917,7 +2919,7 @@ footer.slim .brand__logo--dark{display:block}footer.slim .brand__logo--light{dis
           <p class="getd__eye">Come aboard</p>
           <div class="getd__top">
             <a class="getd__card getd__card--on" href="#invite" data-invite data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 9.3l-4.3 3.9 1.3 5.8L12 16l-5 3 1.3-5.8L4 9.3l5.6-.7z"/></svg><b>Request an invite</b><span>Orbit opens by invitation</span></a>
-            <a class="getd__card" href="https://app.orbitteam.io/login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z"/></svg><b>Open the web app</b><span>Nothing to install</span></a>
+            <a class="getd__card" href="https://app.orbitteam.io/login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z"/></svg><b>Sign in on the web</b><span>For existing Orbit accounts</span></a>
           </div>
           <hr>
           <p class="pill getd__pill">Desktop app · beta</p>
@@ -3006,9 +3008,6 @@ footer.slim .brand__logo--dark{display:block}footer.slim .brand__logo--light{dis
         <div class="od-art" aria-hidden="true">
           <div class="od-map">
             <svg class="od-orbits" viewBox="0 0 400 216" fill="none">
-              <ellipse cx="200" cy="108" rx="145" ry="83" transform="rotate(-12 200 108)"/>
-              <ellipse cx="200" cy="108" rx="188" ry="67" transform="rotate(15 200 108)" stroke-dasharray="2 5"/>
-              <ellipse cx="200" cy="108" rx="103" ry="60" transform="rotate(-34 200 108)"/>
               <path d="M76 49Q119 49 171 95M319 87Q306 109 227 108M102 165Q139 169 181 130"/>
               <path class="od-flash" d="M76 49Q119 49 171 95M319 87Q306 109 227 108M102 165Q139 169 181 130"/>
               <g class="od-stars"><circle cx="162" cy="32" r="2.2"/><circle cx="332" cy="126" r="1.8"/><circle cx="60" cy="94" r="1.5"/><circle cx="267" cy="160" r="1.4"/><circle cx="138" cy="114" r="1.1"/></g>
@@ -3135,7 +3134,7 @@ footer.slim .brand__logo--dark{display:block}footer.slim .brand__logo--light{dis
 <p>Friday’s brief lands in Files alongside the test results.</p></div>
 </div>
 <div class="product-links"><a class="text-action" aria-haspopup="dialog" href="#phone">Mobile approvals <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-action" aria-haspopup="dialog" href="#features">All controls <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div></section>
-<section id="crew" aria-labelledby="crew-h" class="constellation"><div class="cosmic-shelf" aria-hidden="true"></div><div class="orbit-lines" aria-hidden="true"><i></i><i></i><i></i></div><div class="bound">
+<section id="crew" aria-labelledby="crew-h" class="constellation"><div class="cosmic-shelf" aria-hidden="true"></div><div class="bound">
 <p class="eyebrow">Meet the Orbis</p><h2 id="crew-h">Who’s on your AI team?</h2>
 <p class="crew-note">Give each agent a role, a model, tools and a spending limit.</p>
 <div id="crew-pick" role="radiogroup" aria-label="Explore an agent’s role"><button class="actor" aria-checked="false" role="radio" data-i="7" tabindex="-1" type="button" style="--a:#66d7af;--lift:30px"><span class="face" data-orbi="atlas" aria-hidden="true"></span><b>Atlas</b><small>Research</small></button><button class="actor" aria-checked="false" role="radio" data-i="6" tabindex="-1" type="button" style="--a:#cbd3df;--lift:30px"><span class="face" data-orbi="cosmo" aria-hidden="true"></span><b>Cosmo</b><small>Operations</small></button><button class="actor" aria-checked="false" role="radio" data-i="2" tabindex="-1" type="button" style="--a:#c48bff;--lift:24px"><span class="face" data-orbi="vega" aria-hidden="true"></span><b>Vega</b><small>Finance</small></button><button class="actor" aria-checked="false" role="radio" data-i="1" tabindex="-1" type="button" style="--a:#56a3ff;--lift:14px"><span class="face" data-orbi="argo" aria-hidden="true"></span><b>Argo</b><small>Engineering</small></button><button class="actor" aria-checked="true" role="radio" data-i="0" tabindex="0" type="button" style="--a:#5fe5ee;--lift:0px"><span class="face" data-orbi="kepler" aria-hidden="true"></span><b>Kepler</b><small>Navigator</small></button><button class="actor" aria-checked="false" role="radio" data-i="3" tabindex="-1" type="button" style="--a:#76ebd1;--lift:14px"><span class="face" data-orbi="lyra" aria-hidden="true"></span><b>Lyra</b><small>Marketing</small></button><button class="actor" aria-checked="false" role="radio" data-i="5" tabindex="-1" type="button" style="--a:#ff8ca6;--lift:24px"><span class="face" data-orbi="nova" aria-hidden="true"></span><b>Nova</b><small>Support</small></button><button class="actor" aria-checked="false" role="radio" data-i="4" tabindex="-1" type="button" style="--a:#839bff;--lift:30px"><span class="face" data-orbi="orion" aria-hidden="true"></span><b>Orion</b><small>Product</small></button><button class="actor" aria-checked="false" role="radio" data-i="8" tabindex="-1" type="button" style="--a:#ffb52a;--lift:30px"><span class="face" data-orbi="sol" aria-hidden="true"></span><b>Sol</b><small>Sales</small></button></div>
@@ -3185,7 +3184,7 @@ footer.slim .brand__logo--dark{display:block}footer.slim .brand__logo--light{dis
 <section id="faq" aria-labelledby="faq-h"><div class="bound faqsplit"><div><p class="eyebrow">FAQ</p><h2 id="faq-h">Good to know.</h2>
 <div class="q-links"><a class="text-action" aria-haspopup="dialog" href="#compare">Compare Orbit <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-action" href="mailto:contact@orbitteam.io">Contact us <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div class="qa-lines"><details><summary>How do I get access?</summary><p>Request an invite with your work email, then confirm it using the link we send you. We’ll email your invitation when a workspace opens. You can start in your browser.</p></details><details><summary>Can an agent send a client email without asking?</summary><p>It depends on the rules you set for that agent. Require approval for outgoing email and the agent will wait for a person to approve it in chat. You can allow other actions to run automatically or give standing approval for a specific kind of action.</p></details><details><summary>Is AI usage included in my plan?</summary><p>Your AI provider bills you separately. Connect an existing Claude or ChatGPT plan on a computer or use a provider API key. You can set a monthly budget for each agent to limit its spending.</p></details><details><summary>Where does our data live?</summary><p>Orbit Cloud hosts your workspace and manages updates and backups. Model keys are encrypted per organization. Model calls go through the server, which keeps the keys out of the browser and app.</p></details>
 <div id="more-q" hidden><details><summary>What is Orbit?</summary><p>Orbit is a shared workspace for people and AI agents. A team can ask for a client report, review the draft and approve the outgoing email in one conversation. Each agent has a role, an owner and a budget.</p></details><details><summary>How can I check what an agent did?</summary><p>Open the reply in the project channel to see the steps the agent took. You can also watch its browser live. Admins can review changes by people and tool calls by agents in the audit log.</p></details><details><summary>What does Orbit Cloud cost?</summary><p>Monthly plans start at $29 for one person, $49 for up to 10 people or $99 for up to 25. You can add seats to Crew and Fleet for $4 each per month. Yearly billing gives you at least two months of savings on the base plan. All plans include unlimited agents, the full feature set and an always-on cloud computer.</p></details><details><summary>What do I need to start?</summary><p>You need an invitation and access to a supported AI model through a subscription or a provider API key. Orbit Cloud provides the computer your agents work on.</p></details><details><summary>Can each agent use a different model?</summary><p>Yes. Choose from Claude, OpenAI models, Gemini, DeepSeek, Kimi, Z.ai, MiniMax, Command Code or models on OpenRouter. Agents on a connected computer can also use a signed-in Claude Code or Codex plan.</p></details><details><summary>Can we bring our existing agents?</summary><p>Orbit can import agents from supported apps or another Orbit workspace during setup or in Settings. Preview skills, channels, routines and memory before importing. Keys are never imported.</p></details><details><summary>Can I use Orbit on desktop and mobile?</summary><p>The desktop beta supports macOS, Windows and Linux. On a phone, open Orbit in your browser to review requests. Native iPhone and Android apps are coming soon.</p></details><details><summary>Can I cancel?</summary><p>Yes. You can cancel in any month.</p></details><details><summary>Can we host Orbit or include it in our product?</summary><p>Email <a href="mailto:contact@orbitteam.io">contact@orbitteam.io</a> about a license for your own servers, product or brand. Orbit is proprietary software from Cyryx Labs. The Orbit name and logo remain trademarks of Cyryx Labs.</p></details></div><button type="button" id="q-more" class="text-action" aria-controls="more-q" aria-expanded="false">View all 13 questions <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div></section>
-<section id="start" aria-labelledby="final-h"><div class="bound"><div><h2 id="final-h">What will you delegate first?</h2><p>Join the list. We’ll email you when a workspace opens.</p><a class="btn btn--lg" data-invite="" href="#invite"><span>Request an invite</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div><div class="kepler-portrait" data-orbi="kepler" aria-hidden="true"></div></div></section>
+<section id="start" aria-labelledby="final-h"><div class="bound"><div><h2 id="final-h">What will you delegate first?</h2><p>Join the list and confirm your email. We’ll send your invitation when a workspace opens.</p><a class="btn btn--lg" data-invite="" href="#invite"><span>Request an invite</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div><div class="kepler-portrait" data-orbi="kepler" aria-hidden="true"></div></div></section>
 </main>
 <footer class="slim"><div class="bound"><div class="endnav"><a aria-label="Orbit, to the top" class="brand" href="#top"><img class="brand__logo brand__logo--dark" src="media/brand/orbit-reverse.svg" alt="" width="315" height="112"><img class="brand__logo brand__logo--light" src="media/brand/orbit.svg" alt="" width="315" height="112"></a><nav aria-label="Resources"><a href="https://orbitteam.io/docs/">Docs</a><a href="https://orbitteam.io/download/">Downloads</a><a href="#partners" aria-haspopup="dialog">Partners</a><a href="https://app.orbitteam.io/login">Sign in</a></nav></div>
 <div class="legal"><span>© 2026 Cyryx Labs LLC</span><a href="https://orbitteam.io/privacy/">Privacy</a><a href="https://orbitteam.io/terms/">Terms</a><button aria-pressed="false" id="motion" type="button"><span class="motion__t">Pause motion</span></button></div></div></footer>
@@ -3268,15 +3267,20 @@ footer.slim .brand__logo--dark{display:block}footer.slim .brand__logo--light{dis
 <dialog class="sheet invite" id="invite" aria-labelledby="invite-title">
   <form id="invite-form" class="sheet__in" novalidate>
     <h2 id="invite-title">Request an invite</h2>
-    <p>We invite teams in waves. Enter your work email and we’ll send an invitation when a workspace opens.</p>
+    <p>Orbit Cloud is invite-only. Confirm your work email now, then we’ll contact you when a workspace is available.</p>
+    <ol class="invite__steps" aria-label="What happens next">
+      <li>Join the waitlist</li>
+      <li>Confirm your email</li>
+      <li>Receive your invitation</li>
+    </ol>
     <label>Work email<input aria-describedby="invite-say" id="invite-email" type="email" name="email" autocomplete="email" placeholder="name@company.com" required></label>
     <div id="invite-check"></div>
     <p class="invite__say" id="invite-say" role="status" aria-live="polite"></p>
     <div class="invite__row">
       <button class="btn btn--ghost" type="button" id="invite-close"><span>Close</span></button>
-      <button class="btn" type="submit" id="invite-send"><span>Join the list</span></button>
+      <button class="btn" type="submit" id="invite-send"><span>Send confirmation link</span></button>
     </div>
-    <p class="invite__fine">Already have an invitation? <a href="https://app.orbitteam.io/login">Sign in</a>. We email you only about your access, and you can leave the list any time.</p>
+    <p class="invite__fine">Already have an Orbit account? <a href="https://app.orbitteam.io/login">Sign in</a>. If you received an invitation, open the link in that email. We email you only about your access, and you can leave the list any time.</p>
   </form>
 </dialog>
 
@@ -3897,13 +3901,21 @@ window.OrbiSprites = (function () {
       window.orbitCheck = function () { window.turnstile.render("#invite-check", { sitekey: TURNSTILE, theme: "dark", callback: function (t) { captcha = t; } }); };
       var sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=orbitCheck"; sc.async = true; document.head.appendChild(sc);
     }
+    function complete(title) {
+      dlg.setAttribute("data-complete", "");
+      $("invite-title").textContent = title;
+      if (dlg.open) $("invite-close").focus();
+    }
     function openInvite(e) {
       if (links && burger) { links.classList.remove("is-open"); burger.setAttribute("aria-expanded","false"); }
       if (e) e.preventDefault();
       var other = $("cmpd"); if (other && other.open) other.close();
+      dlg.removeAttribute("data-complete");
+      $("invite-title").textContent = "Request an invite";
+      email.removeAttribute("aria-invalid");
       tell("", null); loadCheck();
       if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
-      setTimeout(function () { email.focus(); }, 30);
+      setTimeout(function () { if (!dlg.hasAttribute("data-complete")) email.focus(); }, 30);
     }
     all("[data-invite]").forEach(function (a) { a.addEventListener("click", openInvite); });
     $("invite-close").addEventListener("click", function () { dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
@@ -3918,7 +3930,7 @@ window.OrbiSprites = (function () {
       sendBtn.disabled = true; sendBtn.setAttribute("aria-busy", "true"); tell("Sending…", null);
       var lang = (navigator.language || "en").toLowerCase().indexOf("pt") === 0 ? "pt-BR" : "en";
       post("/api/waitlist", { email: v, locale: lang }).then(function (r) {
-        if (r.ok) { tell("Almost there. We sent a link to " + v + ". Open it to confirm your place on the list.", "ok"); form.reset(); }
+        if (r.ok) { complete("Check your inbox"); tell("Almost there. We sent a link to " + v + ". Open it to confirm your place on the list.", "ok"); form.reset(); }
         else if (r.status === 429) tell("Too many tries from here. Try again in a while.", "bad");
         else if (r.body && r.body.error && r.body.error.code === "invalid_email") tell("That address doesn't look right. Check it and try again.", "bad");
         else tell("We couldn't add you right now. Try again in a moment.", "bad");
@@ -3929,12 +3941,13 @@ window.OrbiSprites = (function () {
     if (confirmToken) {
       history.replaceState(null, "", location.pathname + location.hash);
       openInvite();
-      $("invite-title").textContent = "Confirming your place";
+      complete("Confirming your place");
       tell("One moment…", null);
       post("/api/waitlist/confirm", { token: confirmToken }).then(function (r) {
+        if (!r.ok) dlg.removeAttribute("data-complete");
         $("invite-title").textContent = r.ok ? "You're on the list" : "This link didn't work";
         tell(r.ok ? "Your place is confirmed. We'll email your invitation when a workspace opens." : "It's unknown or it expired. Join the list again for a new one.", r.ok ? "ok" : "bad");
-      }, function () { tell("We couldn't reach Orbit. Open the link again in a moment.", "bad"); });
+      }, function () { complete("Confirmation unavailable"); tell("We couldn't reach Orbit. Open the link again in a moment.", "bad"); });
     }
   })();
 })();

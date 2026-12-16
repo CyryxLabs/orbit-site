@@ -84,31 +84,6 @@
     show();
   }
 
-  // Base plan amounts are read from the existing monthly and yearly cards.
-  const seats=find("#seats"), bill=find(".bill");
-  const prices=Array.from(document.querySelectorAll("#pricing .plan [data-m][data-y]"));
-  if(seats && bill && prices.length===3){
-    function estimate(){
-      const n=Number(seats.value);
-      const idx=n===1?0:n<=15?1:2;
-      const plan=prices[idx].closest(".plan");
-      const name=plan.querySelector("h3").textContent;
-      const year=bill.dataset.on==="y";
-      const price=Number(prices[idx].dataset[year?"y":"m"]);
-      const extra=Math.max(0,n-[1,10,25][idx]);
-      const total=price+4*extra;
-      find("#seat-total").textContent=n;
-      seats.setAttribute("aria-valuetext",n+(n===1?" person":" people"));
-      find("#quote").textContent=name+" · $"+total+(year?" / mo equivalent":" / month");
-      find("#quote-detail").textContent=(year?"$"+(price*12)+" annual plan":"$"+price+" monthly plan")+
-        (extra?" + "+extra+" extra seat"+(extra===1?"":"s")+" at $4 each per month.":". All "+n+(n===1?" seat included.":" seats included."))+" AI billed separately.";
-      prices.forEach((el,i)=>el.closest(".plan").classList.toggle("plan--estimate",i===idx));
-    }
-    new MutationObserver(estimate).observe(bill,{attributes:true,attributeFilter:["data-on"]});
-    seats.addEventListener("input",estimate);
-    estimate();
-    find(".estimate").hidden=false;
-  }
   function revealTarget(){
     const box=find(".business");
     if(location.hash==="#partners" && box){

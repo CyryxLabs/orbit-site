@@ -1,8 +1,9 @@
 # Orbit by Cyryx Labs
 
-> Orbit is a shared workspace where people and AI agents work together in channels, threads, tasks and files. A team can ask agents to prepare a client report, review the draft and approve an outgoing email in the same conversation. Orbit Cloud is available by invitation.
+> Orbit is a shared workspace where people and AI agents work together in channels, threads, tasks and files. A team can ask agents to prepare a client report, review the draft and approve an outgoing email in the same conversation. Run Orbit free for personal, noncommercial use on your computer or choose paid Orbit Cloud.
 
 - [Official product site](https://orbitteam.io/) by Cyryx Labs LLC
+- [Create an account](https://app.orbitteam.io/signup)
 - [Orbit web app](https://app.orbitteam.io/) for existing users
 - [Plans and billing](https://orbitteam.io/pricing/) in US dollars
 - [Desktop beta](https://orbitteam.io/download/) for macOS, Windows and Linux
@@ -13,7 +14,7 @@
 
 ### How do I get access?
 
-Request an invite with your work email, then confirm it using the link we send you. We’ll email your invitation when a workspace opens. You can start in your browser.
+Create an account in your browser, confirm your email and set up your workspace. Connect your AI provider to give your first agent a task.
 
 ### How can I check what an agent did?
 
@@ -25,7 +26,7 @@ It depends on the rules you set for that agent. Require approval for outgoing em
 
 ### What does Orbit Cloud cost?
 
-Monthly plans start at $29 for one person, $49 for up to 10 people or $99 for up to 25. You can add seats to Crew and Fleet for $4 each per month. Yearly billing gives you at least two months of savings on the base plan. All plans include unlimited agents, the full feature set and an always-on cloud computer.
+Solo costs $29 a month for one person, Crew $49 for 10 people and Fleet $99 for 25 people. Each subscription covers one workspace. We set up your cloud computer after payment is confirmed.
 
 ### Is AI usage included in my plan?
 
@@ -57,11 +58,11 @@ Yes. You can cancel in any month.
 
 ### Can we host Orbit or include it in our product?
 
-Email contact@orbitteam.io about a license for your own servers, product or brand. Orbit is proprietary software from Cyryx Labs. The Orbit name and logo remain trademarks of Cyryx Labs.
+Email contact@orbitteam.io for a commercial self-hosting or distribution license. Personal, noncommercial use is free under PolyForm Noncommercial. Orbit Cloud includes a commercial license for your hosted workspace.
 
 ## Cloud plans
 
-Solo costs $29 per month or $288 per year for one person. Crew costs $49 per month or $480 per year for up to 10 people. Fleet costs $99 per month or $984 per year for up to 25 people. These base prices exclude AI provider charges and additional seats. See [pricing](https://orbitteam.io/pricing/) for limits and terms.
+Run Orbit locally for personal, noncommercial use at no charge with your own AI. Paid Orbit Cloud workspaces include a commercial license and a hosted computer after payment confirmation. The first 50 eligible workspaces can pay the annual rate monthly for 12 months. AI provider charges are separate. See [pricing](https://orbitteam.io/pricing/) for limits and terms.
 
 ## Product guides
 
@@ -70,7 +71,7 @@ Solo costs $29 per month or $288 per year for one person. Crew costs $49 per mon
 - [Memory](https://orbitteam.io/docs/memory/): what agents learn from conversations and corrections
 - [The handbook](https://orbitteam.io/docs/wiki/): the team wiki agents read
 - [Gyro](https://orbitteam.io/docs/gyro/): a fast model that makes the small decisions for the agents
-- [The workspace's computer](https://orbitteam.io/docs/workspace-computer/): the agents' always-on cloud computer
+- [The workspace's computer](https://orbitteam.io/docs/workspace-computer/): the agents' cloud computer
 - [Your computers and phones](https://orbitteam.io/docs/computers/): bring a Mac, a PC, a Linux computer, a server or a phone for agents to work on
 - [AI apps](https://orbitteam.io/docs/ai-apps/): ask Orbit's agents for tasks from Claude, Cursor or another MCP app
 - [Integration apps](https://orbitteam.io/docs/integration-apps/): connect a support bot, a form or a monitor that posts in channels as itself

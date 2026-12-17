@@ -2575,6 +2575,11 @@ button,input,summary,a{caret-color:var(--acc)}
 .c-sky:before{top:0;height:100%;background:none!important;mask-image:none}
 .c-sky:after{height:100%;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 42%,rgba(255,255,255,.15));opacity:.66}
 :root[data-theme="dark"] .c-sky:after{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 50%)}
+.launch-links{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;padding:0 16px}
+.launch-links .c-watch{margin:0}
+.launch-ph{display:inline-flex;align-items:center;min-height:44px;border-radius:8px}
+.launch-ph img{display:block;width:185px;height:auto}
+.launch-ph:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .c-fold{max-width:1500px;padding-top:clamp(118px,9.8vw,156px)}
 #top .cinema h1#hero-title{font:620 clamp(66px,7.2vw,108px)/.96 var(--t);letter-spacing:-.04em;color:var(--ink);text-shadow:none;margin-top:28px;text-wrap:balance}
 #top .cinema #hero-title em{font:inherit;font-style:normal;letter-spacing:inherit;padding:0;color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
@@ -2817,9 +2822,14 @@ footer.slim .brand__logo--dark{display:block}footer.slim .brand__logo--light{dis
       <div class="c-o3"><div data-orbi="argo"></div></div>
       <div class="c-o4"><div data-orbi="nova"></div></div>
     </div>
-    <button type="button" class="c-watch" data-jump-film aria-controls="kp-movie">
-      <span class="c-reel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4Q5 2 7 3L17 9Q18 10 17 11L7 17Q5 18 5 16Z"/></svg></span>Watch the launch <span class="c-running">0:48</span>
-    </button>
+    <div class="launch-links">
+      <a class="launch-ph" href="https://www.producthunt.com/products/orbit-419?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-orbit-830b8235-78d5-4675-b727-b138e2e4b61e" target="_blank" rel="noopener">
+        <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1364369&amp;theme=light&amp;t=1797543622680" width="250" height="54" alt="Find Orbit on Product Hunt (opens in a new tab)">
+      </a>
+      <button type="button" class="c-watch" data-jump-film aria-controls="kp-movie">
+        <span class="c-reel"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4Q5 2 7 3L17 9Q18 10 17 11L7 17Q5 18 5 16Z"/></svg></span>Watch the launch <span class="c-running">0:48</span>
+      </button>
+    </div>
     <h1 id="hero-title">One message.<br><em>An AI team at work.</em></h1>
     <p class="c-intro">Agents research, test code and write reports in parallel.<br> You set their budgets and approve what goes out.</p>
   </div>

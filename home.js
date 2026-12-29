@@ -270,60 +270,9 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
   })();
 
-  /* ---------- request an invite: the waiting list on Orbit Cloud (double opt-in; the email's link comes back as ?confirm=) ---------- */
-  (function () {
-    var APP = "https://app.orbitteam.io", TURNSTILE = "";
-    var dlg = $("invite"), form = $("invite-form"), say = $("invite-say"), email = $("invite-email"), sendBtn = $("invite-send");
-    if (!dlg) return;
-    var captcha = null;
-    function tell(text, tone) { say.textContent = text; if (tone) say.setAttribute("data-tone", tone); else say.removeAttribute("data-tone"); }
-    function post(path, body) {
-      var headers = { "content-type": "application/json" };
-      if (captcha) headers["x-captcha-response"] = captcha;
-      return fetch(APP + path, { method: "POST", mode: "cors", headers: headers, body: JSON.stringify(body) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j }; }); });
-    }
-    function loadCheck() {
-      if (!TURNSTILE || window.turnstile) return;
-      window.orbitCheck = function () { window.turnstile.render("#invite-check", { sitekey: TURNSTILE, theme: "dark", callback: function (t) { captcha = t; } }); };
-      var sc = document.createElement("script"); sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=orbitCheck"; sc.async = true; document.head.appendChild(sc);
-    }
-    function openInvite(e) {
-      if (e) e.preventDefault();
-      var other = $("cmpd"); if (other && other.open) other.close();
-      tell("", null); loadCheck();
-      if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
-      setTimeout(function () { email.focus(); }, 30);
-    }
-    all("[data-invite]").forEach(function (a) { a.addEventListener("click", openInvite); });
-    $("invite-close").addEventListener("click", function () { dlg.close ? dlg.close() : dlg.removeAttribute("open"); });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-    if (location.hash === "#invite") openInvite();
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var v = email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { tell("Type an email address, like name@company.com.", "bad"); email.focus(); return; }
-      if (TURNSTILE && !captcha) { tell("One moment: we're checking you're not a bot.", null); return; }
-      sendBtn.disabled = true; sendBtn.setAttribute("aria-busy", "true"); tell("Sending…", null);
-      var lang = (navigator.language || "en").toLowerCase().indexOf("pt") === 0 ? "pt-BR" : "en";
-      post("/api/waitlist", { email: v, locale: lang }).then(function (r) {
-        if (r.ok) { tell("Almost there. We sent a link to " + v + ": open it to confirm your place on the list.", "ok"); form.reset(); }
-        else if (r.status === 429) tell("Too many tries from here. Try again in a while.", "bad");
-        else if (r.body && r.body.error && r.body.error.code === "invalid_email") tell("That address doesn't look right. Check it and try again.", "bad");
-        else tell("We couldn't add you right now. Try again in a moment.", "bad");
-      }, function () { tell("We couldn't reach Orbit. Check your connection and try again.", "bad"); })
-        .then(function () { sendBtn.disabled = false; sendBtn.removeAttribute("aria-busy"); captcha = null; if (window.turnstile) window.turnstile.reset(); });
-    });
-    var confirmToken = new URLSearchParams(location.search).get("confirm");
-    if (confirmToken) {
-      history.replaceState(null, "", location.pathname + location.hash);
-      openInvite();
-      $("invite-title").textContent = "Confirming your place";
-      tell("One moment…", null);
-      post("/api/waitlist/confirm", { token: confirmToken }).then(function (r) {
-        $("invite-title").textContent = r.ok ? "You're on the list" : "This link didn't work";
-        tell(r.ok ? "Your place is confirmed. We'll email your invitation when your wave opens." : "It's unknown or it expired. Join the list again for a new one.", r.ok ? "ok" : "bad");
-      }, function () { tell("We couldn't reach Orbit. Open the link again in a moment.", "bad"); });
-    }
-  })();
+  // Older bookmarks and confirmation emails now lead directly to signup.
+  if (location.hash === "#invite" || new URLSearchParams(location.search).has("confirm")) {
+    history.replaceState(null, "", location.pathname);
+    location.replace("https://app.orbitteam.io/signup");
+  }
 })();

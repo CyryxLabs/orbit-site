@@ -62,7 +62,7 @@ Email contact@orbitteam.io for a commercial self-hosting or distribution license
 
 ## Cloud plans
 
-Run Orbit locally for personal, noncommercial use at no charge with your own AI. Paid Orbit Cloud workspaces include a commercial license and a hosted computer after payment confirmation. The first 50 eligible workspaces can pay the annual rate monthly for 12 months. AI provider charges are separate. See [pricing](https://orbitteam.io/pricing/) for limits and terms.
+Run Orbit locally for personal, noncommercial use at no charge with your own AI. Paid Orbit Cloud workspaces include a commercial license and a hosted computer after payment confirmation. Every Cloud plan is billed at its standard price ($29, $49 or $99 a month, or the yearly rate), locked for 12 months, with a 30-day money-back guarantee on the first payment. AI provider charges are separate. See [pricing](https://orbitteam.io/pricing/) for limits and terms.
 
 ## Product guides
 

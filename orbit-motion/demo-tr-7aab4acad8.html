@@ -1,0 +1,489 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Orbit · Demo çalışma alanı</title><!-- Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to destek the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+ -->
+<style>@font-face{font-family:Geist;src:url(/orbit-motion/19f9c92546aa300c.woff2) format('woff2');font-weight:100 900}*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}body{--base:#0b1223;--bg:#fbfbf8;--ink:#151d30;--txt:#2a3446;--soft:#58647a;--weak:#e1e4e8;--sub:#eff2f6;--paper:#fff;--accent:#194fc7;--tint:#e9effe;--a:#9c3a0c;--t:#fff4e9;--border:#ebceb3;--rail:clamp(276px,21vw,324px);--top:68px;font:15px/1.5 Geist,system-ui,sans-serif;color:var(--ink);background:var(--base);letter-spacing:-.01em}
+body.dark{--bg:#121b2c;--paper:#182438;--ink:#f5f8ff;--txt:#e0e6f2;--soft:#adbbd1;--weak:#2d3a50;--sub:#20304a;--accent:#92b7ff;--tint:#263c62;--a:#ffc590;--t:#302523;--border:#684535}
+[hidden]{display:none!important}button,input,textarea{border:0;outline-offset:2px;font:inherit;color:inherit;background:none;letter-spacing:inherit;padding:0}button{display:inline-flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;font-size:14px;font-weight:530;white-space:nowrap}button:disabled{cursor:default}button:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #719bea;outline-offset:1px}button:hover:not(:disabled){filter:brightness(1.13)}h1,h2,h3,p{margin:0}svg{display:block;flex:none}i[data-i]{display:contents}kbd,time,.mono{font:12px/1.3 "Cascadia Mono",Consolas,monospace;letter-spacing:0}
+header,.brand,.utils,nav,.heading,.ha,.icons,.line,.person,.sideheading,.railend,.group,.modhead,.write,.by,.approve,.msgbar,.tools,.decision,.summary{display:flex;align-items:center}
+header{height:var(--top);background:#0b1223;color:#f1f6ff;padding:0 22px 0 21px;gap:10px}
+.brand{width:calc(var(--rail) - 13px);gap:15px;flex:none}.brand img{width:78px;display:block}.brand button{padding:6px 0 6px 15px;border-left:1px solid #ffffff32;font-size:14px;gap:8px}.brand svg{color:#b9c9e3}
+nav{align-self:stretch;gap:clamp(11px,1.7vw,33px)}nav button{color:#bdc9df;height:100%;gap:6px;position:relative;font-size:14px}nav button:hover{color:white}nav .count{color:#10213a;background:#b2ceff;font-size:11px;line-height:18px;min-width:18px;border-radius:6px;font-weight:670}
+.utils{margin-left:auto;gap:11px}.utils button{padding:7px;border-radius:9px;color:#dce6fb}.utils button:hover,.railend button:hover{background:#253348}.utils kbd{border:1px solid #ffffff30;padding:2px 5px;font-size:11px;border-radius:5px}.me,.person .pic,.pic{position:relative;align-items:center;justify-content:center;display:inline-flex;width:36px;height:36px;background:#ffdfbb;color:#5b300f;border-radius:50%;font-weight:620;font-size:14px;flex:none}.utils .me,.utils .me:hover{background:#ffdcbb;color:#5b300f}.me:after,.active:after{content:"";display:block;position:absolute;right:-1px;bottom:0;width:8px;height:8px;border:2px solid var(--base);background:#6bdfb7;border-radius:50%}
+.body{display:flex;height:calc(100% - var(--top))}#rail{width:var(--rail);display:flex;flex-direction:column;flex:none;color:#f5f8ff;background:linear-gradient(180deg,#0d172c,#0b1223)}.space{height:103px;flex:none;position:relative;overflow:hidden;background:linear-gradient(#0b1223 0%,#0d172c 90%);isolation:isolate}.planet{position:absolute;border-radius:50%;height:290px;width:475px;left:19px;top:63px;transform:rotate(-14deg);background:linear-gradient(180deg,#112a5a,#0d172c 22%);box-shadow:0 0 3px 1px #b6e5ff,0 -5px 19px 1px #086dff,0 -10px 42px #2956f5;z-index:-1}.planet:before{content:"";position:absolute;top:-2px;left:147px;width:86px;height:5px;border-radius:50%;box-shadow:0 0 20px 5px #8de3ff,inset 0 0 6px white;transform:rotate(-7deg)}.space:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#0d172c 100%);z-index:-1}#stars{position:absolute;inset:0;z-index:-2}#stars span{display:block;width:1px;height:1px;border-radius:50%;background:#d8efff;position:absolute;animation:glimmer 5s alternate ease-in-out infinite}@keyframes glimmer{to{opacity:.24}}.orbitline{width:140%;height:78px;transform:rotate(-18deg);position:absolute;top:41px;left:-14%;border-radius:50%;border:1px solid #d8eaff66;z-index:-1}.orbitline:after{content:"";position:absolute;top:6px;right:68px;width:7px;height:7px;border-radius:50%;background:#ff856e;box-shadow:0 0 8px #ff6540}
+.sideheading{padding:10px 20px 0;gap:5px;justify-content:space-between}.sideheading h2{font-size:26px;letter-spacing:-1.1px;font-weight:580}.sideheading .ic{background:#0c1735a1;color:#eef4ff}.ic{width:34px;height:34px;color:var(--soft);border-radius:8px;flex:none}.ic:hover:not(:disabled){background:var(--sub);color:var(--ink)}#rail .ic{color:#c7d9f9}#rail .ic:hover{background:#ffffff18}
+.drawer-scroll{min-height:0;flex:1;overflow-y:auto;padding:0 15px 9px;scrollbar-width:thin;scrollbar-color:#293956 transparent}.group{height:32px;margin:10px 0 3px;justify-content:space-between;padding-left:9px}.group>button:first-child{color:#afc1dc;font-size:12px;letter-spacing:.035em;gap:7px;font-weight:570}.group .ic{height:29px;width:31px}
+.line{position:relative;border-radius:10px;padding:0 5px 0 0;min-height:37px;gap:1px}.line>button:first-child,.person{width:100%;flex:1;min-width:0;justify-content:flex-start;text-align:left;color:#d1ddf0;min-height:37px;font-weight:450;font-size:14px;white-space:normal;line-height:18px;gap:8px}.line>button:first-child{padding:5px 0;overflow-wrap:anywhere}.line:hover,.person:hover,.line:focus-within{background:#ffffff0d}.track{width:39px;position:relative;display:flex;align-items:center;justify-content:center;flex:none;color:#b6d0f4}.track:before{position:absolute;content:"";width:1px;height:42px;background:#304365;z-index:-1}.line{isolation:isolate}.line:first-child .track:before{height:21px;top:50%}.line:last-child .track:before{height:21px;bottom:50%}.line:first-child:last-child .track:before{display:none}.node{height:9px;width:9px;box-shadow:0 0 0 4px #0d172c;border-radius:50%;border:1.5px solid #819acc;background:#0e192f}.line.chosen,.person.chosen{background:linear-gradient(105deg,#173979,#193e76 67%,#193362);outline:1px solid #3764a7}.chosen .node{background:#daefff;width:12px;height:12px;border:none;box-shadow:0 0 0 5px #173979,0 0 12px 3px #408eff}.chosen .node:after{content:"";display:block;width:21px;height:7px;margin:1px 0 0 -6px;border:1.4px solid #a7d4ff;border-radius:50%;transform:rotate(-28deg)}.chosen .track:before{background:#5478b2}.line .track svg{background:#0d172c;box-shadow:0 0 0 3px #0d172c}.chosen .track svg{background:#173979;box-shadow:none}
+.line.chosen>button:first-child,.person.chosen,.line.unread>button:first-child{color:white;font-weight:640}.unread .node{background:#9dc7ff;border-color:#9dc7ff}.line .ic{width:27px;height:28px}.line:not(.chosen):not(:hover):not(:focus-within) .ic{opacity:0}.line .count{position:absolute;right:10px;pointer-events:none;border-radius:6px;min-width:21px;text-align:center;font-weight:650;font-size:12px;color:#102248;background:#b5d3ff}.unread:is(:hover,:focus-within) .count{display:none}.person{padding:3px 8px;border-radius:9px;gap:11px;min-height:41px}.person small{font-weight:420;font-size:12px;color:#a5b8d7;margin-left:2px}.person .end{margin-left:auto}.person .pic{width:30px;height:30px;font-size:12px}
+.pic.joao{background:#dfe4f9;color:#27377e}.pic.alya,.pic.argo{background:none}.pic img{width:122%;max-width:none;flex:none}.railend{padding:12px 19px 16px;gap:9px;border-top:1px solid #ffffff12}.railend>button:first-child{flex:1;border-radius:10px;background:#1d2a42;height:40px}
+main{background:var(--bg);border-radius:25px 0 0 0;flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden}#head{padding:0 34px}.heading{min-height:102px;justify-content:space-between;gap:12px;border-bottom:1px solid var(--weak)}
+.ha{min-width:0;gap:15px}.headtxt{min-width:0}.headtxt h1{font-size:32px;font-weight:630;letter-spacing:-.055em;line-height:1.14;overflow-wrap:anywhere}.headtxt>div{font-size:13px;color:var(--soft);margin-top:5px;display:flex;align-items:center;gap:6px}.heading .ha>.pic{height:52px;width:52px}.icons{gap:5px}.icons .sep{width:1px;background:var(--weak);height:23px;margin:0 9px}.icons .ic{color:var(--txt)}.icons .ic.on{background:var(--tint);color:var(--accent)}.cluster{display:flex;align-items:center;margin-left:9px}.cluster .pic{width:29px;height:29px;font-size:11px;box-shadow:0 0 0 2px var(--bg);margin-left:-6px}.cluster .pic.alya,.cluster .pic.argo{background:var(--paper)}.members,.pending,.subctl{font-size:13px;color:var(--txt);height:36px;border-radius:9px;padding:0 9px}.members:hover,.pending:hover,.subctl:hover{background:var(--sub)}.pending{background:var(--t);color:var(--a);padding:0 13px;margin-left:8px}.pending:before{width:7px;height:7px;border-radius:50%;background:#ec6928;content:""}
+#middle,#dialogue{min-height:0;flex:1;display:flex;min-width:0}#dialogue{flex-direction:column;container-type:inline-size}#story{flex:1;min-height:0;overflow-y:auto;padding:0 28px;scrollbar-width:thin;scrollbar-color:var(--weak) transparent}.stream,.input{width:min(100%,898px);margin:0 auto}.today{color:var(--soft);font-size:13px;display:flex;align-items:center;gap:11px;margin:24px 0 18px;font-weight:540}.today:before{content:"";width:36px;height:1px;background:var(--weak)}.today:after{content:"";height:1px;background:var(--weak);flex:1}.msg{display:grid;grid-template-columns:56px 40px 1fr;gap:16px;position:relative;padding:10px 0 14px}.msg time{padding-top:8px;text-align:right;color:var(--soft)}.msg .pic{width:39px;height:39px}.by{gap:8px;margin-bottom:3px;font-weight:670;letter-spacing:-.025em}.by small{font-size:12px;color:var(--accent);font-weight:550;letter-spacing:0}.msg p{font-size:15px;line-height:1.58;color:var(--txt);max-width:74ch;text-wrap:pretty}.mention{color:var(--accent);font-weight:560}.log{display:flex;color:var(--accent);margin-top:9px;gap:7px;font-size:13px;font-weight:550}.approval{margin:6px 0 14px 71px;border-radius:0 12px 12px 0;border-left:3px solid #e57443;background:linear-gradient(90deg,var(--t),var(--bg));padding:16px 18px 17px 21px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.orbclock{width:60px;position:relative;height:60px;border-radius:50%;display:grid;place-content:center;flex:none;color:var(--a);border:1px solid var(--border);background:var(--paper)}.orbclock:before{content:"";position:absolute;inset:-2px;border:2px solid #e57e49;border-radius:50%;clip-path:polygon(50% 0,100% 0,100% 100%,64% 100%,50% 50%)}.orbclock:after{content:"";position:absolute;top:-4px;left:calc(50% - 4px);height:8px;width:8px;border-radius:50%;background:#e57443}
+.sumtext{flex:1;min-width:178px}.sumtext small{font-size:12px;color:var(--a);font-weight:600}.sumtext h3{font-size:18px;letter-spacing:-.035em;margin:1px 0;font-weight:625}.sumtext button{color:var(--accent);font-size:13px}.decision{gap:8px}.primary,.secondary{min-height:38px;border-radius:10px;padding:9px 15px;font-size:13px;font-weight:570}.primary{background:#204dc9;color:white}.secondary{border:1px solid var(--weak);background:var(--paper);color:var(--txt)}.msgbar{font-weight:480;gap:6px;color:var(--soft);font-size:12.5px;margin-top:8px}
+.input{padding:15px 28px 12px;width:min(100%,954px)}.write{gap:10px;padding:14px 16px;background:var(--paper);border-radius:20px;box-shadow:0 6px 22px #132b5810,0 1px 4px #0c193909;border:1px solid var(--weak)}.write:focus-within{border-color:var(--accent)}textarea{width:100%;resize:none;min-width:0;line-height:24px;outline:none!important}textarea::placeholder{color:var(--soft)}#send{background:#2057d7;color:white;border-radius:12px;width:39px;height:39px}#send:disabled{background:var(--sub);color:var(--soft)}.disclaimer{text-align:center;font-size:11.5px;color:var(--soft);margin-top:9px}.disclaimer b{margin:0 5px}
+#context{width:min(338px,100%);border-left:1px solid var(--weak);padding:24px;overflow-y:auto;background:var(--paper)}.modhead{justify-content:space-between;gap:10px;margin-bottom:18px}.modhead h2{font-size:20px;letter-spacing:-.035em;font-weight:620}.profile{display:flex;gap:12px;align-items:center;margin:16px 0}.profile .pic{width:43px;height:43px}.profile p,#context p,dialog p{font-size:14px;color:var(--soft);line-height:1.5}.profile small{display:block;color:var(--soft)}.block{padding-top:21px;border-top:1px solid var(--weak);margin-top:19px}.block h3{font-size:15px;font-weight:600;margin-bottom:12px}.screen{width:100%;display:block;border-radius:13px;background:#222;aspect-ratio:296/192;object-fit:contain}.summary{margin:14px 0;gap:8px}.summary button:first-child{flex:1}.summary .secondary{width:40px;padding:0}.screen+p{margin-top:12px}.screen+p b{display:block;color:var(--ink)}.routine{font-weight:500;font-size:14px;border-bottom:1px solid var(--weak);justify-content:space-between;width:100%;padding:12px 1px}.routine:after{content:"";width:28px;height:17px;background:radial-gradient(circle at 70% 50%,white 26%,transparent 29%),#2657cd;border-radius:12px}
+dialog{width:min(438px,92vw);border:1px solid var(--weak);padding:24px;background:var(--paper);color:var(--ink);border-radius:20px;box-shadow:0 15px 80px #060c2030}dialog::backdrop{background:#050b1c75;backdrop-filter:blur(3px)}#choices>button,.options>button{min-height:42px;padding:10px 8px;justify-content:flex-start;text-align:left;width:100%;border-radius:8px;white-space:normal}#choices button:hover,.options button:hover{background:var(--sub)}#choices input{padding:11px 12px;width:100%;border:1px solid var(--weak);border-radius:8px;margin-bottom:10px}.options{max-height:45vh;overflow:auto}#choices p{margin-block:12px}.empty{display:grid;justify-items:center;text-align:center;align-content:center;min-height:350px;gap:16px}.empty p{max-width:43ch;color:var(--soft)}.empty h2{letter-spacing:-.03em}.empty img{width:92px}
+.burger,.close,#mobnav,.scrim{display:none}
+@media(min-width:1450px){nav{gap:34px}}@media(max-width:1320px){nav button svg{display:none}#head{padding-inline:22px}.icons{gap:1px}.members .cluster{display:none}.icons .sep{margin:0 6px}}
+@media(max-width:1160px){.icons .secondaryicon,.utils kbd,nav button[data-open="team"],nav button[data-open="file"]{display:none}.ha .headtxt h1{font-size:26px}.decision{width:100%;padding-left:75px}.pending{margin-left:4px}.icons .ic{width:32px}}
+@container (max-width:760px){.msg{grid-template-columns:38px 1fr;gap:12px}.msg time{position:absolute;top:7px;right:0}.approval{margin-left:50px}.by{padding-right:50px}.decision{padding-left:0;width:auto}.orbclock{width:40px;height:40px}}
+@media(max-width:1000px){.brand{width:auto}.brand button{font-size:13px}.brand img{width:66px}header{gap:26px}.burger,.close{display:inline-flex}.body>aside#rail{position:fixed;width:min(339px,94vw);top:0;bottom:0;left:0;z-index:6;display:none}.sideheading h2{margin-right:auto}.scrim{position:fixed;inset:0;background:#040d2070;z-index:5;backdrop-filter:blur(2px)}body.showrail #rail,body.showrail .scrim{display:flex}.heading{min-height:86px}#context:not([hidden]){position:fixed;top:var(--top);bottom:0;right:0;z-index:4;box-shadow:-25px 0 50px #03092326}.decision{width:auto;padding:0}.icons .secondaryicon{display:flex}}
+@media(max-width:880px){nav button[data-open="thread"],nav button[data-open="tasks"]{display:none}.icons .secondaryicon{display:none}}
+@media(max-width:730px){body{--top:52px}header{padding:0 13px;gap:10px}nav{display:none}.brand{gap:9px}.brand img{width:57px}.brand button{padding-left:10px;font-size:12px;gap:4px}.utils{gap:2px}.utils button{width:31px;height:32px;padding:0}.utils .me{width:27px;height:27px;font-size:11px;margin-left:5px}.brand button svg{width:11px}
+#mobnav{display:flex;justify-content:space-between;gap:4px;padding:0 0 10px;border-bottom:1px solid #ffffff19}#mobnav button{font-size:12px;gap:4px;padding:8px 7px;min-height:38px}.space{height:91px}.drawer-scroll{padding-inline:13px}.line{min-height:42px}.line .ic{width:32px;height:34px}.line>button:first-child{min-height:42px}.line:not(.chosen) .ic{opacity:.72}.line.unread .ic{display:none}.line .count{top:12px}.group{margin-top:7px}
+main{border-radius:18px 18px 0 0}#head{padding-inline:12px}.heading{gap:5px;min-height:77px}.ha{gap:6px}.ha .headtxt h1{font-size:22px;letter-spacing:-.04em}.headtxt>div{margin-top:3px;font-size:12px}.headtxt .topic,.icons .optional,.icons .sep{display:none}.icons .ic,.burger{width:34px;height:38px}.pending{min-width:33px;gap:4px;padding:0 5px;margin:0}.icons{gap:0}.heading .ha>.pic{width:34px;height:34px}.icons .members{padding:0 5px;width:34px}.disclaimer{font-size:10.5px}.write{padding:8px;gap:4px;border-radius:15px}.input{padding:9px 11px 8px}.write textarea{font-size:14px}.write .ic{width:30px}.write #send{width:35px;height:35px}.msg{padding:8px 0 13px;grid-template-columns:32px 1fr;gap:11px}.msg p{font-size:14px}.msg .pic{width:33px;height:33px;font-size:12px}.by{font-size:14px}.msg time{font-size:11px;top:5px}.approval{margin:4px 0 13px 6px;padding:12px 10px;gap:10px}.orbclock{width:37px;height:37px}.orbclock svg{width:19px}.sumtext h3{font-size:16px}.sumtext small{font-size:11px}.sumtext button{font-size:12px}.decision{padding:0;gap:6px}.decision button{font-size:12px;padding-inline:12px}.today{margin:14px 0 9px;font-size:12px}#story{padding:0 15px}.person .pic{width:31px;height:31px}.group .ic{height:34px}.group>button{min-height:32px}#context:not([hidden]){border-radius:17px 0 0 0;width:min(100%,349px)}}
+@media(max-width:384px){.brand img{width:49px}.brand button{font-size:11px}.heading .ha>.pic,.icons .call{display:none}.headtxt>div{font-size:11px}.sumtext h3{font-size:15px}.icons .ic{width:30px}.brand{gap:6px}.brand button{padding-left:7px}.utils .me{margin-left:1px}}
+@media(prefers-reduced-motion:reduce){#stars span{animation:none}}
+@media(min-height:830px) and (max-height:930px) and (min-width:1150px){.msg{padding:7px 0 10px}.today{margin-block:18px 13px}}
+#context{scrollbar-width:thin;scrollbar-color:var(--weak) transparent;padding:19px 20px}.pause{color:var(--accent);margin-top:6px;font-size:12px;text-decoration:underline;text-underline-offset:3px}.screen[hidden]+p:before{content:"Animation paused";display:grid;place-items:center;height:112px;background:var(--sub);border-radius:13px;margin-bottom:10px}.block{margin-top:16px;padding-top:14px}.block h3{margin-bottom:9px}.routine{padding:8px 0}.profile{margin-block:12px}.planet{box-shadow:0 0 3px 1px #b6e5ff,0 -5px 22px 3px #086dff,0 -10px 55px #2956f5}.planet:before{left:117px;top:2px;transform:rotate(-9deg);width:68px}.space:after{inset:67% 0 0}.space .orbitline:after{right:84px;top:3px}.line:not(.chosen) .track svg{border-radius:3px}.headtxt h1{font-size:clamp(26px,2.35vw,36px)}.person .pic{flex-shrink:0}#tools button:hover{box-shadow:inset 0 -2px #91bafd}.headtxt .topic{overflow-wrap:anywhere}#stars span{animation-iteration-count:1}
+@media(max-width:730px){.heading .icons .members{width:45px;gap:5px}.icons .pending{margin-left:4px}.ha .headtxt h1{font-size:21px}.heading .icons .ic{width:31px}.mobile{max-width:100%}.line:not(.chosen):not(:hover):not(:focus-within) .ic{display:none}.line.unread:is(:hover,:focus-within) .count{display:block}.line.unread:not(.chosen) .ic{display:none}.line:not(.chosen):hover .ic{display:none}.line:not(.chosen):focus-within .ic{display:none}.line .count{position:static;margin:0 7px 0 0}.line.chosen .ic{display:flex}.disclaimer b{margin:0 2px}.disclaimer{font-size:10px}.headtxt{min-width:0}.line.unread{padding-right:3px}.person{min-height:40px}.drawer-scroll{scrollbar-width:none}.line:not(.chosen) button:first-child{padding-right:13px}.space .orbitline:after{right:114px}}
+@media(max-width:370px){.heading .icons .members{width:39px}.heading .icons .ic{width:29px}.ha .headtxt h1{font-size:19px}.icons .pending{margin-left:2px}.headtxt>div{font-size:11px}}
+@media(min-width:1001px) and (max-width:1100px){header{gap:15px}.brand{width:245px}.utils{gap:0}nav{gap:13px}.heading .icons .members{padding:0 6px}}
+@media(min-width:1001px){body.compact #rail{display:none}body.compact .burger{display:inline-flex}}@media(max-width:730px){.heading{padding-block:10px}.write textarea{white-space:pre;overflow-x:hidden}.headtxt h1{overflow-wrap:anywhere}}
+/* The workspace keeps the channel layout, approval colors and editing state. */
+body[data-skin] {
+  --base:#0a1223; --side-night:#101e35; --sky-light:#9dcbff;
+  --ink:#12223a; --txt:#26364c; --soft:#51617a;
+  --weak:color-mix(in srgb,var(--ink) 14%,var(--bg));
+  --sub:color-mix(in srgb,var(--ink) 5%,var(--bg));
+  --tint:color-mix(in srgb,var(--accent) 9%,var(--bg));
+  --rail-ink:color-mix(in srgb,white 65%,var(--sky-light));
+  --rail-secondary:color-mix(in srgb,var(--rail-ink) 78%,var(--side-night));
+  --rail-highlight:color-mix(in srgb,var(--sky-light) 59%,var(--action-fill));
+  --rail-fill:color-mix(in srgb,var(--action-fill) 21%,var(--side-night));
+  --rail-edge:color-mix(in srgb,var(--rail-highlight) 60%,var(--side-night));
+  --rail-track:color-mix(in srgb,var(--sky-light) 28%,var(--side-night));
+}
+body[data-skin=green]{
+  --base:#071916;--side-night:#0c2824;--sky-light:#82f3ca;
+  --ink:#102e27;--txt:#243e37;--soft:#48645e;
+}
+body[data-skin=violet]{
+  --base:#170e24;--side-night:#291935;--sky-light:#deb2ff;
+  --ink:#281835;--txt:#423251;--soft:#625574;
+}
+body[data-skin=sunset]{
+  --base:#24131a;--side-night:#351e24;--sky-light:#ffb99e;
+  --ink:#361c20;--txt:#4e3439;--soft:#73575c;
+}
+body[data-skin].dark{
+  --ink:color-mix(in srgb,white 88%,var(--sky-light));
+  --txt:color-mix(in srgb,var(--ink) 91%,var(--bg));
+  --soft:color-mix(in srgb,var(--ink) 70%,var(--bg));
+  --sub:color-mix(in srgb,var(--ink) 8%,var(--bg));
+  --tint:color-mix(in srgb,var(--accent) 11%,var(--bg));
+}
+body[data-skin] .utils button:not(.me):hover,.railend button:hover{background:#ffffff15}
+header{background:var(--base)}
+nav button,.brand svg,.utils button:not(.me),.track,#rail .ic,.person,.line>button:first-child{color:var(--rail-ink)}
+nav .count,.line .count{background:var(--sky-light);color:var(--base)}
+#tools button:hover{box-shadow:inset 0 -2px var(--rail-highlight)}
+#orbit-editor{position:relative}
+#orbit-editor:after{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:var(--action-fill);box-shadow:0 0 0 1px #fff9}
+#rail{background:linear-gradient(180deg,var(--base),var(--side-night) 18%,var(--base));color:#f7fbff}
+.space{
+  background-color:var(--side-night);
+  background-image:linear-gradient(180deg,var(--base),transparent 33%,transparent 70%,var(--side-night)),
+    linear-gradient(100deg,rgba(3,8,22,.77),rgba(3,8,22,.16) 72%),var(--wallpaper,none);
+  background-size:cover;
+  background-position:50% 49%;
+}
+.space .sideheading{position:relative;z-index:1;text-shadow:0 1px 9px #050b19ab}
+.sideheading .ic{background:color-mix(in srgb,var(--base) 68%,transparent)}
+.space:after{background:linear-gradient(transparent,var(--side-night));pointer-events:none}
+.space .planet{display:none}
+body[data-sky=dawn] .space{background-position:50% 59%}
+body[data-sky=space] .space{background-position:50% 50%,50% 50%,55% 40%}
+body[data-sky=aurora] .space{background-size:cover,cover,145% 150%}
+body[data-sky=plain] .space{background:none;height:67px}
+body[data-sky=plain] .space :is(.planet,.orbitline),body[data-sky=plain] .space:after{display:none}
+body[data-sky=plain] #rail{background:var(--base)}
+.space .orbitline{border-color:color-mix(in srgb,var(--sky-light) 46%,transparent)}
+.space .orbitline:after{background:var(--sky-light);box-shadow:0 0 10px 2px var(--rail-highlight)}
+.drawer-scroll{scrollbar-color:var(--rail-track) transparent}
+.group>button:first-child,.person small{color:var(--rail-secondary)}
+.person.chosen small{color:var(--rail-ink)}
+.line.chosen,.person.chosen{
+  outline-color:var(--rail-edge);
+  background:linear-gradient(108deg,var(--rail-fill),color-mix(in srgb,var(--action-fill) 14%,var(--side-night)));
+}
+.track:before{background:var(--rail-track)}
+.line .track svg,.node{background:var(--side-night);box-shadow:0 0 0 3px var(--side-night)}
+.node{border-color:var(--rail-secondary)}
+.chosen .track svg{background:var(--rail-fill)}
+.chosen .track:before{background:var(--rail-edge)}
+.chosen .node{background:var(--rail-ink);box-shadow:0 0 0 4px var(--rail-fill),0 0 12px 2px var(--rail-highlight)}
+.chosen .node:after{border-color:var(--sky-light)}
+.unread .node{background:var(--sky-light);border-color:var(--sky-light)}
+.railend>button:first-child{background:color-mix(in srgb,var(--sky-light) 12%,var(--base))}
+.railend>button:first-child:hover{background:color-mix(in srgb,var(--sky-light) 20%,var(--base))}
+.primary,#send:not(:disabled){
+  color:var(--on-action);background:var(--action-fill);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 58%,transparent);
+}
+button.primary:hover:not(:disabled),#send:hover:not(:disabled){filter:none;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--accent)}
+.routine:after{background:radial-gradient(circle at 70% 50%,var(--on-action) 26%,transparent 29%),var(--action-fill)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline-color:var(--accent)}
+:is(header,#rail) button:focus-visible{outline-color:var(--sky-light)}
+.write:focus-within{box-shadow:0 0 0 1px var(--accent)}
+@media(max-width:1000px){header{gap:12px}.utils{gap:3px;flex:none}}
+@media(max-width:730px){.utils{gap:2px}.brand{min-width:0;flex:0 1 auto}.brand button{white-space:normal;text-align:left;line-height:1.12}.brand img{flex:none}}
+@media(max-width:369px){header{padding-inline:9px;gap:3px}.brand button{padding-left:5px;font-size:11px}.brand{gap:5px}.brand img{width:46px}}
+@media(max-width:292px){.brand button{font-size:0;padding:0;min-width:25px;min-height:34px;border:0;gap:0}}
+/* Natural pauses are slightly offset so the characters need no synchronized loop. */
+@keyframes orbit-float{0%,19%,100%{transform:translateY(0) rotate(0)}49%{transform:translateY(-2px) rotate(2deg)}78%{transform:translateY(.5px) rotate(-1.5deg)}}
+@keyframes orbit-light{0%,100%{opacity:.16}50%{opacity:.9}}
+@keyframes orbit-satellite{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+@keyframes orbit-curtain{from{background-position:50% 50%,50% 50%,25% 50%}to{background-position:50% 50%,50% 50%,75% 40%}}
+body[data-still=false] #stars span{animation-name:orbit-light;animation-duration:5.2s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+body[data-still=false] #stars span:nth-child(3n){animation-duration:8s}
+body[data-still=false] #stars span:nth-child(7n){width:2px;height:2px;box-shadow:0 0 5px var(--sky-light)}
+body[data-still=false] .space .orbitline:after{animation:orbit-satellite 12s ease-in-out infinite}
+body[data-still=false][data-sky=aurora] .space{animation:orbit-curtain 13s ease-in-out alternate infinite}
+body[data-still=false] :is(.person,.ha,.msg,.profile,.empty) img:not(.screen){animation:orbit-float 6.2s ease-in-out infinite}
+body[data-still=false] .pic.argo img{animation-delay:-3.4s;animation-duration:7.3s}
+body[data-still=false] .msg .pic img{animation-delay:-1.8s}
+body[data-still=false] .person:hover .pic img{animation-play-state:paused}
+body[data-still=true] #stars span{animation:none}
+@media(forced-colors:active){
+  .line.chosen,.person.chosen{outline:2px solid Highlight}
+  .primary,#send,.secondary{border:1px solid ButtonText}
+  .node{border-color:CanvasText}
+  .line .count,nav .count{outline:1px solid ButtonText}
+}
+
+/* Leave room for the localized navigation and longer review labels. */
+.sideheading h2{font-size:clamp(20px,1.65vw,24px);overflow-wrap:anywhere}
+.group button:first-child,.approval button,.summary button,.routine,.modhead h2,#choices button,.railend button{white-space:normal;overflow-wrap:anywhere}
+.decision,.summary{flex-wrap:wrap}
+.decision button{height:auto;min-height:34px;padding-block:7px}
+.disclaimer{text-align:center;line-height:1.4}
+.headtxt>div{flex-wrap:wrap}
+#tools{min-width:0}
+#tools button{font-size:13px}
+@media(min-width:1001px) and (max-width:1400px){#tools{gap:12px}#tools button{gap:4px}#tools button svg{display:none}}
+@media(min-width:1001px) and (max-width:1220px){#tools button:nth-child(n+4):nth-child(-n+6){display:none}}
+@media(max-width:540px){.approval .decision{row-gap:7px}.decision button{font-size:13px}.sideheading h2{font-size:20px}.disclaimer{font-size:11px}}
+</style></head>
+<body><header><div class="brand"><img alt="Orbit" src="/orbit-motion/a699406c454ac551.svg"><button data-open="workspace">Aurora Stüdyosu <i data-i="down"></i></button></div>
+<nav id="tools" aria-label="Ana gezinme"></nav><div class="utils"><button data-open="search" aria-label="Genel arama" title="Genel arama (Ctrl K)"><i data-i="search"></i><kbd>Ctrl K</kbd></button><button id="mode" data-action="theme" aria-label="Temayı değiştir" title="Temayı değiştir"><i data-i="moon"></i></button><button class="me" data-open="account" aria-label="Walter’ın hesabı">W</button></div></header>
+<div class="body">
+<aside id="rail" aria-label="Konuşmalar"><div class="space"><div id="stars"></div><div class="orbitline"></div><div class="planet"></div>
+<div class="sideheading"><h2>Konuşmalar</h2><button class="ic" data-open="search" aria-label="Sohbetlerde ara" title="Sohbetlerde ara"><i data-i="search"></i></button><button class="ic close" data-action="hide" aria-label="Menüyü kapat"><i data-i="x"></i></button></div>
+</div>
+<div class="drawer-scroll"><div id="mobnav"></div>
+<div id="fav"></div><div id="ch"></div><div id="dms"></div></div>
+<div class="railend"><button data-open="task"><i data-i="plus"></i>Görev başlat</button><button class="ic" data-open="more" aria-label="Araçlar ve tercihler"><i data-i="filter"></i></button></div></aside>
+<div class="scrim" data-action="hide"></div>
+<main><div id="head"></div><div id="middle"><div id="dialogue"><div id="story" tabindex="0" role="region" aria-label="Mesaj geçmişi"></div>
+<div class="input"><div class="write">
+<button data-open="attach" class="ic" aria-label="Dosya ekle"><i data-i="clip"></i></button>
+<textarea id="draft" rows="1" aria-label="Taslak"></textarea><button data-open="emoji" class="ic" aria-label="Emojiler"><i data-i="face"></i></button><button id="send" data-open="send" class="ic" disabled aria-label="Gönder, yalnızca demo"><i data-i="send"></i></button></div>
+<div class="disclaimer">Orbit demosu <b>·</b> İşlem yapılmaz ve mesaj gönderilmez</div></div></div>
+<aside id="context" aria-label="Kanal ayrıntıları" hidden></aside></div></main></div>
+<dialog aria-labelledby="modtitle"><div class="modhead"><h2 id="modtitle"></h2><button data-action="dismiss" aria-label="Kapat" class="ic"><i data-i="x"></i></button></div><div id="choices"></div></dialog>
+<script>const icons={"home":"M3 10 12 3 21 10V21H15V14H9V21H3Z","inbox":"M2 13 6 4H18L22 13V20H2ZM2 13H8L10 16H14L16 13H22","tasks":"M4 5h4m-4 7h4m-4 7h4M12 5h9m-9 7h9m-9 7h9","thread":"M3 3h16v12H9l-6 4ZM9 18h6l5 3v-9","file":"M2 5H10L12 8H22V20H2Z","team":"M15 21v-2a6 5 0 0 0-6-5H8a6 5 0 0 0-6 5v2M12 7.5a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0M16 4q6 3 0 7M18 15q4 1 4 6","plus":"M5 12h14M12 5v14","down":"m6 9 6 6 6-6","right":"m9 6 6 6-6 6","back":"M20 12H4m7-7-7 7 7 7","x":"M5 5 19 19M19 5 5 19","add":"M15 20a6 5 0 0 0-6-5H8a6 5 0 0 0-6 5M12 7.5a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0M19 8v6m-3-3h6","lock":"M5 10H19V21H5ZM8 10V7a4 4 0 1 1 8 0v3M12 15v2","search":"M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6","phone":"M5 3H9L10 8 8 10Q10 14 14 16L16 14 21 15V19Q21 23 15 21A20 20 0 0 1 3 9Q1 3 5 3Z","gear":"M9 3 10 1H14L15 4 17 5 20 5 22 8 20 11 20 13 22 16 20 19 17 19 15 20 14 23H10L9 20 7 19 4 19 2 16 4 13 4 11 2 8 4 5 7 5 9 4ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12","more":"M4 12h.1m7.9 0h.1m7.9 0h.1","star":"m12 2 3 7 7 .5-5.5 5 1.5 7-6-4-6 4 1.5-7-5.5-5L9 9Z","pin":"M8 3h8m-7 0v6l-4 5v1h14v-1l-4-5V3m-3 12v7","sun":"M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1","moon":"M20 15A9 9 0 0 1 9 4a9.4 9.4 0 1 0 11 11","clip":"m7 12 8-8a4 4 0 0 1 6 6L11 20a6 6 0 0 1-8-8l10-10M16 8l-8 8a1.5 1.5 0 0 1-2-2l8-8","face":"M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M8 9v1m8-1v1m-8 4q4 5 8 0","send":"M12 21V3m-7 7 7-7 7 7","menu":"M3 6h18M3 12h14M3 18h18","eye":"M1 12q11-16 22 0-11 16-22 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0","check":"m4 12 5 5L20 6","clock":"M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 6v6l4 2","shield":"M12 2 21 6Q21 17 12 22 3 17 3 6ZM8 12l3 3 5-6","book":"M12 6Q8 3 2 5V19Q7 17 12 20 17 17 22 19V5Q16 3 12 6V20","pulse":"M1 12h5l3-8 5 16 3-8h6","bell":"M4 17h16q-2-2-2-8a6 6 0 0 0-12 0q0 6-2 8Zm6 3q2 3 4 0","spark":"M12 2q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10","side":"M2 4h20v16H2ZM15 4v16","filter":"M3 7h9m4 0h5M3 17h3m4 0h11M12 5h4v4h-4ZM6 15h4v4H6Z"},art={paused:"/orbit-motion/d5a48aba1dcdd92d.png",alya:"/orbit-motion/2555c869df7062b6.webp",argo:"/orbit-motion/cdc5cb057b345522.webp",other:"/orbit-motion/6a2b4b4e8e83aa59.webp",pc:"/orbit-motion/fa0bf422c103fc32.gif"};
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],ic=(name,size=17)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${name==='more'?3.9:1.7}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
+const btn=(name,icon,key='',cl='')=>`<button type="button" class="ic ${cl}" title="${name}" aria-label="${name}" data-${key.startsWith(':')?'action':'open'}="${key.replace(':','')||icon}">${ic(icon,17)}</button>`;
+const roster={alya:'Alya',argo:'Argo',joao:'João',me:'Walter'},pic=(k,a=false)=>`<span class="pic ${k==='me'?'walter':k}${a?' active':''}" aria-hidden="true">${art[k]?`<img src="${art[k]}" alt="">`:roster[k]?.slice(0,1)||'W'}</span>`;
+const extraLabels={"Dashboards":"Panolar","Routines":"Rutinler","Agent marketplace":"Ajan pazarı","App store":"Uygulama mağazası","AI providers":"Yapay zekâ sağlayıcıları","Organize agents":"Ajanları düzenle","Preferences":"Tercihler","Mute channel":"Kanalı sessize al","Edit channel":"Kanalı düzenle","Duplicate channel":"Kanalı çoğalt","Add to favorites":"Favorilere ekle","Conversation background":"Konuşma arka planı","Copy link":"Bağlantıyı kopyala","Leave channel":"Kanaldan ayrıl","Archive channel":"Kanalı arşivle","Add people":"Kişi ekle","Members":"Üyeler","Apps":"Uygulamalar","Agents":"Ajanlar","Skills":"Beceriler","Your workspaces":"Çalışma alanlarınız","Set status":"Durum belirle","Edit profile":"Profili düzenle","Settings":"Ayarlar","Appearance":"Görünüm","Sign out":"Çıkış yap"};
+const links={home:'Ana sayfa',inbox:'Gelen kutusu',thread:'İleti dizileri',tasks:'Görevler',file:'Dosyalar',team:'Ekip',more:'Daha fazla',workspace:'Aurora Stüdyosu',task:'Görev başlat',search:'Çalışma alanında ara',pin:'Sabitlenen mesajlar',add:'Kişi veya ajan ekle',gear:'Kanal ayarları',phone:'Sesli veya görüntülü arama',account:'Walter’ın hesabı',attach:'Ekler',emoji:'Emojiler',send:'Demo taslağı',hold:'Birleştirmeyi onayla',later:'Şimdi değil',log:'Etkinlik günlüğü',info:'İstek ayrıntıları',actions:'Konuşma işlemleri',new:'Yeni kanal',chat:'Yeni mesaj',manage:'Araçlar',control:'Kontrolü al',watch:'İzle',agents:'Ajan ayarları',model:'Ajan modeli',routine:'Rutinler',agentMenu:'Ajan seçenekleri',tools:'Çalışma alanı araçları'};
+const channelNames=['ürün','genel','duyurular','tasarım','pazarlama','operasyon','ortaklıklar','latin-amerika-ürün-lansmanı','destek'],topics=['Planlama ve müşteri deneyimi','Ekip duyuruları ve konuşmaları','Çalışma alanından haberler','Arayüzler ve marka kimliği','Kampanyalar','Ekip süreçleri','Yalnızca davet edilen üyeler','Latin Amerika lansmanı','Müşteri soruları'];
+const byId=id=>roster[id]||channelNames[Number(id)],conf={home:'Ana sayfada bileşenleri, ekip panosunu ve yaklaşan rutinleri görebilirsiniz.',inbox:'Bekleyen öğeler bildirim ayarlarınıza, filtrelere ve hesap izinlerine göre görünür.',thread:'Yanıtlar ilk mesaja ve kanala bağlı kalır.',tasks:'Panoda görevleri filtreleyebilir, sorumlu ve son tarih belirleyebilir, sürükleyip bırakarak taşıyabilirsiniz.',task:'Geçerli bağlam ve katılımcılarla yeni bir görev açılır.',file:'Izgara ve liste görünümleri arasında geçiş yapabilir, dosyaları filtreleyebilir ve yükleyebilirsiniz.',team:'Ekip sayfasında kişiler, ajanlar, departmanlar ve izinler bulunur.',gear:'Başlıkta kanalın erişim düzeyi gösterilir. Hiçbir izin değiştirilmedi.',info:'Alya, CyryxLabs/app içinde PR #42 için birleştirme izni istedi. 24 saatiniz kaldı. Onay sıklığını ve koşullarını istek ayrıntılarında görebilirsiniz.',log:'Alya davet senaryolarını inceleyip form güncellemesini hazırladı. Etkinlik günlüğünü konuşmadan açabilirsiniz.',hold:'Mevcut onay adımları ve kuralları geçerlidir. Demoda birleştirme işlemi onaylanamaz veya gerçekleştirilemez.',send:'Metniniz yerel taslak olarak kalır. Mesaj gönderilmedi.',control:'Uzaktan kontrol için uygulamada izin ve onay gerekir. Demodaki bilgisayar bir animasyondur.',watch:'Ekranı izlemek ve kontrolü devralmak farklı işlemlerdir. Demoda uzak oturum yoktur.',later:'İsteği ertelemek onaylamak anlamına gelmez. Karar kaydedilmedi.',new:'Formda ad, gizlilik ayarları ve ilk üyeler yer alır. Demoda kanal oluşturulmaz.'};
+let current='0',panel='',drafts={},folded={},source=null,lastFocus=null;
+all('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i,e.dataset.i==='down'?14:18));
+$('#stars').innerHTML=Array.from({length:85},(_,i)=>`<span style="left:${(i*67.9)%100}%;top:${(i*i*37.3+4)%88}%;animation-delay:-${i%7}s;opacity:${(i%6+1)/8}"></span>`).join('');
+$('#tools').innerHTML=Object.keys(links).slice(0,7).map(k=>`<button data-open="${k}">${ic(k,16)}${links[k]}${k==='inbox'?'<span class="count">1</span>':''}</button>`).join('');
+$('#mobnav').innerHTML='<button data-open="home">Ana sayfa</button><button data-open="inbox">Gelen kutusu · 1</button><button data-open="more">Daha fazla</button>';
+const person=id=>`<button class="person ${id===current?'chosen':''}" data-id="${id}" ${id===current?'aria-current="page"':''}>${pic(id,!!art[id])}${roster[id]}<small>${id==='alya'?'Geliştirme':id==='argo'?'Operasyon':''}</small>${id==='alya'?'<span class="end">'+ic('star',14)+'</span>':''}</button>`;
+const group=(key,label,inside,add='')=>`<div class="group"><button data-fold="${key}" aria-expanded="${!folded[key]}">${label}${ic(folded[key]?'right':'down',14)}</button>${add?btn(links[add],'plus',add):''}</div><div ${folded[key]?'hidden':''}>${inside}</div>`;
+function rail(){
+ $('#fav').innerHTML=group('fav','Favoriler',person('alya'));
+ $('#ch').innerHTML=group('ch','Kanallar',channelNames.map((n,i)=>`<div class="line ${current===String(i)?'chosen':i===2?'unread':''}"><button data-id="${i}" aria-label="${n}${i===6?', özel kanal':''}${i===2?', 4 okunmamış mesaj':''}" ${current===String(i)?'aria-current="page"':''}><span class="track">${i===6?ic('lock',15):'<span class="node"></span>'}</span><span>${n}</span></button>${i===2&&current!=='2'?'<span class="count">4</span>':''}${btn((""+(n)+" kanalına ekle"),'add','add')+btn((""+(n)+" kanalını yapılandır"),'gear','gear')}</div>`).join(''),'new');
+ $('#dms').innerHTML=group('dms','Doğrudan mesajlar',person('argo')+person('joao'),'chat')
+}
+function msg(user,time,body,extra=''){
+return `<div class="msg"><time>${time}</time>${pic(user)}<div><div class="by">${roster[user]}${user==='me'?'<small>Siz</small>':art[user]?'<small>Ajan · '+(user==='alya'?'Geliştirme':'Operasyon')+'</small>':''}</div><p>${body}</p>${extra}</div></div>`
+}
+const log=`<button class="log" data-open="log">${ic('book',15)} Etkinlik günlüğü ${ic('right',13)}</button>`,approval=`<div class="approval"><span class="orbclock">${ic('shield',24)}</span><div class="sumtext"><small>Onay bekliyor &nbsp;·&nbsp; 24 saat kaldı</small><h3>PR #42’yi birleştir</h3><button data-open="info">Ayrıntıları görüntüle ${ic('right',13)}</button></div><div class="decision"><button class="primary" data-open="hold">${ic('check',16)}Birleştirmeyi onayla</button><button class="secondary" data-open="later">Şimdi değil</button></div></div>`;
+const day='<div class="today">Bugün, 29 Aralık</div>';
+function story(){
+ const priv=current==='6';
+ let s=day;
+ if(current==='0')s+=msg('joao','14:20','<span class="mention">@Alya</span>, yeni müşterilerle testler nasıl geçti? Sonraki sürümün kapsamını bugün netleştirmemiz gerekiyor.')+msg('alya','14:32','Beş kişi yeni başlangıç sürecini denedi. En çok kanalın kimlere göründüğünü merak ettiler. Davet önizlemesi hazırladım ve formu güncelledim.',log)+approval+msg('joao','14:56','Önerilen değişiklikleri ekip dosyalarına ekledim. Cuma gününe kadar inceleyebilir miyiz?',`<button class="msgbar" data-open="thread">${ic('thread',14)} 2 yanıt ${ic('right',12)}</button>`)+msg('me','15:18','Kanalların sırasını koruyalım ve destek ekibiyle okunabilirliği test edelim.')+msg('joao','15:34','Tamam. İki sürümü perşembe günü karşılaştıralım.');
+ else if(current==='alya')s+=msg('alya','09:28','Davet akışını inceledim. İki senaryo da toplantı için hazır.',log)+msg('me','15:33','Ana konular nelerdi?')+msg('alya','15:41','Katılmadan önce kanalın görünürlüğü ve ilk konuşmanın önizlemesi. İkisini de perşembe günkü gündeme ekledim.')+msg('me','15:48','Teşekkürler Alya. Önce davetleri inceleyelim.');
+ else if(current==='argo')s+=msg('argo','15:45','Haftalık rapor hazır.',log);
+ else if(current==='joao')s+=msg('joao','15:43','Gündemi inceleyebilir misin?');
+ else s=`<div class="empty"><img src="${art.other}" alt=""><h2>${priv?'Özel konuşma':(""+(byId(current))+" kanalı")}</h2><p>${priv?'Bu konuşmayı yalnızca ortaklıklar kanalının üyeleri okuyabilir.':'Konuşma başlatmak için @ ile bir ajandan bahsedin.'}</p><button class="secondary" data-open="add">${ic('add')}Kişi veya ajan ekle</button></div>`;
+ return `<div class="stream">${s}</div>`
+}
+function header(){
+ const person=!!roster[current],privateCh=current==='6',agent=!!art[current];
+ const detail=agent?'Müsait · '+(current==='alya'?'Geliştirme':'Operasyon'):person?'Doğrudan mesaj':privateCh?ic('lock',14)+'Özel':'Herkese açık kanal';
+ $('#head').innerHTML=`<div class="heading"><div class="ha">${btn('Konuşmaları aç','menu',':rail','burger')}${person?pic(current):''}<div class="headtxt"><h1>${byId(current)}</h1><div>${detail}${person?'':`<span class="topic">&nbsp; · &nbsp; ${topics[+current]}</span>`}</div></div></div><div class="icons">
+ ${agent?'<button class="subctl optional" data-open="model">Claude Sonnet 5.5 '+ic('down',13)+'</button>':btn('Ara','phone','phone','call')+btn('İleti dizileri','thread','thread','secondaryicon')+btn('Sabitlenenler','pin','pin','secondaryicon')+btn('Ayarlar','gear','gear','secondaryicon')}
+ ${btn('Konuşmada ara','search','search','optional')}${btn('Diğer işlemler','more','actions')}
+ <span class="sep"></span>${agent?btn('Profil ve bilgisayar','side',':agent',panel==='agent'?'on':''):!person?`<button data-action="members" class="members" aria-label="4 üye"><span class="cluster">${pic('joao')+pic('alya')+pic('argo')}</span>${ic('team',16)}4</button>`:''}<button data-action="pending" aria-label="Bekleyen 1 istek" class="pending">1<span class="optional">bekliyor</span></button></div></div>`
+}
+const profiles=ids=>ids.map(id=>`<div class="profile">${pic(id)}<div><b>${roster[id]}</b><small>${id==='me'?'Sahip · siz':art[id]?'Ajan · uygun':'Kişi · çevrimdışı'}</small></div></div>`).join('');
+let reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;function showPanel(){
+ const pane=$('#context');pane.hidden=!panel;
+ if(!panel){pane.innerHTML='';return}
+ let title={agent:'Ajan',pending:'Sizi bekliyor',members:'Kanal üyeleri'}[panel];
+ pane.innerHTML=`<div class="modhead"><h2>${title}</h2>${btn('Paneli kapat','x',':clear')}</div>`+(panel==='members'?profiles(['me','alya','argo','joao'])+'<button data-open="add" class="secondary">Kişi veya ajan ekle</button>':panel==='pending'?profiles(['alya'])+'<div class="block"><h3>PR #42’yi birleştir</h3><p>Onayınız bekleniyor · 24 saat kaldı</p><div class="summary"><button class="primary" data-open="info">İncele</button></div></div>':profiles([current])+`<div class="block"><h3>Bilgisayar</h3><img class="screen" src="${reduceMotion?art.paused:art.pc}" alt="Orbit’in hareketli mavi bilgisayarı"><p><b>Ekran kapalı</b>Biri izleyince açılır.</p><button class="pause" data-action="motion">${reduceMotion?"Animasyonu oynat":"Animasyonu duraklat"}</button><div class="summary"><button class="primary" data-open="control">Kontrolü al</button><button class="secondary" aria-label="İzle" data-open="watch">${ic('eye')}</button></div></div><div class="block"><h3>Rutinler</h3><button data-open="routine" class="routine">Açık PR’ı incele</button><button data-open="routine" class="routine">Aylık inceleme raporu</button></div><div class="block"><h3>Ajan nasıl düşünür?</h3><button data-open="model">Claude Sonnet 5.5 ${ic('down',14)}</button></div>`)
+}
+function load(id){
+ if(current!==undefined)drafts[current]=$('#draft').value;
+ current=id;panel=art[id]&&innerWidth>1000?'agent':'';
+ rail();header();showPanel();$('#story').innerHTML=story();$('#story').scrollTop=0;
+ $('#draft').placeholder=(""+((roster[id]?'':'#')+byId(id))+" için mesaj");updateHint();$('#draft').value=drafts[id]||'';$('#send').disabled=!$('#draft').value.trim();
+}
+function sheet(k){
+ const d=$('dialog');$('#modtitle').textContent=links[k]||extraLabels[k]||k;
+ const opts={more:['home','inbox','thread','tasks','file','team','Dashboards','Routines','Agent marketplace','App store','AI providers','Organize agents','Preferences'],actions:['thread','pin','gear','search','add','phone','Mute channel','Edit channel','Duplicate channel','Add to favorites','Conversation background','Copy link','Leave channel','Archive channel'],workspace:['Add people','Members','Apps','Agents','Skills','Your workspaces'],account:['Set status','Edit profile','Settings','Appearance','Sign out']};
+ const options=(arr)=>arr.map(key=>`<button data-open="${key}">${icons[key]?ic(key):''}${links[key]||extraLabels[key]||key}</button>`).join('');
+ const ch=$('#choices');
+ if(k==='search'||k==='chat'){
+ ch.innerHTML='<input id="q" type="search" aria-label="Konuşmaları filtrele" placeholder="Kanal ve kişi ara" autocomplete="off"><div class="options"></div>';
+ const search=()=>{const v=$('#q').value.toLocaleLowerCase('tr').trim();$('.options').innerHTML=[...channelNames.map((_,i)=>''+i),'alya','argo','joao'].filter(key=>byId(key).toLocaleLowerCase('tr').includes(v)).map(id=>`<button data-id="${id}">${id==='6'?ic('lock'):art[id]?pic(id):ic('thread')}${byId(id)}${id==='6'?' · Özel':''}</button>`).join('')||'<p>Konuşma bulunamadı.</p>'};
+ $('#q').oninput=search;search()
+ }else ch.innerHTML=opts[k]?'<div class="options">'+options(opts[k])+'</div>':'<p>'+(conf[k]||'Bu düğme, işlemin uygulamadaki yerini gösterir. Demo hesabınıza erişemez veya değişiklik yapamaz.')+'</p><p>Örnek verilerle demo.</p>';
+ if(k==='more' && innerWidth>1000)ch.insertAdjacentHTML('afterbegin','<button data-action=compact>'+ic('side')+(document.body.classList.contains('compact')?'Konuşmaları göster':'Konuşmaları daralt')+'</button>');if(!d.open)d.showModal();($('#q')||d.querySelector('button')).focus()
+}
+function drawer(show){if(innerWidth>1000){if(show)document.body.classList.remove('compact');return}
+ document.body.classList.toggle('showrail',show);$('main').inert=show;$('header').inert=show;
+ if(show)$('#rail .close').focus();else if(innerWidth<=1000)$('.burger').focus();
+}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button,[data-action]');if(!b)return;
+ const {open,action,id,fold}=b.dataset;
+ if(id!=null){$('dialog').close();drawer(false);load(id);if(innerWidth<=1000)$('.burger').focus();else $('#rail [data-id="'+id+'"]')?.focus({preventScroll:true});return}
+ if(fold){folded[fold]=!folded[fold];rail();$('[data-fold="'+fold+'"]').focus();return}
+ if(open){sheet(open);return}
+ if(action==='motion'){reduceMotion=!reduceMotion;document.querySelector('.screen').src=reduceMotion?art.paused:art.pc;b.textContent=reduceMotion?'Animasyonu oynat':'Animasyonu duraklat'};if(action==='compact'){document.body.classList.toggle('compact');document.querySelector('dialog').close()}if(action==='dismiss')$('dialog').close();
+ if(action==='rail'||action==='hide')drawer(action==='rail');
+ if(action==='theme'){document.body.classList.toggle('dark');$('#mode').innerHTML=ic(document.body.classList.contains('dark')?'sun':'moon',18)}
+ if(['clear','pending','members','agent'].includes(action)){const previous=panel;panel=action==='clear'||panel===action?'':action;header();showPanel();if(panel)$('#context button').focus({preventScroll:true});else document.querySelector('[data-action="'+previous+'"]')?.focus({preventScroll:true})}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('dialog').open){if(document.body.classList.contains('showrail'))drawer(false);else if(panel)$('[data-action="clear"]').click()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLocaleLowerCase('tr')==='k'){e.preventDefault();sheet('search')}
+});
+$('#draft').oninput=()=>{$('#send').disabled=!$('#draft').value.trim()};
+window.addEventListener('resize',()=>{if(innerWidth>1000){document.body.classList.remove('showrail');document.querySelector('main').inert=false;document.querySelector('header').inert=false}updateHint()});
+function updateHint(){document.querySelector('#draft').placeholder=(innerWidth<540&&byId(current).length>16)?'Mesaj yaz':(""+((roster[current]?'':'#')+byId(current))+" için mesaj")}load('0');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('#stars').hidden=true;
+
+
+
+
+;(function(){
+  const page = document.body;
+  const toggle = document.querySelector('#mode');
+  const darkMode = matchMedia('(prefers-color-scheme: dark)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const skins = {
+    sky:    ['#2357cc', '#f8fafc', '#111b2d', '#1b2940'],
+    green:  ['#07785c', '#f7fbf8', '#0e211e', '#18322d'],
+    violet: ['#8543cb', '#fbf9ff', '#211a2e', '#30263f'],
+    sunset: ['#bc4428', '#fffaf5', '#281e23', '#392a2c']
+  };
+  const state = { skin: 'sky', mode: page.classList.contains('dark') ? 'dark' : 'light',
+    background: 'dawn', motion: 'auto', accent: '' };
+  let lastReduction;
+
+  const readRGB = hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16));
+  const luminance = rgb => {
+    const [r,g,b] = rgb.map(v=>v/255).map(c=>c<=0.04045 ? c/12.92 : ((c+0.055)/1.055)**2.4);
+    return .2126*r + .7152*g + .0722*b;
+  };
+  const ratio=(a,b)=>(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+  // Keep the chosen hue for action fills. Text and focus rings need their own contrast.
+  function readable(rgb, backgrounds, dark) {
+    const levels = backgrounds.map(c=>luminance(readRGB(c)));
+    for(let step=0;step<=40;step++) {
+      const trial=rgb.map(channel=>Math.round(channel+((dark?255:0)-channel)*step/40));
+      const level=luminance(trial);
+      if(levels.every(base=>ratio(base,level)>=4.75)) return 'rgb('+trial.join(',')+')';
+    }
+    return dark?'#ffffff':'#000000';
+  }
+  const notify = data => window.parent.postMessage(data,'*');
+  const editor = document.createElement('button');
+  editor.id='orbit-editor';
+  editor.type='button';
+  editor.title='Temayı özelleştir';
+  editor.setAttribute('aria-label',editor.title);
+  editor.setAttribute('aria-haspopup','dialog');
+  editor.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0 0 20c2 0 2.8-1.6 1.8-3.2-1.2-2 0-3.8 2.2-3.8h2c2.5 0 4-1.7 4-4.3C22 5.8 17 2 12 2Z"/><g fill="currentColor" stroke="none"><circle cx="6.7" cy="11.9" r="1.35"/><circle cx="9.2" cy="7.4" r="1.35"/><circle cx="14.1" cy="6.8" r="1.35"/><circle cx="17.7" cy="10.3" r="1.35"/></g></svg>';
+  toggle.after(editor);
+  editor.addEventListener('click',()=>notify({orbitUi:'editor'}));
+
+  function paint() {
+    const dark=state.mode==='system'?darkMode.matches:state.mode==='dark';
+    const still=state.motion==='reduce'||(state.motion==='auto' && reduce.matches);
+    const [defaultAccent,pane,night,raised]=skins[state.skin];
+    const accent=state.accent||defaultAccent;
+    const rgb=readRGB(accent);
+    const level=luminance(rgb);
+    const surfaces=dark?[night,raised,'#302523']: [pane,'#ffffff','#fff4e9'];
+    const ink=readable(rgb,surfaces,dark);
+    const onColor=ratio(level,0)>ratio(level,1)?'#000000':'#ffffff';
+    page.classList.toggle('dark',dark);
+    page.dataset.skin=state.skin;
+    page.dataset.sky=state.background;
+    page.dataset.still=still?'true':'false';
+    page.style.colorScheme=dark?'dark':'light';
+    for(const [key,val] of Object.entries({
+      '--bg':dark?night:pane, '--paper':dark?raised:'#fff',
+      '--accent':ink, '--action-fill':accent, '--on-action':onColor
+    })) page.style.setProperty(key,val);
+    toggle.innerHTML=ic(dark?'sun':'moon',18);
+    toggle.title=dark?'Açık moda geç':'Koyu moda geç';
+    document.querySelector('#stars').hidden=state.background==='plain';
+    // A palette change should never restart a manually paused computer recording.
+    if(lastReduction!==still) {
+      lastReduction=still;
+      reduceMotion=still;
+      const recording=document.querySelector('.screen');
+      const pauseButton=document.querySelector('.pause');
+      if(recording) recording.src=still?art.paused:art.pc;
+      if(pauseButton) pauseButton.textContent=still?'Animasyonu oynat':'Animasyonu duraklat';
+    }
+  }
+  window.orbitSetTheme=function(settings={}) {
+    if(!settings||typeof settings!=='object') return;
+    if(Object.hasOwn(skins,settings.skin)) state.skin=settings.skin;
+    if(['light','dark','system'].includes(settings.mode)) state.mode=settings.mode;
+    if(['dawn','space','aurora','plain'].includes(settings.background)) state.background=settings.background;
+    if(['auto','full','reduce'].includes(settings.motion)) state.motion=settings.motion;
+    if(Object.hasOwn(settings,'accent')) state.accent=/^#[0-9a-f]{6}$/i.test(settings.accent)?settings.accent:'';
+    paint();
+  };
+  // concept.js handles the original toggle before this listener, including keyboard clicks.
+  document.addEventListener('click',event=>{
+    if(!event.composedPath().includes(toggle)) return;
+    state.mode=page.classList.contains('dark')?'dark':'light';
+    paint();
+    notify({orbitUi:'mode',mode:state.mode});
+  });
+  darkMode.addEventListener('change',()=>{if(state.mode==='system')paint()});
+  reduce.addEventListener('change',()=>{if(state.motion==='auto')paint()});
+  paint();
+})();
+
+
+;(() => {
+  window.orbitCapture=()=>({
+    id:current,panel,folded:{...folded},drafts:{...drafts,[current]:$('#draft').value},
+    y:$('#story').scrollTop,railY:$('.drawer-scroll').scrollTop,
+    compact:document.body.classList.contains('compact'),
+    paused:reduceMotion
+  });
+  window.orbitRestore=state=>{
+    if(!state)return;
+    current=undefined;
+    drafts={...state.drafts};folded={...state.folded};
+    document.body.classList.toggle('compact',state.compact);
+    reduceMotion=state.paused;
+    load(state.id);
+    panel=state.panel;
+    header();showPanel();
+    $('#story').scrollTop=state.y;
+    $('.drawer-scroll').scrollTop=state.railY;
+  };
+})();
+
+
+</script>
+</body></html>
